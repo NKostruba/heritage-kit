@@ -119,6 +119,44 @@ class Tests(unittest.TestCase):
                     fetch.fetch(self.root,'K7','example.org')
             self.assertEqual(op.call_count,1)
 
+    def test_first_case_guide(self):
+        import json
+        import re
+        guide=(kit.ROOT/'FIRST-CASE.md').read_text(encoding='utf8')
+        root=self.root
+        kit.branch(root,'loom')
+        lines=re.findall(r'~~~text\n(.*?)\n~~~',guide,re.S)
+        self.assertEqual(len(lines),1)
+        for directory in ('10_Inbox','05_Documents'):
+            (root/directory/'L01.txt').write_text(lines[0]+'\n',encoding='utf8')
+        tables=dict(re.findall(r'\*\*([\w/]+\.csv)\*\*\s+~~~csv\n(.*?)\n~~~',guide,re.S))
+        self.assertEqual(len(tables),8)
+        def fill(path,body):
+            fields=list(csv.reader(io.StringIO(body),delimiter=';',strict=True))
+            self.assertEqual(fields[0],kit.TABLES[path.stem].split())
+            with path.open('a',encoding='utf-8-sig',newline='') as f:
+                csv.writer(f,delimiter=';').writerows(fields[1:])
+        fill(root/'06_Research/assignments.csv',tables.pop('06_Research/assignments.csv'))
+        queue=tables.pop('07_Archives/queue.csv')
+        team.run(root,'take','loom','ira')
+        for path,body in tables.items():
+            fill(root/path,body)
+        self.assertEqual(kit.audit(root)['mentions'],[])
+        team.run(root,'submit','loom','ira')
+        path=next((root/'03_Families/loom/handoffs').iterdir())
+        team.verify(path)
+        team.run(root,'release','loom','ira')
+        snapshot=json.loads((path/'packet.json').read_text(encoding='utf8'))['files']
+        self.assertEqual(set(snapshot),set(team.FILES))
+        fill(kit.table(root,'queue'),queue)
+        for name in ('people','mentions','claims','evidence','review','requests'):
+            fill(kit.table(root,name),snapshot[name+'.csv'])
+        data=kit.audit(root)
+        self.assertEqual([len(data[n]) for n in ('people','mentions','claims','evidence','review','requests')],[1,2,2,3,1,1])
+        self.assertEqual([r['quote'] for r in data['mentions']],lines[0].splitlines())
+        self.assertEqual(data['review'][0]['status'],'open')
+        self.assertTrue(all(r['show']=='no' for r in data['people']+data['claims']))
+
     def test_practice(self):
         import practice
         draft=self.root.parent/'Draft'

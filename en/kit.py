@@ -22,7 +22,7 @@ TABLES = {
     'requests': 'id branch key person place period event reason target',
     'assignments': 'branch owner key scope status resume',
 }
-FILES = ['PRACTICE.md', 'FIELDWORK.md', 'STORIES.md', 'OPERATIONS.md', 'practice.py'] + ['LICENSE','kit.py','fetch.py','view.html','README.md','METHOD.md','AGENTS.md','CLAUDE.md','WORKFLOW.md','test_kit.py','team.py','TEAM.md','demo.html','START.html',
+FILES = ['FIRST-CASE.md', 'SEARCH.md', 'ROLES.md', 'READING.md', 'CONTINUE.md'] + ['PRACTICE.md', 'FIELDWORK.md', 'STORIES.md', 'OPERATIONS.md', 'practice.py'] + ['LICENSE','kit.py','fetch.py','view.html','README.md','METHOD.md','AGENTS.md','CLAUDE.md','WORKFLOW.md','test_kit.py','team.py','TEAM.md','demo.html','START.html',
          '.agents/skills/heritage-start/SKILL.md','.agents/skills/heritage-start/agents/openai.yaml',
          '.claude/skills/heritage-start/SKILL.md']
 ROLES = ['coordinator','downloader','family','reviewer','presenter']

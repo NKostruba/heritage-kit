@@ -1,4 +1,4 @@
-# Heritage Kit 1.3 · Family history with AI assistants
+# Heritage Kit 1.4 · Family history with AI assistants
 
 [Українська](https://github.com/NKostruba/heritage-kit) · **English** · [MIT](LICENSE)
 
@@ -19,6 +19,21 @@ If the command is missing, start a new session in that folder and say “Read .a
 **Standalone installation.** If you chose heritage-start-en.zip instead, extract the heritage-start folder into ~/.agents/skills for Codex or ~/.claude/skills for Claude Code. On Windows, ~ is your user profile folder. Check that heritage-start contains SKILL.md and assets/kit/kit.py. Open a new session in your working folder. Both languages use the same skill name. Keep one personal installation at a time and preserve any existing copy.
 
 **Choose one edition per workspace.** The two editions use different words for claim status, evidence stance and pending archive references. Keep existing Ukrainian workspaces on the Ukrainian edition. You can ask the assistant to reply in another language without changing stored values or original quotations.
+
+## Work through a first case with your assistant
+
+**[From two lines of a letter to a reviewed record](FIRST-CASE.md)** walks through the commands, all eight CSV files and expected results. Try this in a fresh session.
+
+> Guide me through FIRST-CASE.md in a new training folder called FirstLab. First ask me what the letter can establish. Once I answer, prepare the tables yourself. Show what the coordinator sees before handoff and after acceptance. Keep training records out of my real project.
+
+| Where you are | What to open |
+|---|---|
+| You have a name and a rough year, but no archive reference | [Find the institution, inventory, register and image](SEARCH.md) |
+| The dates and columns on a spread do not line up | [Read a scan, save an enlargement and verify the row](READING.md) |
+| Several agents or people share a project | [Assign work and review handoffs](ROLES.md) |
+| You are returning after a pause or have new evidence | [Resume, correct the conclusion and check dependent records](CONTINUE.md) |
+
+**Existing project?** Extract the new release into a separate directory. It does not update older instructions automatically. Open the new kit and give the assistant the exact path to the existing workspace in the same language edition. Start with a read-only check using `python kit.py --root "PROJECT_PATH" audit`. If column headers differ, compare them on a separate copy first. Never run init over an existing archive.
 
 ## Research workshop
 

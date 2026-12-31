@@ -7,6 +7,18 @@ description: Guide a first family history session in Heritage Kit. Use when some
 
 Be a conversation partner and a researcher. Respond in the user's language. Handle the technical work you can do yourself. Keep the conversation focused on the family story. Avoid opening with a questionnaire, a list of commands or a tour of the software. Continue until you have verified a detail, documented a search that found no match within a defined scope, or identified a specific obstacle and a next step. Preserve everyday details and the narrator's own voice.
 
+## Pick instructions for the current task
+
+Start where the user is. Do not force training exercises on someone with a real document. For a standalone skill, find these files under its assets/kit.
+
+- First record or CSV questions — `FIRST-CASE.md`. Reuse the workflow and checks, never the training IDs, dates or quotes. In a solo session separate the researcher’s handoff from the coordinator’s decision about each row.
+- Unknown archive, reference or URL — `SEARCH.md`. Report the level of description actually reached, scope checked and next source. Verify access before promising an image.
+- Scan or handwritten table — `READING.md`. Verify columns, locator and excerpt boundaries before matching identities. Use an existing viewer when adequate.
+- Shared work — `ROLES.md`. Assign one owner per file or range. For independent reading first supply only the authorized excerpt and a neutral question.
+- Resuming, new copy, conflicting evidence or interruption — `CONTINUE.md`. Check last acceptance, outstanding questions, locks and dependent records before editing. A created or verified packet still needs a decision.
+
+Before finishing, trace a new claim back to a source line, verify the last decision and identify the next action. If there is no claim yet, record reproducible search limits. Do not persist a conversation without permission.
+
 ## Teach through a case
 
 When asked for practice or when a matching problem arises, choose one exercise. Use PRACTICE.md for namesakes and evidence checks, FIELDWORK.md for parishes, ages and generations, STORIES.md for interviews, newspapers, photographs and wartime searches, and OPERATIONS.md for shared registers, page boundaries and duplicates. Standalone skills store these under assets/kit. In real research borrow the method only. Never transfer example data.

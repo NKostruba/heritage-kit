@@ -1,0 +1,123 @@
+import io
+import csv
+import tempfile
+import tomllib
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from unittest.mock import patch
+import kit
+import team
+import fetch
+
+class Tests(unittest.TestCase):
+    def setUp(self):
+        tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root=Path(tmp.name)/'Рід з пробілом'
+        kit.init(self.root,False)
+
+    def append(self,name,*values):
+        with kit.table(self.root,name).open('a',encoding='utf-8-sig',newline='') as f:
+            csv.writer(f,delimiter=';').writerow(values)
+
+    def test_profiles(self):
+        for role in kit.ROLES:
+            cfg=tomllib.loads((self.root/f'.codex/agents/{role}.toml').read_text(encoding='utf8'))
+            self.assertEqual(cfg['name'],role)
+            self.assertIn(cfg['developer_instructions'],(self.root/f'.claude/agents/{role}.md').read_text(encoding='utf8'))
+
+    def test_demo(self):
+        root=self.root.parent/'Demo'
+        kit.init(root,True)
+        d=kit.audit(root)
+        self.assertEqual(len(d['mentions']),8)
+        self.assertEqual(len(d['claims']),6)
+        with self.assertRaises(FileExistsError):
+            kit.init(root,False)
+        (root/'05_Documents/letter.txt').unlink()
+        with self.assertRaises(ValueError):
+            kit.audit(root)
+
+    def test_cycle(self):
+        self.append('people','A','A','','no')
+        self.append('people','B','B','','no')
+        self.append('mentions','M','E','A','роль','А','А','README.md','1','А','origin','?','?','?','test','2026-01-01')
+        for child,parent in [('A','B'),('B','A')]:
+            self.append('claims',child,child,'','Родич','підтверджено',parent,'no','')
+            self.append('evidence',child,'M','за')
+        with self.assertRaisesRegex(ValueError,'цикл'):
+            kit.audit(self.root)
+
+    def test_opposition(self):
+        self.append('people','A','A','','no')
+        self.append('claims','C','A','','Теза','підтверджено','','no','')
+        for mid,stance in [('M1','за'),('M2','проти')]:
+            self.append('mentions',mid,'E','A','роль','А','А','README.md','1','А','origin','?','?','?','test','2026-01-01')
+            self.append('evidence','C',mid,stance)
+        with self.assertRaisesRegex(ValueError,'заперечення'):
+            kit.audit(self.root)
+
+    def test_private(self):
+        self.append('people','A','SECRET_TEST','','no')
+        self.append('people','B','</script><img src=x>','','yes')
+        kit.show(self.root)
+        html=(self.root/'11_Publications/album.html').read_text(encoding='utf8')
+        self.assertNotIn('SECRET_TEST',html)
+        self.assertNotIn('<img src=x>',html)
+        self.append('people','B','Повтор','','no')
+        with self.assertRaises(ValueError):
+            kit.audit(self.root)
+
+    def test_team(self):
+        kit.branch(self.root,'north')
+        def take(who):
+            try:
+                team.run(self.root,'take','north',who)
+                return who
+            except FileExistsError:
+                return None
+        with ThreadPoolExecutor(2) as pool:
+            result=list(pool.map(take,['ira','max']))
+        self.assertEqual(result.count(None),1)
+        owner=next(filter(bool,result))
+        with self.assertRaises(ValueError):
+            team.run(self.root,'release','north','other')
+        team.run(self.root,'submit','north',owner)
+        packet=next((self.root/'03_Families/north/handoffs').iterdir())
+        team.verify(packet)
+        (packet/'packet.json').write_bytes(b'changed')
+        with self.assertRaises(ValueError):
+            team.verify(packet)
+        team.run(self.root,'release','north',owner)
+        self.assertEqual(take('other'),'other')
+        with self.assertRaises(FileNotFoundError):
+            team.run(self.root/'offline','take','north','ira')
+
+    def test_download(self):
+        self.append('queue','K7','REF','https://example.org','https://example.org/1.pdf','approved','')
+        r=io.BytesIO(b'%PDF-1.4\n%%EOF\n')
+        r.status=200
+        r.headers={}
+        with patch('fetch._open',return_value=r) as op:
+            with self.assertRaises(ValueError):
+                fetch.fetch(self.root,'K7','wrong.org')
+            path=fetch.fetch(self.root,'K7','example.org')
+            self.assertTrue(path.is_file())
+            with self.assertRaises(FileExistsError):
+                fetch.fetch(self.root,'K7','example.org')
+            self.assertEqual(op.call_count,1)
+
+    def test_429(self):
+        self.append('queue','K7','REF','https://example.org','https://example.org/1.pdf','approved','')
+        r=io.BytesIO()
+        r.status=429
+        r.headers={'Retry-After':'65'}
+        with patch('fetch._open',return_value=r) as op:
+            for _ in range(2):
+                with self.assertRaises(RuntimeError):
+                    fetch.fetch(self.root,'K7','example.org')
+            self.assertEqual(op.call_count,1)
+
+if __name__=='__main__':
+    unittest.main()

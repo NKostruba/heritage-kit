@@ -1,0 +1,21 @@
+# Track only the distribution files. Private workspaces stay out of Git.
+/*
+!/.gitignore
+!/.agents/
+!/.claude/
+!/.codex/
+!/kit.py
+!/fetch.py
+!/view.html
+!/README.md
+!/METHOD.md
+!/AGENTS.md
+!/CLAUDE.md
+!/WORKFLOW.md
+!/test_kit.py
+!/team.py
+!/TEAM.md
+!/demo.html
+!/START.html
+**/__pycache__/
+*.pyc

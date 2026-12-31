@@ -157,6 +157,54 @@ class Tests(unittest.TestCase):
         self.assertEqual(data['review'][0]['status'],'open')
         self.assertTrue(all(r['show']=='no' for r in data['people']+data['claims']))
 
+    def test_trace_and_sample(self):
+        import checks
+        root=self.root.parent/'Demo'
+        kit.init(root,True)
+        d=kit.audit(root)
+        result=list(checks.trace(d,'M8').values())
+        self.assertEqual(result[0],{'C6'})
+        self.assertEqual(result[5],{'HR1'})
+        self.assertEqual(result[6],{'R1'})
+        with self.assertRaises(ValueError):
+            checks.trace(d,'M80')
+        d['mentions'][-1]['origin']='second'
+        picked=list(checks.sample(d,2))
+        self.assertEqual([x[0] for x in picked],['C1','C6'])
+        self.assertEqual(len(list(checks.sample(d,50))),6)
+
+    def test_quotes(self):
+        import checks
+        root=self.root.parent/'Demo'
+        kit.init(root,True)
+        d=kit.audit(root)
+        self.assertEqual([s for _,s in checks.quotes(root,d)],['MATCH']*8)
+        d['mentions'][0]['locator']='line 2'
+        d['mentions'][1]['locator']='line 99'
+        d['mentions'][2]['locator']='PDF 1'
+        result=dict(checks.quotes(root,d))
+        self.assertEqual([result[k] for k in ('M1','M2','M3')],['CHECK','RANGE','SKIP'])
+
+    def test_album_check(self):
+        import checks
+        root=self.root.parent/'Demo'
+        kit.init(root,True)
+        path=root/'11_Publications/album.html'
+        before=path.read_bytes()
+        self.assertTrue(checks.album_current(root))
+        with kit.table(root,'people').open('a',encoding='utf-8-sig',newline='') as f:
+            csv.writer(f,delimiter=';').writerow(['P9','Hidden name','','no'])
+        self.assertTrue(checks.album_current(root))
+        claims=kit.table(root,'claims')
+        body=claims.read_text(encoding='utf-8-sig')
+        claims.write_text(body.replace(';yes;',';no;',1),encoding='utf-8-sig')
+        self.assertFalse(checks.album_current(root))
+        self.assertEqual(path.read_bytes(),before)
+        kit.show(root)
+        self.assertTrue(checks.album_current(root))
+        path.write_bytes(before+b'!')
+        self.assertFalse(checks.album_current(root))
+
     def test_practice(self):
         import practice
         draft=self.root.parent/'Draft'

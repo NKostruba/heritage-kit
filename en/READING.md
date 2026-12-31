@@ -8,6 +8,8 @@ Check the assigned key, full path, size and SHA-256 against the acquisition log.
 
 Write a small image map in the journal. For example, PDF page 17 shows folios 10 verso and 11 recto. Page 18 shows 11 verso and 12 recto. Page 19 repeats page 18 with less cropping. Compare the numbers on the paper, the gutter and stains. Label any folio number inferred from adjacent images as tentative. Record printed pagination separately if present. The one-based PDF position, viewer label, online image number and physical folio with its side may all differ. Recheck offsets after inserts, omissions and duplicates.
 
+**Check the archival end sheet.** Inspect the last images within your scope or ask the coordinator to locate the archivist’s certification sheet at the end of the file. Record its image number, stated folio count, blank sides, gaps and insertions where listed. Compare it with the image map and inspect doubtful areas visually. For example, folios 24 verso and 25 verso look almost identical. The archivist marked only 24 verso as blank. A closer look at 25 verso shows one short entry. Track “reported by archivist”, “verified on image” and “unchecked” separately. Without a certification sheet, ink density alone cannot establish that a page is blank.
+
 ## 2. Save an overview and a working strip
 
 For a graphical workflow, open the local PDF in a viewer. Fit the entire page, rotate the **view** until the text and headers are upright and record the direction. Save separate images of the entire spread, column headings and target row with its neighbors. Zoom in the PDF itself before capturing a small detail. Avoid online converters for private scans.
@@ -70,6 +72,53 @@ Substitute your actual paths and page number. Run one command at a time and insp
 
 If a PDF boundary hides the edge, compare another available copy. Magnification cannot recover missing strokes. Keep the color PNG and each contrast adjustment separately. Describe the processing. Do not rely on algorithmically generated contours to identify letters.
 
+### Before searching a text layer
+
+Pick a page in the middle of the volume. Compare the image with several lines copied into a text editor. Page separators alone, a scanner preface without book text or Latin gibberish in place of visible Cyrillic can explain a failed search. Log which parts are searchable. For the rest, return to the images or a verified alternative text.
+
+Change the search method for the control. Try a word fragment, another apostrophe and a case-insensitive search. Save this standalone Python standard-library script as `find_text.py` for local UTF-8 text. It builds search variants in memory and prints the text file line number, match type and original line.
+
+~~~python
+from pathlib import Path
+import re, sys, unicodedata
+
+def fold(text):
+    text = unicodedata.normalize("NFC", text)
+    return text.translate(str.maketrans("’ʼ", "''")).casefold()
+
+def variants(text):
+    yield "plain", fold(text)
+    joined = re.sub(r"(?<=[А-Яа-яІіЇїЄєҐґ])C[ \t]+(?=[а-яіїєґ])", "", text)
+    if joined != text:
+        yield "possible-join", fold(joined)
+
+assert fold("ПʼЯТНИЦЯ") == fold("п’ятниця") == fold("п'ятниця")
+assert ("possible-join", "медолуки") in variants("МедоC луки")
+source, query = sys.argv[1:]
+needle = fold(query.strip())
+if not needle:
+    raise ValueError("Empty query")
+for number, line in enumerate(Path(source).read_text(encoding="utf-8-sig").splitlines(), 1):
+    for mode, candidate in variants(line):
+        if needle in candidate:
+            print(number, mode, line)
+            break
+~~~
+
+Create a two-line `check.txt` for the test and run the commands.
+
+~~~text
+ПʼЯТНИЦЯ
+МедоC луки
+~~~
+
+~~~sh
+python find_text.py check.txt "п’ятниця"
+python find_text.py check.txt "Медолуки"
+~~~
+
+Expect `1 plain` and `2 possible-join`. The second line contains a Latin C after “Медо”, simulating a misrecognized word break within a single extracted line. Check the image to see if the fragments belong to one word. The script never joins separate lines or columns. Locate the quotation on the image. A search match does not alter the literal transcription.
+
 ## 3. Trace the row across the spread
 
 - Copy the main headings and subheadings first. A single “day” heading may span two dates. If the heading appears on another image, record its locator and verify that the form is unchanged.
@@ -101,6 +150,16 @@ Identity with the target person unresolved. Kinship unassessed. 👁 V15-HR3.
 ~~~
 
 In mentions.csv enter the exact name, role, quotation and locator under V15-M3. Give each other person and role a separate mention. Without an actual source, keep this fictional example out of the register.
+
+**One form, two readers.** Before reading, agree on the image, numbering series, range and blank form. Give each reader an independent copy without answers. This filled example is for comparison afterward. Log the date, reader and source file for each copy.
+
+| Folio | Series | Row | Exact heading | Inscription | State | Note |
+|---|---|---|---|---|---|---|
+| 25 verso | female | 7 | Місце | | blank | entire field visible |
+| 25 verso | female | 8 | Місце | Лу | illegible | only the beginning is clear |
+| 25 verso | female | 9 | Місце | 〃 | ditto | check the preceding row |
+
+Match on the first four fields. For repeated numbers add the position from the top. Give totals a label of their own. If one reader skipped row 8, flag the omission and compare row 9 with row 9. A missing row is different from a blank cell. Normalize after comparison.
 
 ## 5. Independent review and resumption
 

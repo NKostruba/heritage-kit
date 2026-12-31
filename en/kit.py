@@ -22,7 +22,7 @@ TABLES = {
     'requests': 'id branch key person place period event reason target',
     'assignments': 'branch owner key scope status resume',
 }
-FILES = ['FIRST-CASE.md', 'SEARCH.md', 'ROLES.md', 'READING.md', 'CONTINUE.md'] + ['PRACTICE.md', 'FIELDWORK.md', 'STORIES.md', 'OPERATIONS.md', 'practice.py'] + ['LICENSE','kit.py','fetch.py','view.html','README.md','METHOD.md','AGENTS.md','CLAUDE.md','WORKFLOW.md','test_kit.py','team.py','TEAM.md','demo.html','START.html',
+FILES = ['checks.py', 'links.py', 'coverage_log.py', 'CHECKS.md', 'LINKS.md', 'COVERAGE.md'] + ['FIRST-CASE.md', 'SEARCH.md', 'ROLES.md', 'READING.md', 'CONTINUE.md'] + ['PRACTICE.md', 'FIELDWORK.md', 'STORIES.md', 'OPERATIONS.md', 'practice.py'] + ['LICENSE','kit.py','fetch.py','view.html','README.md','METHOD.md','AGENTS.md','CLAUDE.md','WORKFLOW.md','test_kit.py','team.py','TEAM.md','demo.html','START.html',
          '.agents/skills/heritage-start/SKILL.md','.agents/skills/heritage-start/agents/openai.yaml',
          '.claude/skills/heritage-start/SKILL.md']
 ROLES = ['coordinator','downloader','family','reviewer','presenter']
@@ -200,7 +200,7 @@ def audit(root):
     print('People',len(people),'· mentions',len(mentions),'· open questions',sum(r['status']=='open' for r in data['review']))
     return data
 
-def show(root):
+def album_html(root):
     d=audit(root)
     people={r['id']:dict(id=r['id'],name=r['name'],bio=r['bio'],parents=[])
             for r in d['people'] if r['show']=='yes'}
@@ -213,6 +213,10 @@ def show(root):
     obj=dict(title='Family Memories',demo=(root/'.heritage').read_text(encoding='utf8')=='demo',
              people=list(people.values()),events=events)
     html=(ROOT/'view.html').read_text(encoding='utf8').replace('__DATA__',json.dumps(obj,ensure_ascii=False).replace('<',r'\u003c'))
+    return html
+
+def show(root):
+    html=album_html(root)
     dest=root/'11_Publications/album.html'
     with NamedTemporaryFile(dir=dest.parent,delete=False,mode='w',encoding='utf8',newline='\n') as f:
         f.write(html)

@@ -1,4 +1,4 @@
-# Heritage Kit 1.4 · Family history with AI assistants
+# Heritage Kit 1.5 · Family history with AI assistants
 
 [Українська](https://github.com/NKostruba/heritage-kit) · **English** · [MIT](LICENSE)
 
@@ -34,6 +34,16 @@ If the command is missing, start a new session in that folder and say “Read .a
 | You are returning after a pause or have new evidence | [Resume, correct the conclusion and check dependent records](CONTINUE.md) |
 
 **Existing project?** Extract the new release into a separate directory. It does not update older instructions automatically. Open the new kit and give the assistant the exact path to the existing workspace in the same language edition. Start with a read-only check using `python kit.py --root "PROJECT_PATH" audit`. If column headers differ, compare them on a separate copy first. Never run init over an existing archive.
+
+## Checks for existing projects
+
+| Question | Tool |
+|---|---|
+| Which ancestors depend on a disputed step? Which witnesses appear again? | [Relationship paths and events by ID](LINKS.md) |
+| Did we read the whole register or count a spread twice? | [Coverage log checker](COVERAGE.md) |
+| Which claims depend on a corrected word? Do quotations and the saved album match? | [Dependencies, sampling and display checks](CHECKS.md) |
+
+These local checks leave the tables unchanged. Reports can include private IDs. The [comparison with four upstream projects](CHECKS.md) links to the specific revisions reviewed.
 
 ## Research workshop
 

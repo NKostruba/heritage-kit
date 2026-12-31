@@ -25,3 +25,5 @@ Start where the user is. Do not force training exercises on someone with a real 
 - Resuming, new copy, conflicting evidence or interruption — [CONTINUE.md](CONTINUE.md). Check last acceptance, outstanding questions, locks and dependent records before editing. A created or verified packet still needs a decision.
 
 Before finishing, trace a new claim back to a source line, verify the last decision and identify the next action. If there is no claim yet, record reproducible search limits. Do not persist a conversation without permission.
+
+Consult CHECKS.md, LINKS.md and COVERAGE.md as needed. Trace mentions with checks.py trace before corrections. Compare alternate paths using links.py impact before prioritizing branches. Check repeat readings with coverage_log.py. Before display review visible fields, compare the HTML with checks.py album and check permissions separately. Never let a diagnostic change evidence status automatically.

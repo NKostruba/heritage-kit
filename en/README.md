@@ -1,0 +1,85 @@
+# Heritage Kit 1.2 · Family history with AI assistants
+
+[Українська](https://github.com/NKostruba/heritage-kit) · **English** · [MIT](LICENSE)
+
+> “My great-grandmother made clothes in Poltava. We only have one photograph. How can we find out more about her?”
+
+Heritage Kit helps you turn a family memory into a question you can investigate. Start with a photograph, a letter or a story. Your assistant will help you set up a workspace, find a source and distinguish what it actually says from what the family remembers. You can start without a family tree.
+
+## Start here
+
+**[Download the English kit](https://github.com/NKostruba/heritage-kit/releases/latest/download/Heritage-Kit-en.zip)** · [Standalone English skill](https://github.com/NKostruba/heritage-kit/releases/latest/download/heritage-start-en.zip)
+
+1. Extract the full kit. Double-click [START.html](START.html) for a prompt you can copy. You can also open the [fictional family album](demo.html) directly in a browser.
+2. Open the extracted folder containing kit.py in Codex or Claude Code. If working from a Git clone, use the en directory. The English ZIP is the simplest way to keep the two sets of agent profiles separate.
+3. In Codex type `$heritage-start`. In Claude Code type `/heritage-start`. Tell the assistant about someone you want to learn more about. If you have no documents, a memory is enough.
+
+If the command is missing, start a new session in that folder and say “Read .agents/skills/heritage-start/SKILL.md and guide me through my first family history search.”
+
+**Standalone installation.** If you chose heritage-start-en.zip instead, extract the heritage-start folder into ~/.agents/skills for Codex or ~/.claude/skills for Claude Code. On Windows, ~ is your user profile folder. Check that heritage-start contains SKILL.md and assets/kit/kit.py. Open a new session in your working folder. Both languages use the same skill name. Keep one personal installation at a time and preserve any existing copy.
+
+**Choose one edition per workspace.** The two editions use different words for claim status, evidence stance and pending archive references. Keep existing Ukrainian workspaces on the Ukrainian edition. You can ask the assistant to reply in another language without changing stored values or original quotations.
+
+## Research together
+
+Two relatives can investigate different branches in a [shared folder](TEAM.md). The coordinator assigns page ranges and reviews incoming records. Family researchers send requests to a single downloader. A second reader independently checks uncertain passages. The presenter builds an offline HTML album using only approved fields.
+
+[Roles and workflow](WORKFLOW.md) · [Checking evidence](METHOD.md) · [Shared folders](TEAM.md)
+
+**Privacy.** Keep family workspaces outside public repositories. Never include family records, scans or personal details in commits or public issues. Before using a cloud assistant, agree on what it may process. Local storage does not guarantee local AI processing.
+
+## Where we started
+
+[Andrii Popovych’s genealogy-kit](https://github.com/AndriiPopovych/genealogy-kit) was our starting point. Its combination of practical family research experience, instructions, templates and tools helped us organize our own research. Heritage Kit develops that approach for families sharing a workspace, coordinating agents and reviewing each other’s findings.
+
+Three other projects shaped our methods.
+
+- [mattprusak/autoresearch-genealogy](https://github.com/mattprusak/autoresearch-genealogy) inspired our approach to fragile family links and interview preparation.
+- [DenisSergeevitch/ex-ussr-kinship-research](https://github.com/DenisSergeevitch/ex-ussr-kinship-research) informed our source tracking. Several copies of one record still represent a single line of evidence.
+- [Mistok’s reading room](https://github.com/mistok-wiki/chytalnia) helped us develop ways of searching local newspapers, using indexes and checking narratives against original documents.
+
+## Try it manually
+
+Use [Python](https://www.python.org/downloads/) 3.11 or later. Open a terminal in the folder containing kit.py. Substitute py on Windows or python3 on macOS and Linux if needed. The demo needs no third-party packages, API keys, server or internet connection.
+
+~~~sh
+python --version
+python -B -X utf8 test_kit.py
+python -B -X utf8 kit.py init Demo --demo
+cd Demo
+python -B -X utf8 kit.py audit
+python -B -X utf8 kit.py show
+cd ..
+~~~
+
+Open Demo/11_Publications/album.html. Find Levko, select his father and follow the children back to Orysia. Compare C6 with line 4 of Demo/05_Documents/letter.txt. Why is the date still a hypothesis? Look at HR1 in review.csv. Everyone in the example is fictional.
+
+## Start a private workspace
+
+~~~sh
+python kit.py init MyFamily
+cd MyFamily
+python kit.py branch north
+python kit.py audit
+~~~
+
+Use a new folder. The initializer refuses to overwrite an existing one. If you already have a GEDCOM, place a copy in 01_Tree and keep its IDs. There is no automatic tree import. Otherwise assign stable IDs. Place an authorized copy of your first document in 10_Inbox. Start with one person and one event.
+
+## Connect an assistant
+
+Choose a client and follow its official installation and sign-in instructions. If both clients are in use, give them separate assignments.
+
+- [Codex CLI](https://developers.openai.com/codex/cli/) can be installed with `npm install -g @openai/codex` when Node.js and npm are available. Check `codex --version` and run `codex` in the project folder. In the desktop app, open that same folder. See AGENTS.md and the [profiles](https://developers.openai.com/codex/subagents/) in .codex/agents.
+- [Claude Code](https://code.claude.com/docs/en/setup) can be installed with `winget install Anthropic.ClaudeCode` on Windows or `brew install --cask claude-code` on macOS with Homebrew. Follow the linked guide for Linux. Restart the terminal, check `claude --version` and run `claude`. CLAUDE.md imports AGENTS.md. Find [profiles](https://code.claude.com/docs/en/sub-agents) in .claude/agents.
+
+Review the scripts and rules before trusting the folder. Check that both hidden profile directories survived extraction. Never include passwords. Try this in a separate session opened in Demo.
+
+> Read the project rules. Identify the workspace, the five roles and what each may write. As coordinator, ask the reviewer to read line 4 in 05_Documents/letter.txt independently without giving them our interpretation. Then compare their reading with C6 and HR1. Run audit and have the presenter check the demo album. Leave HR1 open. Stay offline. If agent profiles are unavailable, give me assignments for two separate sessions.
+
+Agents run on request. For separate sessions, ask each assistant to read the relevant role file from .claude/agents or .codex/agents. See [sample prompts](WORKFLOW.md).
+
+## Sharing and license
+
+Share the original release ZIP. A working folder may contain private logs, addresses and handoff packets. For a family viewing, use only a reviewed album.html. Visible data is embedded as plain text. Editing a CSV does not recall older copies.
+
+The code, instructions and fictional example are distributed under the [MIT License](LICENSE). Personal family materials are outside the distribution.

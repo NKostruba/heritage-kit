@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Family album</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#193f39;--paper:#fbf9f2;--line:#d7d9ca;--muted:#58695f;--accent:#a45331}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:var(--ink);color:var(--paper)}
+.top,main{max-width:1220px;margin:auto;padding:30px clamp(16px,4vw,48px)}
+.top,.row,.person,.pair{display:flex;align-items:center;gap:12px}
+.row{flex-wrap:wrap}
+.pair{justify-content:space-between;flex-wrap:wrap}
+svg{flex:none}
+h1,h2,h3{font:normal clamp(27px,3vw,40px)/1.17 Georgia,serif;margin:0}
+h2{font-size:clamp(29px,4vw,49px)}
+h3{font-size:26px}
+small,.label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:650}
+.label{color:var(--accent);margin-bottom:10px}
+#demo{margin-left:auto;border:1px solid #ebc88f;border-radius:4px;padding:5px 10px;color:#ffe1b3}
+main{display:grid;grid-template-columns:minmax(230px,26%) 1fr;gap:clamp(24px,4vw,56px);padding-top:42px}
+aside{min-width:0}
+article{min-width:0}
+input,button,select{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:9px 12px;max-width:100%}
+button,select,summary{cursor:pointer}
+button:hover,select:hover{background:#e8ede1;border-color:#78998b}
+:focus-visible{outline:3px solid #c67842;outline-offset:3px}
+input{width:100%;margin:16px 0;background:white}
+#list{max-height:68vh;overflow:auto;padding:6px;margin:-6px}
+.person{width:100%;text-align:left;border-color:transparent;margin-bottom:5px}
+.person[aria-current=true],.focus{background:var(--ink);color:white}
+.initials{display:grid;place-items:center;flex:none;border-radius:50%;width:36px;height:36px;background:#ece4d2;color:var(--ink);font:18px Georgia,serif}
+.muted,#count{color:var(--muted);font-size:14px}
+#bio{max-width:68ch;white-space:pre-line}
+#tree{padding:21px 14px;background:#f2efe4;border:1px solid #e1dece;border-radius:14px;margin:22px 0 32px;text-align:center}
+.nodes{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.nodes button{background:var(--paper);padding:7px 14px}
+.nodes button:hover{background:white}
+.focus{border-radius:8px;padding:9px 18px;display:inline-block;font-weight:600}
+.stem{height:21px;border-left:1px solid #98a28f;margin-left:50%}
+.caption{margin:0 0 8px;color:var(--muted);font-size:13px}
+#events{padding:0;list-style:none}
+li{display:grid;gap:12px;grid-template-columns:minmax(84px,19%) 1fr}
+.date{font-weight:600;padding:12px 0;color:var(--accent);font-variant-numeric:tabular-nums}
+.entry{position:relative;padding:12px 0 22px 22px;border-left:1px solid var(--line)}
+.entry:before{content:"";position:absolute;left:-5px;top:20px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+.entry p{margin:7px 0;white-space:pre-line}
+.status{background:#e6e5df;color:#474846;border-radius:5px;padding:3px 8px;font-size:13px}
+.ok{background:#dfebdf;color:#235634}
+.maybe{background:#f9e9c9;color:#764500}
+.conflict{background:#f6ddd7;color:#85372c}
+details{font-size:14px;color:var(--muted)}
+summary{width:fit-content;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+footer{padding:20px 0;border-top:1px solid var(--line)}
+@media(max-width:740px){main{grid-template-columns:1fr;padding-top:20px}#list{max-height:155px}.top{flex-wrap:wrap;padding-block:20px}.top svg{display:none}#demo{margin:0}input{margin:10px 0}li{display:block}.entry{padding:0 0 18px;border:0}.entry:before{display:none}.date{padding-bottom:6px}}
+@media print{aside,select,svg{display:none}main{display:block;padding:0}header,.focus{background:white;color:black}details>p{display:block}li{break-inside:avoid}}
+</style>
+<header><div class="top">
+<svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#efcc95" stroke-width="1.7" aria-hidden="true">
+<path d="M24 43V12m0 23Q5 34 5 17Q21 17 24 35Zm0-6Q26 13 43 12Q43 28 24 29ZM24 18Q13 11 24 3Q35 11 24 18ZM14 43h20"/>
+</svg><h1 id="title"></h1><small id="demo" hidden>Fictional example</small></div></header>
+<main>
+<aside aria-label="Choose a person">
+<div class="pair"><h3>People</h3><span id="count" aria-live="polite"></span></div>
+<input type="search" id="search" aria-label="Search by name or ID" placeholder="Name or ID">
+<nav id="list" aria-label="People in this album"></nav>
+</aside>
+<article id="card" hidden>
+<div class="label" id="number"></div>
+<h2 id="name" aria-live="polite"></h2>
+<p id="bio"></p>
+<section id="tree" aria-label="Family relationships"></section>
+<div class="pair"><h3>Timeline</h3>
+<select id="filter" aria-label="Filter by status">
+<option value="">All entries</option>
+<option value="confirmed">Confirmed</option>
+<option value="hypothesis">Hypothesis</option>
+<option value="disputed">Disputed</option>
+</select></div>
+<ol id="events"></ol>
+<p class="muted" id="empty" hidden>No entries match this filter.</p>
+<footer class="muted">This album shows selected information only. Choose a relative to open their profile. Expand the source below an event to see the evidence.</footer>
+</article>
+<p id="blank" hidden>No one has been added to the album yet.</p>
+</main>
+<script>
+"use strict";
+const data = __DATA__;
+const $=id=>document.getElementById(id);
+function el(tag,text="",cls=""){
+  const n=document.createElement(tag); n.textContent=text; n.className=cls; return n;
+}
+const people=new Map(data.people.map(p=>[p.id,p]));
+const children=new Map(),events=new Map();
+function group(map,key,obj){
+  if(!map.has(key))map.set(key,[]);
+  map.get(key).push(obj);
+}
+for(const p of people.values())for(const id of new Set(p.parents))group(children,id,p);
+for(const e of data.events)group(events,e.person,e);
+const sorted=[...people.values()].sort((a,b)=>a.name.localeCompare(b.name,"en"));
+const normalize=s=>s.toLocaleLowerCase("en").replace(/[’'ʼ]/g,"").trim();
+let current=data.people[0];
+document.title=$("title").textContent=data.title||"Family album";
+$("demo").hidden=!data.demo;
+function personButton(p,side){
+  const b=el("button");b.title=p.id;
+  b.setAttribute("aria-label",p.name+" · "+p.id);
+  if(side){
+    b.className="person";
+    b.setAttribute("aria-current",String(current.id===p.id));
+    b.append(el("span",p.name.trim().split(/\s+/).slice(0,2).map(s=>s[0]).join(""),"initials"));
+  }
+  b.append(el("span",p.name+" · "+p.id));
+  b.onclick=()=>{current=p;$("filter").value="";render();$("name").tabIndex=-1;$("name").focus()};
+  return b;
+}
+function list(){
+  const q=normalize($("search").value);
+  const hits=sorted.filter(p=>normalize(p.name+" "+p.id).includes(q));
+  $("count").textContent=hits.length+" / "+sorted.length;
+  $("list").replaceChildren(...hits.map(p=>personButton(p,true)));
+  if(!hits.length&&sorted.length)$("list").append(el("p","No matches. Try part of a name.","muted"));
+}
+function timeline(){
+  const f=$("filter").value;
+  const rows=(events.get(current.id)||[]).filter(e=>!f||e.status===f);
+  function key(e){
+    const d=e.date.match(/^(\d{4})(?!\d)/);
+    return d?e.date:"\uffff";
+  }
+  rows.sort((a,b)=>key(a).localeCompare(key(b),"en",{numeric:true}));
+  $("events").replaceChildren();
+  $("empty").hidden=!!rows.length;
+  for(const e of rows){
+    const li=el("li"),body=el("div","","entry"),ref=el("details");
+    const cls=new Map([["confirmed","ok"],["hypothesis","maybe"],["disputed","conflict"]]).get(e.status)||"";
+    ref.append(el("summary","Source"),el("p",e.source||"Not specified"));
+    body.append(el("span",e.status||"Unrated","status "+cls),el("p",e.text),ref);
+    li.append(el("div",e.date||"Undated","date"),body);
+    $("events").append(li);
+  }
+}
+function render(){
+  list();
+  $("blank").hidden=!!current;
+  $("card").hidden=!current;
+  if(!current)return;
+  $("number").textContent="Profile · "+current.id;
+  $("name").textContent=current.name;
+  $("bio").textContent=current.bio;
+  const tree=$("tree"),parents=[...new Set(current.parents)].map(id=>people.get(id)).filter(Boolean);
+  const kids=children.get(current.id)||[];
+  tree.replaceChildren();
+  function relatives(label,group){
+    const nodes=el("div","","nodes");
+    nodes.append(...group.map(p=>personButton(p,false)));
+    tree.append(el("div",label,"caption"),nodes);
+  }
+  if(parents.length){relatives("Parents",parents);tree.append(el("div","","stem"))}
+  tree.append(el("div",current.name,"focus"));
+  if(kids.length){tree.append(el("div","","stem"));relatives("Children",kids)}
+  if(!parents.length&&!kids.length)tree.replaceChildren(el("div","No family relationships are listed in this album.","muted"));
+  timeline();
+}
+$("search").oninput=list;
+$("filter").onchange=timeline;
+render();
+</script>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Start your family history"
+  short_description: "From a family memory to your first source check"
+  default_prompt: "Use $heritage-start to help me begin researching my family history."

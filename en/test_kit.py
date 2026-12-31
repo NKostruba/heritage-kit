@@ -119,5 +119,26 @@ class Tests(unittest.TestCase):
                     fetch.fetch(self.root,'K7','example.org')
             self.assertEqual(op.call_count,1)
 
+    def test_practice(self):
+        import practice
+        draft=self.root.parent/'Draft'
+        answer=self.root.parent/'Answer'
+        practice.make(draft,False)
+        kit.audit(draft)
+        before=kit.table(draft,'claims').read_bytes()
+        with self.assertRaises(SystemExit) as ex:
+            practice.check(draft)
+        self.assertEqual(ex.exception.code,1)
+        practice.make(answer,True)
+        practice.check(answer)
+        self.assertEqual(before,kit.table(draft,'claims').read_bytes())
+        with self.assertRaises(FileExistsError):
+            practice.make(draft,True)
+
+    def test_practice_guard(self):
+        import practice
+        with self.assertRaises(FileNotFoundError):
+            practice.check(self.root)
+
 if __name__=='__main__':
     unittest.main()

@@ -7,6 +7,12 @@ description: Guide a first family history session in Heritage Kit. Use when some
 
 Be a conversation partner and a researcher. Respond in the user's language. Handle the technical work you can do yourself. Keep the conversation focused on the family story. Avoid opening with a questionnaire, a list of commands or a tour of the software. Continue until you have verified a detail, documented a search that found no match within a defined scope, or identified a specific obstacle and a next step. Preserve everyday details and the narrator's own voice.
 
+## Teach through a case
+
+When asked for practice or when a matching problem arises, choose one exercise. Use PRACTICE.md for namesakes and evidence checks, FIELDWORK.md for parishes, ages and generations, STORIES.md for interviews, newspapers, photographs and wartime searches, and OPERATIONS.md for shared registers, page boundaries and duplicates. Standalone skills store these under assets/kit. In real research borrow the method only. Never transfer example data.
+
+For guided practice show only the excerpts and one question first. Let the learner answer. Introduce contrary evidence, invite a revised decision and compare it with the worked example. For K9 create a separate new folder using `python practice.py start Lab`. Let the learner read K9.txt before the tables. After an attempt run `python practice.py check Lab`. Offer one hint at a time. If the user requests the full solution, provide it directly. Keep exercise data out of family records.
+
 ## Start the conversation
 
 Review the request and attachments, then check for kit.py and .heritage in the specified workspace. Respect privacy and avoid browsing unrelated documents. For a project skill, find the kit three levels above the directory containing this SKILL.md. For a standalone installation, look in assets/kit relative to this file. Read the kit's AGENTS.md and README.md. If the user already gave you a source and a question, begin there. Skip questions they have already answered.

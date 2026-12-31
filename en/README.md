@@ -1,4 +1,4 @@
-# Heritage Kit 1.2 · Family history with AI assistants
+# Heritage Kit 1.3 · Family history with AI assistants
 
 [Українська](https://github.com/NKostruba/heritage-kit) · **English** · [MIT](LICENSE)
 
@@ -19,6 +19,19 @@ If the command is missing, start a new session in that folder and say “Read .a
 **Standalone installation.** If you chose heritage-start-en.zip instead, extract the heritage-start folder into ~/.agents/skills for Codex or ~/.claude/skills for Claude Code. On Windows, ~ is your user profile folder. Check that heritage-start contains SKILL.md and assets/kit/kit.py. Open a new session in your working folder. Both languages use the same skill name. Keep one personal installation at a time and preserve any existing copy.
 
 **Choose one edition per workspace.** The two editions use different words for claim status, evidence stance and pending archive references. Keep existing Ukrainian workspaces on the Ukrainian edition. You can ask the assistant to reply in another language without changing stored values or original quotations.
+
+## Research workshop
+
+Start with the problem in front of you. Each exercise gives you evidence to interpret before you compare your decision with a worked example. All practice families are fictional. The first exercise also includes two real archival catalog entries.
+
+| Your situation | Try this |
+|---|---|
+| The surname, age and even the entry number match | [Two boys named Lev](PRACTICE.md) · spot five errors in tables that pass the structural audit |
+| You cannot tell which household a person came from | [Three generations](FIELDWORK.md) · reconcile age ranges, namesakes and a parish change using seven excerpts |
+| You have a photo, family story or wartime notification | [Life stories](STORIES.md) · check a family account against newspapers or distinguish a disappearance from a burial |
+| Two people need the same register | [Two branches, one entry](OPERATIONS.md) · divide the work, identify coverage gaps and hand off two packets |
+
+Try asking **“Guide me through the two boys named Lev exercise. Show me the source and one question at a time. Let me propose my own solution first.”** To work on your own, run `python practice.py start Lab` in the extracted folder. Open Lab/05_Documents/K9.txt and follow the [instructions](PRACTICE.md).
 
 ## Research together
 

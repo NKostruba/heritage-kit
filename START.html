@@ -1,81 +1,159 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#390f23">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; font-src 'self' file:; base-uri 'none'; form-action 'none'">
 <title>Start here · Heritage Kit</title>
 <style>
+@font-face{font-family:Type;src:url('assets/sans.woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Type;src:url('assets/sans-uk.woff2');font-weight:200 800;font-display:swap;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Book;src:url('assets/serif.woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:Book;src:url('assets/serif-uk.woff2');font-weight:300 700;font-display:swap;unicode-range:U+0400-052F,U+2116}
+:root{--ink:#390f23;--wine:#601b35;--pink:#ffd6da;--blush:#f5e1e2;--white:#fff9f7;--pad:clamp(24px,5vw,120px);scroll-behavior:smooth}
 *{box-sizing:border-box}
-body{margin:0;background:#f8f5ed;color:#173f38;font:16px/1.55 system-ui,sans-serif}
-main,header{width:min(1020px,92%);margin:auto}
-header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-header{padding:21px 0;font-weight:650}
-a{color:inherit;text-underline-offset:4px}
-.brand{font: bold 24px Georgia,serif}
-.hero{background:#163e37;color:#fff9e9;position:relative;overflow:hidden;padding:clamp(23px,4vw,48px);border-radius:20px}
-.hero div{width:72%;position:relative}
-svg{position:absolute;width:34%;right:0;top:50%;transform:translateY(-50%)}
-h1,h2{font:normal clamp(32px,4.8vw,54px)/1.07 Georgia,serif;margin:12px 0 16px;letter-spacing:-.03em}
-h2{font-size:30px}
-.hero p{margin:0;max-width:530px;color:#d1e4d7}
-small{font-size:12px;font-weight:bold;letter-spacing:.13em;text-transform:uppercase;color:#ffce93}
-nav{display:grid;grid-template-columns:repeat(2,1fr);margin:22px 0 14px;align-items:stretch}
-button,.link{cursor:pointer;background:white;font:inherit;font-weight:600;color:inherit;border:1px solid #cdd6ca;padding:12px 17px;border-radius:12px;text-align:left;text-decoration:none}
-button:hover,.link:hover{border-color:#96502e}
-button:focus-visible,a:focus-visible{outline:3px solid #d98440;outline-offset:3px}
-nav button[aria-pressed=true]{background:#e2eddf;border:2px solid #2f6959;padding:11px 16px}
-nav span{display:block;color:#94512d;font-size:13px;margin-bottom:4px}
-article{background:white;border:1px solid #deded1;border-radius:18px;padding:clamp(18px,3vw,34px)}
-article h2{margin-top:0}
-ol{padding-left:23px}
-li{padding-left:4px;margin:9px 0}
-li::marker{font-weight:bold;color:#99512c}
-textarea,pre{display:block;background:#f6f5ee;color:#173f38;padding:16px;border:1px solid #deded1;border-radius:10px;width:100%;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-textarea{font:inherit;resize:vertical;min-height:100px}
-#copy,.link{color:white;background:#1f5146}
-.link{display:inline-block;margin-top:8px}
-details{border-top:1px solid #deded1;margin-top:22px;padding-top:16px}
-summary{cursor:pointer;font-weight:600}
-footer{padding:18px 0 35px;font-size:14px;color:#435e53}
-#notice{font-size:14px}
-@media(max-width:680px){nav{grid-template-columns:1fr;gap:7px}nav span{display:inline;margin-right:12px}.hero div{width:100%}svg{display:none}header{font-size:14px}textarea{min-height:170px}}
+body{margin:0;color:var(--ink);background:var(--white);font:500 16px/1.58 Type,sans-serif}
+button,a{font:inherit;color:inherit;padding:0;border:0;background:none;cursor:pointer;text-underline-offset:4px}
+button{line-height:1.35}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+svg{display:block;flex-shrink:0}
+h1,h2,p,blockquote,figure{margin:0}
+h1,h2,blockquote,.book{font:500 1em/1 Book,Georgia,serif;letter-spacing:-.043em}
+.cover{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:clamp(550px,78svh,1060px);background:var(--ink);color:var(--white)}
+figure{position:absolute;inset:0;z-index:-1;overflow:hidden}
+figure img{position:absolute;right:0;width:84%;height:100%;object-fit:cover;object-position:54% 8%;filter:grayscale(100%) sepia(.1) contrast(1.05);animation:develop 1.65s ease-out both}
+figure:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#350e21 0%,#350e21 16%,#390f23dd 29%,#42122c73 48%,#38102111 67%,#26091629 100%),linear-gradient(0deg,#210915eb 0%,#21091529 25%,transparent 55%,#14060ca3 100%)}
+@keyframes develop{from{transform:scale(1.045);opacity:.25}to{transform:none;opacity:1}}
+header,.brand,.topcta,.cta,.credit,footer,footer a,#copy,.row,.context,summary{display:flex;align-items:center}
+header,.credit,footer{margin:0 var(--pad);justify-content:space-between;gap:14px}
+header{padding:clamp(20px,3.8vh,44px) 0}
+.brand{font-size:clamp(28px,2.4vw,47px);gap:12px;white-space:nowrap;line-height:1.2;font-weight:600}
+.brand svg{height:1.12em;width:1.12em;color:var(--pink)}
+.lang{font:650 13px Type,sans-serif;letter-spacing:0;vertical-align:middle}
+.topcta,.cta,#copy{gap:12px;width:fit-content;border-radius:99px;font-size:15px;line-height:1.35;font-weight:700;text-decoration:none;transition:background .25s,color .25s,transform .25s}
+.topcta{border:1px solid #fffc;padding:13px 22px;background:#24041654}
+.topcta:hover,.cta:hover{background:var(--white);color:var(--ink)}
+.stage{flex:1;display:grid;align-content:center;justify-items:start;padding:clamp(20px,3svh,52px) calc(var(--pad) + 3.3vw) clamp(36px,6svh,75px)}
+.context{font-size:clamp(14px,1.14vw,20px);color:var(--pink);gap:14px}
+.context:before{content:'';width:38px;border-top:1px solid}
+h1{font-size:clamp(93px,min(11.9vw,16svh),210px);line-height:.92;letter-spacing:-.055em;margin:.14em 0 .19em -.035em}
+blockquote{font-size:clamp(24px,2.55vw,52px);line-height:1.18;letter-spacing:-.025em;text-shadow:0 2px 6px #21091566}
+.cta{margin-top:clamp(24px,4vh,52px);padding:17px 26px;background:var(--pink);color:var(--ink);gap:19px}
+.cta svg{transform:rotate(90deg)}
+.cta:focus-visible{outline-color:var(--white)}
+.credit{border-top:1px solid #fff7;gap:10px;padding:15px 0 18px;font-size:13px;flex-wrap:wrap}
+.credit span:first-child{display:flex;align-items:center;gap:10px}
+.credit span:first-child:before{content:'';width:7px;height:7px;background:var(--pink);transform:rotate(45deg)}
+#start{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(36px,7vw,136px);width:min(83.4%,1470px);margin:auto;padding:clamp(44px,6.6vw,120px) 0}
+#start>*{min-width:0}#start:focus{outline:none}
+#start .context{color:var(--wine);font-weight:700}
+h2{font-size:clamp(46px,5.2vw,92px);line-height:1;margin:18px 0 24px;text-wrap:balance}
+p{max-width:55ch}
+ol{padding-left:22px}
+li{padding-left:6px;margin:12px 0}
+li::marker{font-weight:800;color:var(--wine)}
+nav{display:flex;gap:clamp(16px,3vw,54px);border-bottom:1px solid #390f2344;margin-bottom:20px}
+nav button{padding:13px 1px;font-weight:700;color:#795565;border-bottom:3px solid transparent;margin-bottom:-1px}
+nav button[aria-pressed=true],nav button:hover{border-color:var(--wine);color:var(--ink)}
+textarea{display:block;width:100%;padding:20px;border:1px solid transparent;font:500 16px/1.55 Type,sans-serif;color:var(--ink);background:#f7e9e9;resize:vertical;min-height:136px;overflow-wrap:anywhere;border-radius:4px}
+.row{margin:18px 0 25px;flex-wrap:wrap;gap:14px}
+#copy{padding:15px 23px;color:var(--white);background:var(--ink)}
+#copy:focus-visible{outline-color:var(--ink)}
+#copy:hover{background:var(--wine)}
+#notice{font-size:14px;flex:1 1 140px}
+details{border-block:1px solid #390f2344;overflow-wrap:anywhere}
+summary{cursor:pointer;justify-content:space-between;gap:14px;font-weight:650;font-size:15px;padding:15px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:24px;line-height:1}
+details[open] summary:after{content:'−'}
+details p{font-size:15px;margin-bottom:17px}
+footer{border-top:1px solid #390f2344;flex-wrap:wrap;padding:22px 0 32px;font-size:14px}
+footer a{gap:12px;font-weight:700}
+@media(max-width:900px){
+.stage{padding-inline:var(--pad)}
+#start{width:auto;margin:0 var(--pad);gap:38px}
+}
+@media(max-width:760px){
+#start{grid-template-columns:1fr;gap:16px}
+#start p{max-width:none}
+}
+@media(max-width:640px){
+:root{--pad:20px}
+.cover{min-height:clamp(596px,92svh,820px)}
+header{padding:16px 0;gap:8px}
+.brand{font-size:25px;gap:7px;position:relative}
+.lang{margin:0;padding:0;border:0;position:absolute;top:100%;left:35px;font-size:11px}
+.topcta{font-size:13px;padding:11px 15px;gap:6px}
+.topcta svg{display:none}
+figure img{width:100%;height:74%;object-position:59% 34%}
+figure:after{background:linear-gradient(0deg,var(--ink) 0%,var(--ink) 26%,#390f23dc 40%,#390f2340 61%,#390f230e 79%,#170710be)}
+.stage{align-content:end;padding-block:max(192px,24svh) 26px}
+h1{font-size:clamp(74px,20vw,108px);margin:.14em 0 .18em}
+blockquote{font-size:clamp(21px,5.9vw,32px)}
+.credit{font-size:12px;padding:13px 0;gap:4px 14px}
+.credit span:first-child{display:none}
+.cta{padding:15px 21px}
+h2{font-size:clamp(42px,11vw,60px)}
+}
+@media(max-width:365px){
+:root{--pad:15px}
+.brand{font-size:22px}
+.topcta{padding:10px;font-size:12px}
+.lang{left:30px}
+textarea{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<header><span class="brand">Heritage Kit · English</span><a href="demo.html">Preview the album ↗</a></header>
+</head>
+<body>
 <main>
-<section class="hero">
-<svg viewBox="0 0 320 300" fill="none" stroke="#eac892" stroke-width="2" aria-hidden="true">
-<defs><g id="leaf"><path d="M0 0Q-39-21 0-60Q39-21 0 0ZM0 0V-39" fill="#326053"/></g></defs>
-<path d="M160 300V82M160 246Q69 206 69 132M160 222Q251 182 251 108M160 154Q112 130 112 78M160 130Q205 115 205 57M84 190L57 181M230 169L261 151"/>
-<use href="#leaf" x="160" y="82"/><use href="#leaf" transform="translate(69 132) rotate(-17)"/><use href="#leaf" transform="translate(251 108) rotate(33)"/>
-<use href="#leaf" transform="translate(112 78) rotate(-43)"/><use href="#leaf" transform="translate(205 57) rotate(24)"/><use href="#leaf" transform="translate(57 181) rotate(-70)"/><use href="#leaf" transform="translate(261 151) rotate(59)"/>
-<g fill="#eac892"><circle cx="160" cy="246" r="6"/><circle cx="160" cy="154" r="5"/><circle cx="160" cy="222" r="5"/></g>
-</svg>
-<div><small>Family history</small><h1>Who comes to mind?</h1>
-<p>“My great-grandmother made clothes in Poltava. All I have is a photograph. How can I learn more about her?”</p></div>
+<section class="cover">
+<figure><img src="assets/orysia.jpg" alt="Illustration of Orysia at a loom"></figure>
+<header><span class="brand book"><svg viewBox="0 0 42 42" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M21 1 32 12 12 32 1 21 21 1ZM21 41 10 30 30 10 41 21 21 41ZM21 7 35 21 21 35 7 21Z"/><path d="m3 3 36 36m0-36L3 39"/><path fill="currentColor" d="m21 16 5 5-5 5-5-5Z"/></svg><span>Heritage Kit<span class="lang"> · English</span></span></span><a class="topcta" href="demo.html"><svg width="21" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M12 4Q6 1 1 3v14q5-2 11 1 6-3 11-1V3Q18 1 12 4v14Z"/></svg>Preview the album</a></header>
+<div class="stage">
+<p class="context">A family letter · Line 3</p>
+<h1>Orysia<br>Likhtar</h1>
+<blockquote>“In 1912 I learned to weave.”</blockquote>
+<a class="cta" href="#start">Start your own story<svg width="20" height="16" viewBox="0 0 20 16" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><path d="M0 8h18m-6-6 6 6-6 6"/></svg></a>
+</div>
+<div class="credit"><span>From the Likhtar family album</span><span>Fictional family · AI-generated illustration</span></div>
 </section>
-<article style="margin-top:20px">
-<h2>Start a conversation</h2>
+<section id="start" tabindex="-1">
+<div>
+<p class="context">Your family history</p>
+<h2>Who comes to mind?</h2>
+<p>Start with a memory. Your assistant will help you set up a personal or shared workspace, find a source and check the evidence. You can add documents later.</p>
 <ol><li>Extract the entire Heritage Kit archive. Open the folder containing kit.py in <b>Codex</b> or <b>Claude Code</b>. The heritage-start skill is included.</li>
 <li>Choose your app and paste the message below into the chat. Add a memory if you like, or send the prompt as it stands.</li></ol>
+</div>
+<div>
 <nav aria-label="App"><button id="codex" aria-pressed="true">Codex</button><button id="claude" aria-pressed="false">Claude Code</button></nav>
 <textarea id="prompt" aria-label="First message" readonly></textarea>
-<div class="row"><button id="copy">Copy prompt</button><span id="notice" role="status"></span></div>
-<p>Your assistant will ask what you remember and what you already have. It will help you set up a personal or shared workspace, find a source and check the evidence. You can add documents later.</p>
+<div class="row"><button id="copy"><svg width="17" height="18" viewBox="0 0 17 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="5" width="11" height="12" rx="1.5"/><path d="M5 5V2a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-3"/></svg>Copy prompt</button><span id="notice" role="status"></span></div>
 <details><summary>Missing command or using the standalone skill?</summary>
 <p>With the full kit, open a new session in this folder and say “Read .agents/skills/heritage-start/SKILL.md and guide me through my first family history search.”</p>
 <p>With heritage-start.zip, extract the heritage-start folder into ~/.agents/skills for Codex or ~/.claude/skills for Claude Code. On Windows, ~ is your user profile folder. Start a new session in your working folder. <a href="README.md">Setup guide</a></p></details>
-</article>
-<footer><span>Share only material you have permission to use.</span><a href="demo.html">Explore a sample family album ↗</a></footer>
+</div>
+</section>
 </main>
+<footer><span>Share only material you have permission to use.</span><a href="demo.html">Explore the sample family album ↗</a></footer>
 <script>
 const $=id=>document.getElementById(id);
 function choose(id){
  for(const key of ['codex','claude'])$(key).setAttribute('aria-pressed',String(key===id));
  $('prompt').value=(id==='codex'?'$':'/')+'heritage-start Help me research my family history. Guide me from my first memory to checking the evidence, one step at a time.';
- $('notice').textContent='';
+ $('notice').textContent='';fit();
 }
 for(const key of ['codex','claude'])$(key).onclick=()=>choose(key);
+function fit(){
+ const field=$('prompt');
+ field.style.height='auto';
+ field.style.height=(field.scrollHeight+3)+'px';
+}
 choose('codex');
+window.addEventListener('resize',fit);
+if(document.fonts) document.fonts.ready.then(fit);
 $('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText($('prompt').value);$('notice').textContent='Copied. Paste the prompt into your chat.'}
  catch{ $('prompt').focus();$('prompt').select();$('notice').textContent='Text selected. Press Ctrl+C or ⌘C to copy.'}

@@ -1,4 +1,4 @@
-"""Preview, copy or verify a Heritage Kit 1.5 workspace."""
+"""Preview, copy or verify a Heritage Kit 1.5.x or 1.6.0 workspace."""
 import argparse
 import contextlib
 import csv
@@ -27,6 +27,23 @@ METHOD.md AGENTS.md CLAUDE.md WORKFLOW.md test_kit.py team.py TEAM.md demo.html 
 .claude/skills/heritage-start/SKILL.md""".split())
 for role in ('coordinator', 'downloader', 'family', 'reviewer', 'presenter'):
     LEGACY.update((f'.codex/agents/{role}.toml', f'.claude/agents/{role}.md'))
+
+
+# Fixed source layouts. Never infer which user files to replace from the new kit.
+V16 = LEGACY | set("""provenance.py PROVENANCE.md test_provenance.py upgrade.py
+UPGRADE.md test_upgrade.py excerpts.py EXCERPTS.md test_excerpts.py RELATIONSHIPS.md""".split())
+ARCHIVE16 = '09_Backups/upgrade-v1.6'
+MANIFEST16 = ARCHIVE16 + '/manifest.json'
+
+
+def layout(items):
+    if '.heritage-schema' in items:
+        return '1.6.0', V16, ARCHIVE16, MANIFEST16
+    return '1.5.x', LEGACY, ARCHIVE, MANIFEST
+
+
+def archived_names(files):
+    return files | {'.heritage-language', '.heritage-schema'}
 
 
 def require(ok, message):
@@ -107,16 +124,35 @@ def audit(root):
         kit.audit(root)
 
 
+def previous_backups(src, before):
+    # A previous migration snapshot may legitimately predate edits to live tables.
+    # Check its archived originals only and keep the whole snapshot in the new copy.
+    if MANIFEST not in before:
+        return
+    old = json.loads((src/MANIFEST).read_text(encoding='utf8'))
+    require(isinstance(old, dict) and old.get('language') == kit.LANGUAGE and
+            old.get('schema') == 2 and isinstance(old.get('before'), dict) and
+            LEGACY.issubset(old['before']), 'Invalid prior migration record')
+    for name in archived_names(LEGACY).intersection(old['before']):
+        backup = ARCHIVE + '/' + name + '.bak'
+        require(before.get(backup) and before[backup] == old['before'][name],
+                f'Prior backup mismatch: {name}')
+
+
 def verify(root):
     root = root_path(Path(root))
     current = inventory(root)
     require((root/'.heritage-schema').read_bytes() == b'2', 'Expected schema 2')
-    checksum = current.pop(MANIFEST)
-    history = json.loads((root/MANIFEST).read_text(encoding='utf8'))
+    manifest = MANIFEST16 if MANIFEST16 in current else MANIFEST
+    checksum = current.pop(manifest)
+    history = json.loads((root/manifest).read_text(encoding='utf8'))
+    version, files, archive, expected_manifest = layout(history['before'])
+    require(expected_manifest == manifest and history.get('source_version', version) == version
+            and files.issubset(history['before']), 'Wrong migration record')
     require(history['language'] == kit.LANGUAGE and history['schema'] == 2 and
             current == history['after'], 'Snapshot mismatch')
     for name, old in history['before'].items():
-        target = ARCHIVE + '/' + name + '.bak' if name in LEGACY or name == '.heritage-language' else name
+        target = archive + '/' + name + '.bak' if name in archived_names(files) else name
         require(current[target] == old, f'Original content mismatch: {name}')
     audit(root)
     print('SHA-256', checksum)
@@ -149,10 +185,14 @@ def migrate(source, destination, apply=False):
             'Choose a new sibling folder')
     require(not kit.ROOT.is_relative_to(src), 'Run from a separate trusted kit')
     before = inventory(src)
-    require('.heritage' in before and '.heritage-schema' not in before and LEGACY.issubset(before), 'Expected a complete 1.5 workspace')
-    require(all(before[x] for x in LEGACY), 'Missing legacy files')
+    version, files, archive, manifest = layout(before)
+    require(before.get('.heritage') and all(before.get(x) for x in files),
+            'Expected a complete 1.5.x or 1.6.0 workspace')
+    if version == '1.6.0':
+        require(before.get('.heritage-language'), 'Missing language marker')
+        previous_backups(src, before)
     audit(src)
-    archived = LEGACY | {'.heritage-language'}
+    archived = archived_names(files)
     keep = {n: h for n, h in before.items() if n not in archived}
     incoming = {}
     for name in kit.FILES:
@@ -167,7 +207,7 @@ def migrate(source, destination, apply=False):
     markers = {'.heritage-language': kit.LANGUAGE.encode('ascii'), '.heritage-schema': b'2'}
     expected = dict(keep)
     names = {key(n): n for n in keep}
-    require(key(ARCHIVE) not in names, 'Backup folder already exists')
+    require(key(archive) not in names, 'Backup folder already exists')
 
     def add(name, value):
         for parent in reversed(Path(name).parents):
@@ -185,7 +225,7 @@ def migrate(source, destination, apply=False):
     for n, raw in markers.items():
         add(n, hashlib.sha256(raw).hexdigest())
     for n in sorted(archived.intersection(before)):
-        add(ARCHIVE + '/' + n + '.bak', before[n])
+        add(archive + '/' + n + '.bak', before[n])
     missing = {}
     for table in kit.EXTRA:
         name = kit.table(src, table).relative_to(src).as_posix()
@@ -193,8 +233,8 @@ def migrate(source, destination, apply=False):
             raw = (';'.join(kit.TABLES[table].split()) + '\r\n').encode('utf-8-sig')
             missing[table] = name
             add(name, hashlib.sha256(raw).hexdigest())
-    changed = sorted(n for n in LEGACY if before[n] != incoming.get(n))
-    print('1.5 → 2', kit.LANGUAGE, dest)
+    changed = sorted(n for n in files if before[n] != incoming.get(n))
+    print(version, '→ 1.7.0', kit.LANGUAGE, dest, manifest)
     print('Old kit files differing from new kit:', ', '.join(changed) or '—')
     if not apply:
         print('Preview only. No files written.')
@@ -203,7 +243,7 @@ def migrate(source, destination, apply=False):
         stage = Path(tmp)/'copy'
         stage.mkdir(mode=0o700)
         for n, h in before.items():
-            target = stage/ARCHIVE/(n + '.bak') if n in archived else stage/n
+            target = stage/archive/(n + '.bak') if n in archived else stage/n
             if h is None:
                 target.mkdir(parents=True, exist_ok=True)
             else:
@@ -218,8 +258,8 @@ def migrate(source, destination, apply=False):
             (stage/n).write_bytes(raw)
         for table in missing:
             kit.save(stage, table, [])
-        history = dict(language=kit.LANGUAGE, schema=2, before=before, after=expected)
-        (stage/MANIFEST).write_text(json.dumps(history, ensure_ascii=False, sort_keys=True), encoding='utf8')
+        history = dict(source_version=version, language=kit.LANGUAGE, schema=2, before=before, after=expected)
+        (stage/manifest).write_text(json.dumps(history, ensure_ascii=False, sort_keys=True), encoding='utf8')
         checksum = verify(stage)
         require(inventory(src) == before, 'Source changed during migration')
         publish(stage, dest)

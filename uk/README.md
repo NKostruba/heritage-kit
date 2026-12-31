@@ -1,6 +1,8 @@
-# Heritage Kit 1.6.0 · родинне дослідження з агентами
+# Heritage Kit 1.7.0 · родинне дослідження з агентами
 
 **Українська** · [English guide](https://github.com/NKostruba/heritage-kit/blob/main/README.md) · [Download English kit](https://github.com/NKostruba/heritage-kit/releases/latest/download/Heritage-Kit.zip) · [MIT](LICENSE)
+
+[Сайт](https://nkostruba.github.io/heritage-kit/?uk) · [Переглянути альбом](https://nkostruba.github.io/heritage-kit/demo-uk.html)
 
 > «Прабабуся шила одяг у Полтаві. У нас лишилася одна фотографія. Як дізнатися про неї більше?»
 
@@ -135,3 +137,5 @@ python kit.py audit
 ## Перевірки у 1.6
 
 Перегляньте [типи зв’язків і робочі версії](RELATIONSHIPS.md), [контрольні суми й залежності](PROVENANCE.md) та [дозволені фрагменти зображень](EXCERPTS.md). Для проєкту 1.5 спочатку пройдіть [репетицію оновлення та відкату](UPGRADE.md).
+
+В інтерфейсі Generations демо містить вигадані ілюстрації ШІ. Особисті альбоми включають локальні шрифти та дозволені фрагменти без демонстраційних портретів. Шрифти [Manrope](assets/manrope-LICENSE.txt) і [Cormorant Garamond](assets/cormorant-garamond-LICENSE.txt) зберігають ліцензію SIL Open Font License. Для 1.5.x чи 1.6.0 виконайте [інструкцію оновлення](UPGRADE.md), перевірте дозволи й створіть альбом заново.

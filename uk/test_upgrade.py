@@ -42,6 +42,74 @@ class UpgradeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             upgrade.verify(self.dst)
 
+    def make16(self, prior=False):
+        root = self.src.with_name('Family16')
+        with patch.object(kit, 'FILES', sorted(upgrade.V16)):
+            if prior:
+                upgrade.migrate(self.src, root, True)
+            else:
+                kit.init(root, False)
+        (root/'view.html').write_bytes((root/'view.html').read_bytes() + b'<!-- local -->')
+        (root/'upgrade.py').write_bytes(b'local 1.6 tool')
+        return root
+
+    def test_16_workspace(self):
+        src = self.make16()
+        before = upgrade.inventory(src)
+        upgrade.migrate(src, self.dst)
+        self.assertFalse(self.dst.exists())
+        sha = upgrade.migrate(src, self.dst, True)
+        self.assertEqual(sha, upgrade.verify(self.dst))
+        self.assertEqual(before, upgrade.inventory(src))
+        for name in ('view.html', 'upgrade.py', '.heritage-schema', '.heritage-language'):
+            self.assertEqual((self.dst/upgrade.ARCHIVE16/(name+'.bak')).read_bytes(),
+                             (src/name).read_bytes())
+        for name in kit.FILES:
+            self.assertEqual((self.dst/name).read_bytes(), (kit.ROOT/name).read_bytes())
+        self.assertFalse((self.dst/upgrade.MANIFEST).exists())
+
+    def test_16_keeps_prior_snapshot_and_subsequent_edits(self):
+        src = self.make16(prior=True)
+        journal = '03_Families/lantern/journal.md'
+        (src/journal).write_bytes(b'work after the first upgrade')
+        upgrade.migrate(src, self.dst, True)
+        for name in (journal, upgrade.MANIFEST, upgrade.ARCHIVE+'/kit.py.bak'):
+            self.assertEqual((src/name).read_bytes(), (self.dst/name).read_bytes())
+        self.assertTrue(upgrade.verify(self.dst))
+        (self.dst/upgrade.ARCHIVE/'kit.py.bak').write_bytes(b'changed')
+        with self.assertRaises(ValueError):
+            upgrade.verify(self.dst)
+
+    def test_16_rejects_tampered_prior_backup(self):
+        src = self.make16(prior=True)
+        (src/upgrade.ARCHIVE/'kit.py.bak').write_bytes(b'changed')
+        with self.assertRaises(ValueError):
+            upgrade.migrate(src, self.dst, True)
+        self.assertFalse(self.dst.exists())
+
+    def test_16_rejects_reserved_path_collision(self):
+        src = self.make16()
+        for name in [upgrade.ARCHIVE16, *sorted(set(kit.FILES) - upgrade.V16)]:
+            p = src/name
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b'private')
+            with self.assertRaises(ValueError):
+                upgrade.migrate(src, self.dst, True)
+            self.assertEqual(p.read_bytes(), b'private')
+            p.unlink()
+        self.assertFalse(self.dst.exists())
+
+    def test_16_requires_complete_workspace(self):
+        src = self.make16()
+        (src/'.heritage-schema').write_bytes(b'99')
+        with self.assertRaises(ValueError):
+            upgrade.migrate(src, self.dst, True)
+        (src/'.heritage-schema').write_bytes(b'2')
+        (src/'excerpts.py').unlink()
+        with self.assertRaises(ValueError):
+            upgrade.migrate(src, self.dst, True)
+        self.assertFalse(self.dst.exists())
+
     def test_conflicts(self):
         other = self.dst.with_name('Existing')
         other.mkdir()

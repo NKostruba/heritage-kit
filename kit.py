@@ -1,5 +1,6 @@
 """Heritage Kit · offline research workspace."""
 import argparse
+import base64
 import team
 import csv
 import json
@@ -29,7 +30,8 @@ TABLES = {
     'requests': 'id branch key person place period event reason target',
     'assignments': 'branch owner key scope status resume',
 }
-FILES = ['provenance.py', 'PROVENANCE.md', 'test_provenance.py', 'upgrade.py', 'UPGRADE.md', 'test_upgrade.py', 'excerpts.py', 'EXCERPTS.md', 'test_excerpts.py', 'RELATIONSHIPS.md'] + ['checks.py', 'links.py', 'coverage_log.py', 'CHECKS.md', 'LINKS.md', 'COVERAGE.md'] + ['FIRST-CASE.md', 'SEARCH.md', 'ROLES.md', 'READING.md', 'CONTINUE.md'] + ['PRACTICE.md', 'FIELDWORK.md', 'STORIES.md', 'OPERATIONS.md', 'practice.py'] + ['LICENSE','kit.py','fetch.py','view.html','README.md','METHOD.md','AGENTS.md','CLAUDE.md','WORKFLOW.md','test_kit.py','team.py','TEAM.md','demo.html','START.html',
+ASSETS = ['orysia.jpg', 'family.jpg', 'letter.jpg', 'sans.woff2', 'sans-uk.woff2', 'serif.woff2', 'serif-uk.woff2', 'manrope-LICENSE.txt', 'cormorant-garamond-LICENSE.txt']
+FILES = ["assets/"+n for n in ASSETS] + ['provenance.py', 'PROVENANCE.md', 'test_provenance.py', 'upgrade.py', 'UPGRADE.md', 'test_upgrade.py', 'excerpts.py', 'EXCERPTS.md', 'test_excerpts.py', 'RELATIONSHIPS.md'] + ['checks.py', 'links.py', 'coverage_log.py', 'CHECKS.md', 'LINKS.md', 'COVERAGE.md'] + ['FIRST-CASE.md', 'SEARCH.md', 'ROLES.md', 'READING.md', 'CONTINUE.md'] + ['PRACTICE.md', 'FIELDWORK.md', 'STORIES.md', 'OPERATIONS.md', 'practice.py'] + ['LICENSE','kit.py','fetch.py','view.html','README.md','METHOD.md','AGENTS.md','CLAUDE.md','WORKFLOW.md','test_kit.py','team.py','TEAM.md','demo.html','START.html',
          '.agents/skills/heritage-start/SKILL.md','.agents/skills/heritage-start/agents/openai.yaml',
          '.claude/skills/heritage-start/SKILL.md']
 ROLES = ['coordinator','downloader','family','reviewer','presenter']
@@ -241,6 +243,19 @@ def audit(root):
     print('People',len(people),'· mentions',len(mentions),'· open questions',sum(r['status']=='open' for r in data['review']))
     return data
 
+def album_assets(demo):
+    folder=ROOT/'assets'
+    names={'sans':'sans.woff2','sansUk':'sans-uk.woff2','serif':'serif.woff2','serifUk':'serif-uk.woff2'}
+    if demo:
+        names.update(orysia='orysia.jpg',family='family.jpg',letter='letter.jpg')
+    result={}
+    for key,name in names.items():
+        mime='font/woff2' if name.endswith('.woff2') else 'image/jpeg'
+        result[key]='data:'+mime+';base64,'+base64.b64encode((folder/name).read_bytes()).decode('ascii')
+    result['licenses']=[(folder/name).read_text(encoding='utf8') for name in ASSETS if name.endswith('LICENSE.txt')]
+    return result
+
+
 def album_html(root):
     d=audit(root)
     people={r['id']:dict(id=r['id'],name=r['name'],bio=r['bio'],parents=[])
@@ -264,6 +279,7 @@ def album_html(root):
         events.append(event)
     obj=dict(title='Family Memories',demo=(root/'.heritage').read_text(encoding='utf8')=='demo',
              people=list(people.values()),events=events)
+    obj['assets']=album_assets(obj['demo'])
     html=(ROOT/'view.html').read_text(encoding='utf8').replace('__DATA__',json.dumps(obj,ensure_ascii=False).replace('<',r'\u003c'))
     return html
 

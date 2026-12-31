@@ -1,6 +1,8 @@
-# Heritage Kit 1.6.0 · Family history with AI assistants
+# Heritage Kit 1.7.0 · Family history with AI assistants
 
 **English** · [Українська](https://github.com/NKostruba/heritage-kit/blob/main/uk/README.md) · [MIT](LICENSE)
+
+[Website](https://nkostruba.github.io/heritage-kit/) · [Explore the album](https://nkostruba.github.io/heritage-kit/demo.html)
 
 > “My great-grandmother made clothes in Poltava. We only have one photograph. How can we find out more about her?”
 
@@ -127,3 +129,5 @@ Review [relationship types and working hypotheses](RELATIONSHIPS.md), [source ha
 Share the original release ZIP. A working folder may contain private logs, addresses and handoff packets. For a family viewing, use only a reviewed album.html. Visible data is embedded as plain text. Editing a CSV does not recall older copies.
 
 The code, instructions and fictional example are distributed under the [MIT License](LICENSE). Personal family materials are outside the distribution.
+
+The Generations interface includes fictional AI illustrations in the demo. Personal albums embed local fonts and approved excerpts. The demo portraits never stand in for your relatives. [Manrope](assets/manrope-LICENSE.txt) and [Cormorant Garamond](assets/cormorant-garamond-LICENSE.txt) retain the SIL Open Font License. For 1.5.x or 1.6.0 follow the [upgrade guide](UPGRADE.md), review permissions and regenerate your album.

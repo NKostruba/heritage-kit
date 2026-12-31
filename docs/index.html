@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#390f23">
+<title>Generations • Heritage Kit</title>
+<style>
+@font-face{font-family:Type;src:url('assets/sans.woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:Type;src:url('assets/sans-uk.woff2');font-weight:200 800;font-display:swap;unicode-range:U+0400-052F,U+2116}
+@font-face{font-family:Book;src:url('assets/serif.woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:Book;src:url('assets/serif-uk.woff2');font-weight:300 700;font-display:swap;unicode-range:U+0400-052F,U+2116}
+:root{--ink:#390f23;--wine:#601b35;--pink:#ffd6da;--blush:#f5e1e2;--white:#fff9f7;--pad:clamp(24px,5vw,120px)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--white);background:var(--ink);font:500 16px/1.58 Type,sans-serif}
+main{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;overflow:clip}
+button,a{font:inherit;color:inherit;text-decoration:none;padding:0;border:0;background:none;cursor:pointer}
+button{line-height:1.35}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+svg{display:block;flex-shrink:0}
+h1,h2,p,blockquote{margin:0}
+h1,h2,blockquote,.book{font:500 1em/1 Book,Georgia,serif;letter-spacing:-.043em}
+.cover{position:absolute;inset:0;z-index:-1;background:var(--ink);overflow:hidden}
+.cover img{position:absolute;right:0;width:84%;height:100%;object-fit:cover;object-position:54% 8%;filter:grayscale(100%) sepia(.1) contrast(1.05);animation:develop 1.65s ease-out both}
+.cover:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#350e21 0%,#350e21 16%,#390f23dd 29%,#42122c73 48%,#38102111 67%,#26091629 100%),linear-gradient(0deg,#210915eb 0%,#21091529 25%,transparent 55%,#14060c8f 100%)}
+@keyframes develop{from{transform:scale(1.055);opacity:.25}to{transform:none;opacity:1}}
+@keyframes turn{from{opacity:0;transform:translateX(1.2rem)}to{opacity:1;transform:none}}
+header,footer,.row,.brand,.languages,.progress,.turns,.profilelink{display:flex;align-items:center}
+header,footer{margin:0 var(--pad);justify-content:space-between;gap:14px}
+header{padding:clamp(19px,3.8vh,44px) 0}
+.brand{font-size:clamp(28px,2.4vw,47px);gap:12px;white-space:nowrap;line-height:1.2;font-weight:600}
+.brand svg{height:1.12em;width:1.12em;color:var(--pink)}
+.row{gap:clamp(18px,3vw,54px)}
+.languages{gap:10px;font-size:13px;font-weight:700}
+.languages button{padding:7px 0;opacity:.72}
+.languages button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}
+.languages i{height:12px;border-left:1px solid;opacity:.5}
+.topcta{border:1px solid #fff9;padding:12px 23px;border-radius:99px;font-size:14px;font-weight:650;transition:background .25s,color .25s}
+.topcta:hover,.round:hover,.round:focus-visible{background:var(--white);color:var(--ink)}
+.stage{flex:1;display:grid;align-items:center;padding:clamp(25px,5vh,85px) var(--pad);animation:turn .6s both}
+.hero{margin-left:3.3vw;width:fit-content}
+.context{font-size:clamp(14px,1.14vw,20px);color:var(--pink);display:flex;align-items:center;gap:14px}
+.context:before{content:'';width:38px;border-top:1px solid}
+.hero h1{font-size:clamp(104px,min(11.9vw,19svh),236px);line-height:.948;letter-spacing:-.055em;margin:.12em 0 .17em -.035em;font-weight:500}
+.hero blockquote{font-size:clamp(25px,2.55vw,52px);font-weight:500;line-height:1.2;letter-spacing:-.025em}
+.cta{margin-top:clamp(24px,4.6vh,60px);padding:17px 27px;background:var(--pink);color:var(--ink);font-size:15px;display:inline-flex;gap:18px;align-items:center;border-radius:99px;font-weight:750;transition:background .25s,transform .25s}
+.cta:hover{background:white;transform:translateY(-2px)}
+.profilelink{position:absolute;bottom:clamp(152px,18vh,210px);right:var(--pad);gap:12px;font-size:14px;text-shadow:0 1px 5px #180611}
+.profilelink span{background:#30091eb3;border:1px solid #fff9;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:21px;transition:transform .35s}
+.profilelink:hover span{transform:rotate(90deg)}
+footer{border-top:1px solid #ffefee5e;flex-wrap:wrap;padding:21px 0 22px}
+nav{display:flex;gap:clamp(18px,3.3vw,75px)}
+nav button{display:flex;align-items:baseline;gap:10px;font-size:clamp(14px,1.05vw,19px);font-weight:600;opacity:.75;transition:opacity .2s}
+nav button.active,nav button:hover{opacity:1;color:var(--pink)}
+nav button.active:before{content:'';width:8px;height:8px;align-self:center;background:currentColor;transform:rotate(45deg)}
+nav .book{font-size:1.42em;font-variant-numeric:lining-nums}
+.turns{gap:10px}
+.round{width:46px;height:46px;display:grid;place-items:center;border:1px solid #fffb;border-radius:50%;transition:background .25s,color .25s}
+.back svg{transform:rotate(180deg)}
+.meta{font-size:12px;display:flex;align-items:center;justify-content:space-between;flex-basis:100%;opacity:.84}
+.meta a:hover,.link:hover{text-decoration:underline;text-underline-offset:4px}
+.light{background:var(--blush);color:var(--ink)}
+.light .topcta,.light .round,.light footer{border-color:#390f2355}
+.light .brand svg,.light nav button.active,.light nav button:hover,.light .context{color:var(--wine)}
+.light .topcta:hover,.light .round:hover{color:var(--white);background:var(--ink)}
+.page h1{font-size:clamp(58px,6.6vw,144px);line-height:1}
+.page>p{margin-top:16px}
+.tree{text-align:center}
+.nodes{display:grid;grid-template-columns:1fr 1fr;width:min(760px,100%);margin:0 auto}
+.node{display:grid;justify-items:center;gap:4px;position:relative}
+.node .book{font-size:clamp(25px,2.6vw,46px);margin-top:5px;font-weight:600}
+.node:hover .book{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.node small{font-size:13px}
+.avatar{display:grid;place-items:center;width:clamp(70px,9vh,118px);aspect-ratio:1;border-radius:50%;font:500 34px Book;background:var(--wine);color:var(--blush);transition:transform .3s;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:62% 35%;filter:grayscale(1)}
+.node:hover .avatar{transform:scale(1.06)}
+.union{position:absolute;top:clamp(35px,4.5vh,59px);left:calc(50% + clamp(40px,5vh,66px));width:calc(100% - clamp(80px,10vh,132px));border-top:1px solid #601b3575}
+.union:before{content:'';position:absolute;top:-5px;left:calc(50% - 5px);height:9px;width:9px;transform:rotate(45deg);background:var(--wine)}
+.union:after{content:'';position:absolute;top:0;left:50%;height:calc(100% + clamp(35px,4.5vh,59px) + 60px + 2.5vh);border-left:1px solid #601b3575}
+.fork{width:50%;height:2.5vh;grid-column:1/-1;border:1px solid #601b3575;border-bottom:0;margin:2.5vh auto 8px;position:relative}
+.fork:after{content:'';position:absolute;left:50%;bottom:100%;height:calc(2.5vh + 60px + clamp(35px,4.5vh,59px));border-left:1px solid #601b3575}
+.union:after{display:none}
+.tree h1{margin-bottom:4vh}
+.spread{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:7vw;width:min(1320px,100%);margin:auto}
+.spread .context{margin-bottom:26px}
+.spread p{margin-top:20px;max-width:48ch}
+details{border-top:1px solid #390f2366}
+details:last-child{border-bottom:1px solid #390f2366}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;padding:20px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:24px}
+details[open] summary:after{content:'−'}
+summary .book{font-size:32px;font-weight:600}
+.entry{padding:0 0 24px}
+.entry blockquote{font-size:clamp(28px,2.5vw,52px);line-height:1.12}
+.entry p{font-size:15px}
+.link{display:inline-flex;align-items:center;gap:12px;font-weight:700;margin-top:22px}
+.get{background:radial-gradient(ellipse at 70% 80%,#601b35,var(--ink))}
+.guide{border-left:1px solid #ffffff50;padding-left:4vw}
+.guide li{margin:20px 0}
+.guide ol{padding-left:22px}
+code{font-size:14px;background:#ffffff16;padding:2px 6px;overflow-wrap:anywhere}
+dialog{background:var(--blush);border:0;color:var(--ink);margin:0 0 0 auto;padding:0;width:min(540px,100%);max-width:none;min-height:100dvh;max-height:100dvh}
+dialog[open]{animation:turn .4s both}
+dialog::backdrop{background:#210717a8}
+dialog .close{position:absolute;right:20px;top:20px;border-radius:50%;height:44px;width:44px;background:var(--ink);color:var(--white);font-size:27px}
+.bio{padding:clamp(24px,4vw,60px)}
+.bio h2{font-size:clamp(52px,5vw,94px);margin:34px 0 18px}
+.bio p{margin:18px 0}
+.bio h3{margin-top:38px;font-size:16px}
+.kin{width:100%;display:flex;justify-content:space-between;gap:12px;border-top:1px solid #390f2344;padding:16px 0;text-align:left}
+.kin:hover{text-decoration:underline}
+.mini{width:100%;display:block;object-fit:cover;aspect-ratio:1.95;object-position:center 35%;filter:grayscale(1)}
+@media(max-width:850px){
+.hero{margin-left:0}.hero h1{font-size:clamp(93px,14vw,134px)}.profilelink{bottom:165px}.spread{grid-template-columns:1fr;gap:32px}.guide{border:0;padding:0}.stage{padding-block:26px}nav{gap:22px}nav .book{display:none}
+}
+@media(max-width:640px){
+:root{--pad:20px}
+header{padding:18px 0;gap:8px}.brand{font-size:24px;gap:7px}.topcta{display:none}.languages{gap:8px}
+.cover img{width:100%;height:76%;object-position:59% 34%}
+.cover:after{background:linear-gradient(0deg,var(--ink) 0%,var(--ink) 24%,#390f23cd 39%,#390f2340 62%,#390f230e 79%,#17071090)}
+.stage{display:block;padding:18px var(--pad) 28px}
+.home .stage{display:flex;align-items:flex-end;min-height:560px;padding-top:max(205px,27svh)}
+.hero h1{font-size:clamp(78px,21vw,110px);margin:.15em 0 .16em}
+.hero blockquote{font-size:clamp(22px,6.15vw,32px)}
+.context{font-size:13px;gap:10px}.context:before{width:24px}
+.cta{padding:13px 20px;font-size:14px;gap:12px;margin-top:22px}
+.profilelink{position:static;display:inline-flex;margin:0 0 0 12px;font-size:13px;gap:6px}
+.profilelink span{display:none}
+footer{padding:14px 0 16px;gap:14px}
+nav{width:100%;display:grid;grid-template-columns:repeat(4,auto);gap:8px}
+nav button{font-size:clamp(11px,3.35vw,13px);justify-content:center;min-height:36px}
+nav button.active:before{display:none}nav button.active{text-decoration:underline;text-underline-offset:6px}
+.turns{display:none}
+.meta{font-size:11px;gap:10px}
+.page h1{font-size:47px}
+.node .book{font-size:24px;max-width:8ch}.node small{font-size:11px}.fork:after{height:calc(2.5vh + 87px + clamp(35px,4.5vh,59px))}
+summary .book{font-size:26px}summary{gap:10px}
+.spread p{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hero h1{font-size:clamp(72px,min(8.65vw,15svh),190px);line-height:.96;letter-spacing:-.061em;margin:.22em 0 .23em}
+.hero h1 em{font-weight:500;font-style:normal;color:var(--pink)}
+.hero .about{font-size:clamp(16px,1.22vw,22px);max-width:39ch;color:#fff4f3;line-height:1.55;text-wrap:pretty}
+.home .cover:after{background:linear-gradient(90deg,#350e21 0%,#350e21 16%,#390f23ed 29%,#42122c83 47%,#38102111 67%,#26091629 100%),linear-gradient(0deg,#210915eb 0%,#21091529 25%,transparent 55%,#14060c9c 100%)}
+.actions{display:flex;align-items:baseline;gap:26px;flex-wrap:wrap}
+.actions .link{margin:0;color:inherit;font-weight:700;font-size:15px}
+.meta{gap:14px}.meta>span{display:flex;align-items:center;gap:16px}
+.link{text-align:left}.link svg{display:inline-block}
+.stamp{display:block;width:min(345px,85%);margin-top:24px;transform:rotate(-3deg);box-shadow:0 12px 30px #340b202b}
+.guide{min-width:0}.guide code{font-size:14px;overflow-wrap:anywhere}
+.page a.link{display:inline-flex}.get .page .link{color:var(--pink)}
+.get a.link:hover,.get button.link:hover{text-decoration:underline}
+.links{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+.light .page .cta{color:white;background:var(--ink);margin-top:22px}
+.light .page .cta:hover{background:var(--wine)}
+.avatar{background-image:url(assets/family.jpg);background-size:380%;background-position:var(--x) 30%}
+.page h1{font-size:clamp(50px,5.75vw,115px)}
+.modepick{display:flex;gap:18px;margin:18px 0}
+.modepick button{padding:9px 0;border-bottom:2px solid transparent}
+.modepick [aria-pressed=true]{border-color:var(--pink);color:var(--pink)}
+#prompt{color:var(--white);background:#270b19;padding:15px;width:100%;border:1px solid #fff4;resize:vertical;font:inherit;border-radius:8px;margin:16px 0 0}
+#prompt:focus{outline:2px solid var(--pink)}.guide p{margin:6px 0}
+.cover img{object-position:55% 22%}
+.skip{position:absolute;left:-1000px}.skip:focus{left:10px;top:10px;z-index:10;background:#350e21;color:white;padding:10px}
+@media(max-width:1100px){nav{gap:20px}nav button{gap:5px}.hero{margin:0}.hero .about{max-width:34ch}.hero h1{font-size:8.8vw}.actions{gap:18px}}
+@media(max-width:900px){.turns{display:none}.stage{padding-block:26px}nav{width:100%;justify-content:space-between;gap:8px}.hero .about{max-width:31ch}.profilelink{position:static;display:inline-flex;margin-top:22px}.page h1{font-size:50px}}
+@media(max-width:700px){.home .cover:after{background:linear-gradient(0deg,var(--ink) 0%,var(--ink) 31%,#390f23bd 52%,#390f2310 78%,#17071090)}
+.cover img{height:67%;object-position:58% 18%}.home .stage{padding-top:max(208px,28svh);min-height:0}
+.hero h1{font-size:clamp(45px,12.7vw,85px);letter-spacing:-.055em}.hero .about{font-size:15px;max-width:38ch}
+.hero .profilelink{display:none}.actions .link{font-size:14px}.actions{row-gap:12px}
+header .topcta{display:block;padding:9px 14px;font-size:13px}.brand{font-size:23px}
+header .row{gap:14px}.hero .cta{gap:10px}.brand svg{width:26px}
+nav{grid-template-columns:repeat(5,auto)}nav button{font-size:12px;gap:3px}nav button .book{display:none}
+.meta{font-size:10px;flex-wrap:wrap;gap:6px}.meta>span{gap:10px}
+.stamp{margin-bottom:20px;width:min(230px,75%)}.guide{padding:0}.page h1{font-size:46px}.links{gap:10px}
+}
+@media(max-width:430px){nav button{font-size:11px}.actions{gap:14px}.hero .cta{font-size:13px;padding:13px 15px}.hero .cta svg{width:17px}.hero .actions .link{font-size:13px}.brand{font-size:21px}}
+@media(max-width:380px){:root{--pad:14px}header .topcta{padding:8px 10px}.languages{gap:6px}header .row{gap:10px}nav{gap:4px}nav button{font-size:10px}.hero .actions{gap:10px}.hero .cta{padding-inline:13px}.actions .link svg{display:none}.brand svg{width:20px}}</style>
+<meta name="description" content="Research your family history with Codex or Claude Code. Check sources together and create an offline family album. Free bilingual Heritage Kit.">
+<meta property="og:image" content="https://nkostruba.github.io/heritage-kit/assets/orysia.jpg">
+<meta property="og:title" content="Heritage Kit · Family history with AI">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23390f23'/%3E%3Cpath d='M7 16L16 7L25 16L16 25Z' fill='none' stroke='%23ffd6da' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body><noscript>Heritage Kit · <a href="https://github.com/NKostruba/heritage-kit">Download and read the guide / Завантажити й прочитати інструкцію</a></noscript>
+<main id="app"></main><dialog id="person" aria-labelledby="personname"></dialog>
+<script>
+const app=document.getElementById("app"),modal=document.getElementById("person");
+let uk=new URLSearchParams(location.search).has('uk'),chapter=0;
+const t=(a,b)=>uk?b:a;
+const photo='assets/orysia.jpg';
+const arrow='<svg width="25" height="14" viewBox="0 0 25 14" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M0 7h23m-6-6 6 6-6 6"/></svg>';
+const mark='<svg viewBox="0 0 42 42" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M21 1 32 12 12 32 1 21 21 1ZM21 41 10 30 30 10 41 21 21 41ZM21 7 35 21 21 35 7 21Z"/><path d="m3 3 36 36m0-36L3 39"/><path fill="currentColor" d="m21 16 5 5-5 5-5-5Z"/></svg>';
+const book='<svg width="21" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M12 4Q6 1 1 3v14q5-2 11 1 6-3 11-1V3Q18 1 12 4v14Z"/></svg>';
+const data=()=>[
+ [t('Marko Likhtar','Марко Ліхтар'),1862,t('Father','Батько'),t('Marko appears twice in the family letter. Orysia names him as her father in the first line and as Levko’s father in the second.','Марка згадано в листі двічі. У першому рядку Орися називає його своїм батьком, у другому — батьком Левка.')],
+ [t('Lada Rosynka','Лада Росинка'),1866,t('Mother','Мати'),t('Orysia names Lada as her mother and Levko’s. The letter tells us little about Lada’s own life. What did she want her children to learn?','Орися називає Ладу своєю матір’ю і матір’ю Левка. Про життя самої Лади лист розповідає мало. Чого вона хотіла навчити дітей?')],
+ [t('Orysia Likhtar','Орися Ліхтар'),1890,t('Daughter','Донька'),t('Born in Poltava, Orysia learned to weave in Reshetylivka in 1912. She left a short account in her own words. In the next line, she tried to place her brother’s apprenticeship in time.','Орися народилася в Полтаві. У 1912 році навчилася ткати в Решетилівці. У листі своїми словами згадала цей час, а далі спробувала пригадати, коли почав навчатися брат.')],
+ [t('Levko Likhtar','Левко Ліхтар'),1893,t('Son','Син'),t('Levko was born in Poltava. His sister thought he was already an apprentice around 1912. A workshop in Kremenchuk is a lead still to check.','Левко народився в Полтаві. Сестра пригадувала, що близько 1912 року він, можливо, вже навчався в майстерні. Згадку про Кременчук ще потрібно перевірити.')]];
+const nav=()=>t(['Home','Family','Letter','Research','Start'],['Головна','Родина','Лист','Пошук','Початок']);
+const quote=()=>t('“In 1912 I learned to weave.”','«У 1912 я навчилася ткати».');
+const openPerson=(id)=>{
+ let a=data(),[name,year,role,story]=a[id];
+ modal.innerHTML='<button class="close" aria-label="'+t('Close','Закрити')+'" onclick="modal.close()">×</button>'+(id===2?'<img class="mini" src="'+photo+'" alt="">':'')+'<div class="bio"><p>'+role+' &nbsp; / &nbsp; '+t('Born ','Рік народження ')+year+(id>=2?t(' in Poltava',' · Полтава'):'')+'</p><h2 id="personname">'+name+'</h2><p>'+story+'</p><button class="link" onclick="go(2,'+id+')">'+book+t('Read the letter','Читати лист')+'</button><h3>'+t('Family','Родина')+'</h3>'+a.map(([nm,y,r],j)=>id===j?'':'<button class="kin" onclick="openPerson('+j+')"><span>'+nm+'</span><span>'+(j<2&&id<2?t('Co-parent','Батьки дітей'):j===2&&id===3?t('Sister','Сестра'):j===3&&id===2?t('Brother','Брат'):r)+'</span></button>').join('')+'</div>';
+ if(!modal.open)modal.showModal();modal.scrollTop=0;modal.querySelector('.close').focus()
+};
+modal.addEventListener('click',e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()});
+const repo='https://github.com/NKostruba/heritage-kit', routes=['home','family','letter','research','start']
+const download=name=>repo+'/releases/latest/download/'+name+(uk?'-uk':'')+'.zip'
+const guide=()=>repo+(uk?'/tree/main/uk':'')
+const demo=()=>uk?'demo-uk.html':'demo.html'
+let client=0
+function hero(){return `<div class="hero">
+<p class="context">${t('Family history with AI','Родинна історія з ШІ')}</p>
+<h1>${t('Your family,<br><em>in their words.</em>','Ваш рід,<br><em>їхніми словами.</em>')}</h1>
+<p class="about">${t('Start with a letter, a photo or a memory. Heritage Kit helps you check the evidence and turn it into a family album with Codex or Claude Code.','Почніть із листа, світлини чи спогаду. Heritage Kit допоможе перевірити джерела й створити сімейний альбом у Codex або Claude Code.')}</p>
+<div class="actions"><a class="cta" href="${demo()}">${book}${t('Explore the album','Гортати альбом')}</a><button class="link" onclick="go(3)">${t('How it works','Як це працює')} ${arrow}</button></div>
+<button class="profilelink" onclick="openPerson(2)"><span>+</span>${t('Meet Orysia','Про Орисю')}</button></div>`}
+function research(){let items=[
+[t('Start with one question','Поставте одне питання'),t('Tell the coordinator what your family remembers. It sets up a private folder, inventories what you have and proposes a first source.','Розкажіть координатору родинний спогад. Він підготує приватну папку, опише наявні матеріали й запропонує перше джерело.')],
+[t('Divide the search','Розподіліть пошук'),t('Family members can work in a shared folder. Each researcher follows a separate branch. One downloader checks the queue and saves approved sources once. The coordinator reviews each handoff.','В одній спільній папці кожен дослідник веде окрему гілку. Один агент завантажує погоджені документи без повторів. Координатор перевіряє передані результати.')],
+[t('Check each claim','Перевірте кожну тезу'),t('A reviewer checks the exact quotation, page and origin. Two copies of the same letter count as one source. Unclear handwriting stays in a queue for a human reader.','Рецензент звіряє точну цитату, сторінку й походження. Дві копії одного листа рахують як одне джерело. Нечіткі місця залишають у черзі для людини.')],
+[t('Choose what to share','Виберіть, що показати'),t('The presenter builds an offline HTML album from approved records. Review names, captions and image excerpts before sharing it yourself. Keep the research folder private.','Агент створює автономний HTML-альбом із дозволених записів. Звірте імена, підписи й фрагменти зображень, перш ніж показати альбом. Робочу папку залиште приватною.')]]
+return `<div class="spread page"><div><p class="context">${t('One shared workspace','Спільне дослідження')}</p><h1>${t('From memory<br>to evidence','Від спогаду<br>до доказу')}</h1><p>${t('Five roles help your family work together. Use separate agents when available, or follow the same steps in one conversation.','П’ять ролей для спільної роботи. Залучіть окремих агентів або пройдіть ті самі кроки в одній розмові.')}</p><button class="cta" onclick="go(4)">${t('Start your research','Почати дослідження')}${arrow}</button></div><div>${items.map(([a,b],i)=>`<details name="steps" ${i?'':'open'}><summary><span class="book">${a}</span></summary><div class="entry">${b}</div></details>`).join('')}<a class="link" href="${guide()}">${t('Full guide on GitHub','Посібник на GitHub')}${arrow}</a></div></div>`}
+function start(){return `<div class="spread page"><div><p class="context">${t('Free · Open source · MIT','Безкоштовно · Відкритий код · MIT')}</p><h1>${t('Begin your<br>family story','Почніть свою<br>історію')}</h1><p>${t('Download the complete kit with the skill, guides and fictional album. You’ll need Python 3.11 or later for the tools.','Завантажте весь комплект зі скілом, посібниками й навчальним альбомом. Для інструментів знадобиться Python 3.11 або новіший.')}</p>
+<a class="cta" href="${download('Heritage-Kit')}">${t('Download kit · EN','Завантажити кіт · UA')} ↓</a>
+<div class="links"><a class="link" href="${download('heritage-start')}">${t('Skill only','Лише скіл')} ↓</a><a class="link" href="${guide()}">${t('Install guide','Інструкція')} ↗</a></div></div>
+<div class="guide"><h2 style="font-size:38px">${t('Your first session','Перша сесія')}</h2>
+<div class="modepick">${['Codex','Claude Code'].map((s,i)=>`<button aria-pressed="${i===client}" onclick="client=${i};go(4)">${s}</button>`).join('')}</div>
+<p>${t('Extract the full ZIP and open the folder containing kit.py in','Розпакуйте повний ZIP і відкрийте папку з kit.py у')} ${client?'Claude Code':'Codex'}. ${t('Start a new chat with this prompt.','Почніть нову розмову цим запитом.')}</p>
+<textarea id="prompt" readonly rows="4" aria-label="${t('First prompt','Перший запит')}">${client?'/':'$'}heritage-start ${t('Help me set up a private workspace. Ask me about a family memory and help me find the first source to check.','Допоможи створити приватну робочу папку. Запитай про родинний спогад і допоможи знайти перше джерело для перевірки.')}</textarea>
+<button class="link" onclick="copyPrompt(this)">${t('Copy prompt','Копіювати запит')} ↗</button><p><small>${t('Share only what your family agrees to send to your AI provider. This site collects no family records.','Передавайте сервісу ШІ лише узгоджені з родиною відомості. Цей сайт не збирає сімейних записів.')}</small></p></div></div>`}
+async function copyPrompt(el){let input=document.querySelector('#prompt');try{await navigator.clipboard.writeText(input.value);el.textContent=t('Copied ✓','Скопійовано ✓')}catch{input.focus();input.select();el.textContent=t('Press Ctrl+C or ⌘C','Натисніть Ctrl+C або ⌘C')}}
+
+function tree(){
+ let n=data().map(([nm,year,role],j)=>'<button class="node" onclick="openPerson('+j+')">'+(j===0?'<span class="union"></span>':'')+'<span class="avatar" style="--x:'+([5,36,67,97][j])+'%">'+(j===2?'<img src="'+photo+'" alt="">':'')+'</span><span class="book">'+nm+'</span><small>'+role+' · '+year+'</small></button>');
+ return '<div class="tree page"><h1>'+t('The Likhtar family','Родина Ліхтарів')+'</h1><div class="nodes">'+n.slice(0,2).join('')+'<div class="fork"></div>'+n.slice(2).join('')+'</div><p>'+t('Select a name to explore a life.','Виберіть ім’я, щоб відкрити життєпис.')+'</p><a class="cta" href="'+demo()+'">'+book+t('Open full album','Відкрити альбом')+'</a></div>'
+}
+function letter(id){
+ const a=data();
+ let entries=[
+ [t('Family ties','Рідні'),t('Lines 1–2','Рядки 1–2'),t('“I, Orysia Likhtar, am the daughter of Marko Likhtar and Lada Rosynka. My brother Levko is the son of Marko Likhtar and Lada Rosynka.”','«Я, Орися Ліхтар, донька Марка Ліхтаря й Лади Росинки. Мій брат Левко — син Марка Ліхтаря й Лади Росинки».'),t('The two lines come from one writer. They count as a single source.','Обидва рядки написала одна людина. Це одне джерело.'),id<2?id:0],
+ ['1912',t('Line 3 · Confirmed','Рядок 3 · Підтверджено'),quote(),t('Orysia dates the year herself. Reshetylivka comes from the family notes. The letter does not name a place.','Орися сама називає рік. Решетилівку згадано в родинних нотатках. У листі місця немає.'),2],
+ [t('c. 1912','бл. 1912'),t('Line 4 · Hypothesis','Рядок 4 · Версія'),t('“I think Levko was already training in a workshop by then.”','«Левко, здається, тоді вже вчився в майстерні».'),t('“I think” leaves the date uncertain. An apprentice register from Kremenchuk might establish when and where he trained.','Слово «здається» залишає дату відкритою. Список учнів майстерні у Кременчуці міг би уточнити час і місце.'),3]];
+ return '<div class="spread page"><div><p class="context">'+t('Fictional letter · Undated','Вигаданий лист · Без дати')+'</p><h1>'+t('Four lines<br>from Orysia','Чотири рядки<br>від Орисі')+'</h1><p>'+t('One letter preserves a year in a weaver’s life. Open each passage to see what the words tell us.','В одному листі зберігся рік із життя ткалі. Відкрийте кожен уривок, щоб зіставити слова й висновки.')+'</p><a href="assets/letter.jpg" target="_blank" rel="noopener"><img class="stamp" src="assets/letter.jpg" alt="'+t('Open illustrated letter','Відкрити ілюстрацію листа')+'"></a><button class="link" onclick="go(1)">'+t('Explore the family tree','Перейти до дерева')+arrow+'</button></div><div>'+entries.map(([y,state,text,reason,p],i)=>'<details name="line" '+((id<2?0:id===3?2:1)===i?'open':'')+'><summary><span class="book">'+y+'</span>'+state+'</summary><div class="entry"><blockquote>'+text+'</blockquote><p>'+reason+'</p><button class="link" onclick="openPerson('+p+')">'+a[p][0]+arrow+'</button></div></details>').join('')+'</div></div>'
+}
+function go(ch,id=2){
+ if(modal.open)modal.close();
+ chapter=(ch+5)%5;
+ const path=(uk?'?uk':'')+'#'+routes[chapter];
+ if(location.protocol!=='file:' && location.search+location.hash!==path) history.pushState({chapter},'',location.pathname+path);
+ document.documentElement.lang=uk?'uk':'en';
+ document.title=chapter?nav()[chapter]+' · Heritage Kit':t('Heritage Kit · Family history with AI','Heritage Kit · Родинна історія з ШІ');
+ app.className=['home','light','light','light','get'][chapter];
+ app.innerHTML=(chapter===0?'<div class="cover"><img src="'+photo+'" alt="'+t('Illustration of Orysia beside a loom','Ілюстрація Орисі біля верстата')+'"></div>':'')+
+ '<header><button onclick="go(0)" class="brand book">'+mark+'Heritage Kit</button><div class="row"><div class="languages"><button aria-pressed="'+(!uk)+'" onclick="uk=false;go(chapter)">EN</button><i></i><button aria-pressed="'+uk+'" onclick="uk=true;go(chapter)">UA</button></div><button class="topcta" onclick="go('+(chapter===4?0:4)+')">'+(chapter===4?t('View the story','До історії'):t('Get started','Почати'))+'</button></div></header>'+
+ '<section class="stage" aria-live="polite">'+[hero,tree,letter,research,start][chapter](id)+'</section>'+
+ '<footer><nav aria-label="'+t('Chapters','Розділи')+'">'+nav().map((n,i)=>'<button '+(chapter===i?'aria-current="page" class="active"':'')+' onclick="go('+i+')"><span class="book">0'+(i+1)+'</span>'+n+'</button>').join('')+'</nav><div class="turns"><button class="round back" aria-label="'+t('Previous chapter','Попередній розділ')+'" onclick="go(chapter-1)">'+arrow+'</button><button class="round" aria-label="'+t('Next chapter','Наступний розділ')+'" onclick="go(chapter+1)">'+arrow+'</button></div><div class="meta"><span><a href="'+repo+'">GitHub ↗</a><a href="'+repo+'/releases/latest">v1.7.0</a><a href="'+guide()+'">'+t('Guide','Посібник')+'</a></span><span>'+t('Fictional family · AI illustrations','Вигадана родина · Ілюстрації ШІ')+'</span></div></footer>'; window.scrollTo(0,0)
+}
+document.addEventListener('keydown',e=>{if(e.target.tagName==="TEXTAREA"||modal.open||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight')go(chapter+1);if(e.key==='ArrowLeft')go(chapter-1)});
+function route(){uk=new URLSearchParams(location.search).has('uk');go(Math.max(0,routes.indexOf(location.hash.slice(1))))}
+window.addEventListener('popstate',route)
+route()
+</script>
+</body></html>

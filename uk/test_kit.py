@@ -53,6 +53,15 @@ class Tests(unittest.TestCase):
             self.assertEqual(cfg['name'],role)
             self.assertIn(cfg['developer_instructions'],(self.root/f'.claude/agents/{role}.md').read_text(encoding='utf8'))
 
+    def test_album_assets(self):
+        private=kit.album_assets(False)
+        demo=kit.album_assets(True)
+        self.assertEqual(set(demo)-set(private),{'orysia','family','letter'})
+        self.assertEqual(len(private['licenses']),2)
+        for key in ('sans','sansUk','serif','serifUk'):
+            self.assertTrue(private[key].startswith('data:font/woff2;base64,'))
+        self.assertNotIn('data:image/jpeg;base64,',kit.album_html(self.root))
+
     def test_demo(self):
         root=self.root.parent/'Demo'
         kit.init(root,True)

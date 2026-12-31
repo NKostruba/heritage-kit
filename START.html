@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="uk">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Почати тут · Heritage Kit</title>
+<title>Start here · Heritage Kit</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f8f5ed;color:#173f38;font:16px/1.55 system-ui,sans-serif}
@@ -40,7 +40,7 @@ footer{padding:18px 0 35px;font-size:14px;color:#435e53}
 #notice{font-size:14px}
 @media(max-width:680px){nav{grid-template-columns:1fr;gap:7px}nav span{display:inline;margin-right:12px}.hero div{width:100%}svg{display:none}header{font-size:14px}textarea{min-height:170px}}
 </style>
-<header><span class="brand">Heritage Kit</span><a href="demo.html">Переглянути альбом ↗</a></header>
+<header><span class="brand">Heritage Kit · English</span><a href="demo.html">Preview the album ↗</a></header>
 <main>
 <section class="hero">
 <svg viewBox="0 0 320 300" fill="none" stroke="#eac892" stroke-width="2" aria-hidden="true">
@@ -50,35 +50,35 @@ footer{padding:18px 0 35px;font-size:14px;color:#435e53}
 <use href="#leaf" transform="translate(112 78) rotate(-43)"/><use href="#leaf" transform="translate(205 57) rotate(24)"/><use href="#leaf" transform="translate(57 181) rotate(-70)"/><use href="#leaf" transform="translate(261 151) rotate(59)"/>
 <g fill="#eac892"><circle cx="160" cy="246" r="6"/><circle cx="160" cy="154" r="5"/><circle cx="160" cy="222" r="5"/></g>
 </svg>
-<div><small>Родинна історія</small><h1>З кого почнемо?</h1>
-<p>«Бабуся розповідала, що її тато працював на залізниці. У мене є тільки його фото. Чи можемо дізнатися більше?»</p></div>
+<div><small>Family history</small><h1>Who comes to mind?</h1>
+<p>“My great-grandmother made clothes in Poltava. All I have is a photograph. How can I learn more about her?”</p></div>
 </section>
 <article style="margin-top:20px">
-<h2>Запустіть помічника</h2>
-<ol><li>Розпакуйте весь Heritage Kit і відкрийте папку з kit.py в <b>Codex</b> або <b>Claude Code</b>. Скіл heritage-start уже в комплекті.</li>
-<li>Виберіть програму й вставте повідомлення нижче в чат. Можете додати свою історію або просто надіслати запит.</li></ol>
-<nav aria-label="Програма"><button id="codex" aria-pressed="true">Codex</button><button id="claude" aria-pressed="false">Claude Code</button></nav>
-<textarea id="prompt" aria-label="Перше повідомлення" readonly></textarea>
-<div class="row"><button id="copy">Скопіювати запит</button><span id="notice" role="status"></span></div>
-<p>Помічник запитає, що ви пам’ятаєте й що вже маєте. Допоможе налаштувати власну або спільну папку, знайти перше джерело й перевірити його. Документи можна додати пізніше.</p>
-<details><summary>Команда не з’явилася або у мене окремий ZIP скіла</summary>
-<p>Якщо відкрили повний комплект, почніть нову сесію в цій папці й напишіть «Прочитай .agents/skills/heritage-start/SKILL.md та проведи мене через перше родинне дослідження».</p>
-<p>Якщо отримали лише heritage-start.zip, розпакуйте папку heritage-start у ~/.agents/skills для Codex або ~/.claude/skills для Claude Code. У Windows ~ означає вашу папку користувача. Відкрийте нову сесію у робочій папці. <a href="README.md">Докладніше про встановлення</a></p></details>
+<h2>Start a conversation</h2>
+<ol><li>Extract the entire Heritage Kit archive. Open the folder containing kit.py in <b>Codex</b> or <b>Claude Code</b>. The heritage-start skill is included.</li>
+<li>Choose your app and paste the message below into the chat. Add a memory if you like, or send the prompt as it stands.</li></ol>
+<nav aria-label="App"><button id="codex" aria-pressed="true">Codex</button><button id="claude" aria-pressed="false">Claude Code</button></nav>
+<textarea id="prompt" aria-label="First message" readonly></textarea>
+<div class="row"><button id="copy">Copy prompt</button><span id="notice" role="status"></span></div>
+<p>Your assistant will ask what you remember and what you already have. It will help you set up a personal or shared workspace, find a source and check the evidence. You can add documents later.</p>
+<details><summary>Missing command or using the standalone skill?</summary>
+<p>With the full kit, open a new session in this folder and say “Read .agents/skills/heritage-start/SKILL.md and guide me through my first family history search.”</p>
+<p>With heritage-start.zip, extract the heritage-start folder into ~/.agents/skills for Codex or ~/.claude/skills for Claude Code. On Windows, ~ is your user profile folder. Start a new session in your working folder. <a href="README.md">Setup guide</a></p></details>
 </article>
-<footer><span>Передавайте агенту лише дозволені матеріали.</span><a href="demo.html">Приклад родинного альбому ↗</a></footer>
+<footer><span>Share only material you have permission to use.</span><a href="demo.html">Explore a sample family album ↗</a></footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 function choose(id){
  for(const key of ['codex','claude'])$(key).setAttribute('aria-pressed',String(key===id));
- $('prompt').value=(id==='codex'?'$':'/')+'heritage-start Почнімо дослідження моєї родини. Допоможи мені крок за кроком, від першої історії до перевірки джерел.';
+ $('prompt').value=(id==='codex'?'$':'/')+'heritage-start Help me research my family history. Guide me from my first memory to checking the evidence, one step at a time.';
  $('notice').textContent='';
 }
 for(const key of ['codex','claude'])$(key).onclick=()=>choose(key);
 choose('codex');
 $('copy').onclick=async()=>{
- try{await navigator.clipboard.writeText($('prompt').value);$('notice').textContent='Скопійовано. Вставте запит у чат агента.'}
- catch{ $('prompt').focus();$('prompt').select();$('notice').textContent='Текст виділено. Скопіюйте його клавішами Ctrl+C або ⌘C.'}
+ try{await navigator.clipboard.writeText($('prompt').value);$('notice').textContent='Copied. Paste the prompt into your chat.'}
+ catch{ $('prompt').focus();$('prompt').select();$('notice').textContent='Text selected. Press Ctrl+C or ⌘C to copy.'}
 };
 
 </script>

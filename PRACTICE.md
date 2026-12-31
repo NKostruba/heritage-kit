@@ -1,96 +1,96 @@
-# Два Леви й один номер акта
+# Two boys named Lev and one entry number
 
-У молодого Лева є весільний запис. У селі народилися двоє хлопчиків із таким самим ім’ям та прізвищем. Навіть номер запису в них однаковий. Кого вписати в дерево?
+A marriage entry names Lev as the groom. Two boys with his first and last names were born in the village. Even their birth entry numbers match. Which family should you attach to the groom?
 
-Це вигадана навчальна справа. У ній є уривки записів, чернетка реєстру й окремий розбір. Практикуємо перевірку висновків за готовим текстом. Рукопису тут немає. Не видавайте прочитання навчального тексту за роботу з оригіналом.
+This fictional case includes excerpts, draft tables and a separate worked solution. It tests interpretation of supplied text. There is no handwriting to inspect. Do not describe this exercise as reading a manuscript.
 
-## Спочатку спробуйте самі
+## Try it first
 
-З папки комплекту запустіть команди нижче. Для вправи створиться **нова** папка Lab. Не використовуйте робочий проєкт родини. У цій вправі ви виправляєте спільні таблиці як єдиний координатор у навчальній копії.
+Run these commands from the kit folder. They create a **new** Lab folder. Keep the exercise separate from your family workspace. For this exercise, you are the sole coordinator editing central tables in a training copy.
 
 ~~~sh
 python practice.py start Lab
 python kit.py --root Lab audit
 ~~~
 
-Структурна перевірка проходить. Але в таблицях є помилки. Відкрийте Lab/05_Documents/K9.txt і закрийте всі підказки. Випишіть окремо кожну людину, роль і дату. Рядок 1 описує книгу. Рядки 2–6 є всіма доступними фрагментами. Розрізняйте номер рядка текстового файла, кадр і аркуш.
+The structural audit passes. The tables still contain errors. Open Lab/05_Documents/K9.txt and put the hints aside. List each person, role and date. Line 1 describes the register. Lines 2–6 are the only excerpts available. Keep the text file line, image frame and leaf number separate.
 
-**Перший прохід.** Якщо працюєте з агентом, дайте йому тільки K9.txt у чистій сесії без цього розбору. Для незалежного читання справжнього рукопису дайте весь розворот і збільшення.
+**First pass.** For an independent AI reading, give a fresh session only K9.txt without this guide. For a real manuscript provide both the full spread and a close-up.
 
-> Прочитай кожен рядок. Склади таблицю подій, збережи записані номери й усі варіанти імен. Назви окремо те, що можна прочитати, і те, що ти припускаєш. Не шукай готових рішень. Чи є в уривках дві незалежні підстави для імені батька першої дитини?
+> Read each line. Make an event table preserving entry numbers and all name variants. Separate what the text says from what you infer. Do not consult a solution. Do we have two independent sources for the name of the first child's father?
 
-**Другий прохід.** Відкрийте у Lab/06_Research таблиці people, mentions, claims, evidence та review. Працюйте з CSV як текстом. Знайдіть п’ять груп помилок. Збережіть вихідні й виправлені значення з поясненнями в Lab/03_Families/towers/journal.md. Змініть тільки event, origin, date та status там, де це потрібно. Ключі подій у цій вправі — B8, B9, D32, W56 за типом і номером кадру. Для origin вживайте ключ первісної події. В інших проєктах одна подія може мати кілька незалежних джерел.
+**Second pass.** Open people, mentions, claims, evidence and review under Lab/06_Research. Treat CSV fields as text. Find five groups of errors. Record the original and revised values with reasons in Lab/03_Families/towers/journal.md. Change only event, origin, date and status where needed. For this exercise use event keys B8, B9, D32 and W56 based on record type and frame number. Use the original event key for origin here. Elsewhere, one event may have several independent sources.
 
 ~~~sh
 python practice.py check Lab
 ~~~
 
-Код виходу 1 означає, що лишилися розбіжності або пошкоджено структуру. Звірте підказки і повторіть перевірку. Вона читає лише папку цієї вправи й перевіряє визначені поля. Навіть успіх не оцінює якість пояснення, точність усього тексту та роботу з рукописом.
+Exit code 1 means discrepancies remain or the structure is invalid. Follow the hints and retry. This checker reads only a marked exercise folder and tests selected fields. Passing does not assess your explanation, every transcription or any handwriting.
 
-## Розбір після спроби
+## Worked solution
 
-| Що насторожує | Доказ і рішення | Зміна |
+| Warning sign | Evidence and decision | Edit |
 |---|---|---|
-| Однаковий №17 | Рядки 2 і 3 мають різні аркуші, дати і батьків. Нумерація залишається дослівною. Не створюйте №18. | У mentions для M5–M7 змініть event з B8 на B9. |
-| Два голоси за Романа | Рядок 4 переписано з арк. 4 зв. Покажчик зберігаємо окремими згадками. Він повторює того самого інформатора. | Для M8 і M9 змініть origin з IDX на B8. У C1 після audit буде одна група замість двох. |
-| Книга поховань за наступний рік | Рядок 5 відрізняє події. Від 11 лютого до 30 грудня минуло 10 повних місяців. Батьки збігаються. Прив’язку померлого до P1 лишаємо імовірною. | C2.date з 1905-01-02 на 1904-12-30. Поховання 1905-01-02 залишається у цитаті. Календар не перераховуємо. |
-| Обидва могли б мати 21 рік | Рядок 6 дає по батькові Данилович. У P1 батько Роман, є також імовірний запис смерті. P5 підходить, але походження нареченого не вказане. Міг бути інший тезка. | У claims C3 з «підтверджено» на «версія», C4 з «версія» на «відхилено». Не зливайте P8 з P5. |
-| Данило присутній в обох родинах | У рядку 2 він хрещений, у рядку 3 чоловік із таким ім’ям є батьком. Немає віку, адреси чи по батькові для надійного зіставлення. | C5 з «підтверджено» на «версія». P4 і P6 залишаються окремими. |
+| Two entries numbered 17 | Lines 2 and 3 have different leaves, dates and parents. Preserve the recorded numbers. Do not invent 18. | In mentions, change event from B8 to B9 for M5–M7. |
+| Two votes for Roman | Line 4 was copied from leaf 4v. Keep the index mentions separately but count one origin. | Change origin from IDX to B8 for M8 and M9. The next audit will show one group for C1 instead of two. |
+| Burial in the following year | Line 5 distinguishes the events. Ten full months elapsed between 11 February and 30 December. Both parents match. The link to P1 remains probable. | Change C2.date from 1905-01-02 to 1904-12-30. Keep the burial date in the quotation. Do not convert an unspecified calendar. |
+| Either boy would have been 21 | The groom's patronymic Danylovych points to a father named Danylo. P1's father was Roman and the child probably died in infancy. P5 fits, but the groom's origin is missing. A third candidate remains possible. | In claims change C3 from confirmed to hypothesis and C4 from hypothesis to rejected. Keep P8 separate from P5. |
+| The name Danylo appears in both birth entries | Line 2 names a godfather. Line 3 names a father with the same name. Neither age, address nor patronymic is available to distinguish them. | Change C5 from confirmed to hypothesis. Keep P4 and P6 separate. |
 
-HR7 лишається відкритим. На підставі ініціалів чи поширеності імен неможливо встановити пропущену літеру. Попросіть повний кадр 9 і сусідні записи тієї ж руки. Не вписуйте дружині прізвище чоловіка, якщо воно не наведене.
+Leave HR7 open. Initials and name frequency cannot resolve a missing letter. Request the whole of frame 9 and nearby examples in the same hand. Do not supply the husband's surname for a wife whose surname is missing.
 
-Для порівняння створіть окрему еталонну папку. Ця команда нічого не змінює в Lab.
+Make a separate reference folder for comparison. This leaves Lab unchanged.
 
 ~~~sh
 python practice.py solution Answer
 python practice.py check Answer
 ~~~
 
-Зіставте таблиці Lab і Answer за ID. У розв’язку 8 локальних осіб, 13 згадок, 4 події, 5 тез і одне відкрите ручне питання. Кількість локальних ID ще не показує, скільки унікальних людей існувало.
+Compare Lab and Answer by ID. The solution contains eight local person IDs, 13 mentions, four events, five claims and one open human review. The number of IDs does not establish how many distinct people lived there.
 
-## Як би продовжила роботу команда
+## Continue as a research team
 
-**Запис координатора в журналі**
+**Sample coordinator's journal**
 
-> Навчальний розбір K9, рядки 2–6. P8 ↔ P5 залишаю версією. Ім’я батька й вік узгоджуються. Графи про походження немає. У P1 інше по батькові за батьком і ймовірна смерть у дитинстві. Виправлення C3 і C4 не дають підстави приєднувати ані одну пару батьків до P8. Далі R1, перевірка справи про шлюб №6. Відновити з повного кадру 56. Жодної сторінки поза п’ятьма уривками не переглянуто.
+> Training case K9, lines 2–6. P8 ↔ P5 remains a hypothesis. The father's given name and age evidence are compatible. Origin is missing. P1 has a conflicting paternal name and a probable infant death. The revised C3 and C4 do not justify attaching either set of parents to P8. Next assignment R1, supporting papers for marriage 6. Resume with full frame 56. Coverage limited to five excerpts.
 
-**Що саме шукати далі.** Спочатку перевірте повну сторінку, зворот і додатки. Заява могла зберігатися окремо. Пошук за умовними рядками «Дві Вежі шлюбні заяви 1925», «Дві Вежі описи органів реєстрації», «Дві Вежі книги шлюбів 1924 1926» має різні цілі. Перший шукає додатки, другий уточнює установу, третій — сусідні роки й покриття. Замініть вигадані назви історичними й сучасними формами своєї місцевості. Це приклади запитів, їх не виконували.
+**Where to search.** First check the whole page, reverse and attachments. Applications may have been filed separately. The sample queries “Twin Towers marriage applications 1925”, “Twin Towers civil registration inventories” and “Twin Towers marriage registers 1924 1926” target supporting papers, the responsible office, and coverage in adjacent years respectively. Replace fictional names with current and historical names in the language of the catalog. These queries are illustrative and have not been run.
 
-| Що бачимо | Дія |
+| What turns up | What to do |
 |---|---|
-| У каталозі є лише назва фонду | Залишити K10 у clarify. Знайти опис, перевірити установу, роки й тип документів. |
-| Знайшли потрібний опис, але сканів немає | Записати сталу адресу опису, шифр і обмеження. Перевірити іншу копію та місцеві публікації. Підготувати чернетку звернення без відправлення. |
-| Місцевий дослідник опублікував список | Зберегти автора, дату, номер рядка, посилання на походження. Якщо це виписка з K9, не рахувати її окремим свідченням. |
-| Заява дає точне місце й дату народження | Зіставити з обома актами, перевірити календар та інших кандидатів. Інше село змінює маршрут пошуку. Не підвищувати статус автоматично. |
+| Only a collection title | Keep K10 at clarify. Find the inventory and check office, dates and record type. |
+| A precise description without scans | Save the permanent catalog link, reference and access conditions. Check other copies and local publications. Draft an inquiry without sending it. |
+| A local historian's list | Record author, date, line and provenance. If copied from K9, do not count it as independent evidence. |
+| An application with an exact birthplace and birth date | Check both entries, calendar and other candidates. A different village changes the search route. Do not promote the claim automatically. |
 
-**Чернетка вузького запиту.** «Чи збереглася заява або додатки до шлюбу №6 від 25 лютого 1925 року в селі Дві Вежі? Потрібні графи дати й місця народження нареченого та відомості про батьків. Прошу повідомити шифр, умови доступу й можливу вартість копії. Платні роботи поки не замовляю».
+**Draft inquiry.** “Do you hold the application or supporting papers for marriage entry 6 of 25 February 1925 in Twin Towers village? I am interested in the groom's date and place of birth and the names of his parents. Please advise on the archival reference, access conditions and potential copying fees. I am not authorizing paid work at this stage.”
 
-## Якщо незалежний читач змінив ім’я батька
+## When a second reader changes the father's name
 
-Окрема вигадана вправа. У чернетці іншої книги K12, кадр 44, рядок 3, читаємо «Петро». Другий читач без підказки пропонує «Павло». У покажчику є «П.». До цієї суперечки були прив’язані шлюб дитини й двоє можливих братів.
+A separate fictional exercise. In register K12, frame 44, row 3, a first reader transcribes “Petro”. A second reader, unaware of that reading, suggests “Pavlo”. The index gives “P.” The proposed identification affects the child's marriage and two possible brothers.
 
-1. Не показуйте третій людині варіанти до першого читання. Дайте графу повністю, рядки згори й знизу та чіткі зразки обох імен цієї руки. Перевірте, чи не взято ім’я з сусідньої графи хрещених.
-2. Залиште обидві розшифровки з автором, датою й аргументом. «П.» сумісне з обома. У review відкрийте окреме питання. Не змінюйте оригінальну цитату на здогад.
-3. Від ключа згадки через evidence знайдіть залежні тези, потім перевірте профілі, шлюб, братів, біографію й підписи в альбомі. Зупиніть показ спірного зв’язку. Дату народження не відкликайте, якщо вона читається незалежно.
-4. Після людського рішення запишіть підставу, перевірте кожну залежну тезу заново. Навіть правильне читання «Павло» не доводить, що це Павло з сусіднього двору.
+1. Withhold both suggestions from a third reader until their first pass. Provide the full column, adjacent rows and clear examples of both names in the same hand. Rule out a name leaking over from the godparents column.
+2. Keep both readings with reader, date and rationale. “P.” fits either. Open a review item. Do not replace the source quotation with a guess.
+3. Follow the mention through evidence to affected claims, then check profiles, marriage, brothers, narrative and album captions. Withhold the disputed relationship from display. Preserve the birth date if it is independently legible.
+4. After human review, record the reason for the decision and reassess each dependent claim. Even a clear reading of “Pavlo” cannot identify him as the Pavlo in the next household.
 
-[Реконструкція поколінь](FIELDWORK.md) · [Біографії й військові долі](STORIES.md) · [Робота з великою книгою](OPERATIONS.md)
+[Reconstruct generations](FIELDWORK.md) · [Life stories and wartime searches](STORIES.md) · [Working through a large register](OPERATIONS.md)
 
-## Від живого каталогу до двох різних книг
+## Live catalog exercise · Two registers with the same title
 
-Це окрема демонстрація пошуку за відкритими описами. Вона не стосується вигаданої родини K9. Перевірено картки файлів 31.12.2026. Сторінки PDF не читалися. Немає підстав додавати ці книги до вашої черги без відповідного питання.
+This separate example uses public catalog records. It has no connection to the fictional K9 family. The file descriptions were checked on 31 December 2026. No PDF pages were read. Do not add these volumes to your queue unless they address your own research question.
 
-Спробуйте запит `site:commons.wikimedia.org "Метрична книга" Одеса 1890 file pdf`. У результатах є дві книги народжень Одеського рабинату за той самий рік. Якщо прибрати шифри з назв, їх легко сплутати.
+Try `site:commons.wikimedia.org "Метрична книга" Одеса 1890 file pdf`. The results include two Odesa rabbinate birth registers for the same year. Without their archival references, the titles are easy to confuse.
 
-| Сторінка опису | Що зафіксувати | Що робити |
+| File description | What to record | Next step |
 |---|---|---|
-| [ДАОО 39/5/52](https://commons.wikimedia.org/wiki/File:ДАОО_39-5-52._1890._Метрична_книга_Одеського_рабинату._Народження.pdf) | 348 сторінок, у картці 154.69 MB | Звірити титул і крайні дати. За потреби перевірити пряму адресу Original file, умови й дозвіл. |
-| [ДАОО 39/5/53](https://commons.wikimedia.org/wiki/File:ДАОО_39-5-53._1890._Метрична_книга_Одеського_рабинату._Народження.pdf) | 352 сторінки, у картці 680.35 MB | Залишити окремий ключ. Обсяг перевищує ліміт завантажувача 512 МіБ. За можливості дослідити кадри у переглядачі або отримати дозволену копію окремо. |
+| [State Archives of Odesa Region 39/5/52](https://commons.wikimedia.org/wiki/File:ДАОО_39-5-52._1890._Метрична_книга_Одеського_рабинату._Народження.pdf) | 348 pages, listed as 154.69 MB | Verify title page and date boundaries. If needed, check the Original file link, access terms and authorization. |
+| [State Archives of Odesa Region 39/5/53](https://commons.wikimedia.org/wiki/File:ДАОО_39-5-53._1890._Метрична_книга_Одеського_рабинату._Народження.pdf) | 352 pages, listed as 680.35 MB | Keep a separate key. This exceeds the downloader’s 512 MiB limit. Use a page viewer if available or obtain a permitted copy separately. |
 
-**Пауза перед висновком.** Це два різні шифри. З описів ще невідомо, як між ними розподілено записи, чи збігаються діапазони і чи є пропуски. Не приписуйте першій книзі перше півріччя лише тому, що її номер менший. Не записуйте 700 переглянутих сторінок.
+**Before drawing conclusions.** These are two distinct archival references. The descriptions alone do not establish how entries are divided, where coverage overlaps or which dates are missing. A lower file number does not prove that the first volume covers January through June. Do not log 700 pages as read.
 
-**Як відтворити пошук для свого місця.** Встановіть громаду, конфесію та історичну назву на дату події. У [Міжархівному порталі](https://searcharchives.net.ua/) і [каталозі FamilySearch](https://www.familysearch.org/en/search/catalog) перевірте місце, установу та варіант назви мовою опису. Повторіть запит за шифром з різними роздільниками, наприклад `"ДАОО" "39-5-52"` та `"Одеса" "рабинат" "1890"`. Якщо інша платформа дає копію тієї самої книги, збережіть обидва шляхи й одну групу походження для того самого акта. Додаткові запити тут запропоновано як вправу.
+**Repeat for your own place.** Identify the community, religious affiliation and historical place name at the time. Try the [Ukrainian archival search portal](https://searcharchives.net.ua/) and [FamilySearch Catalog](https://www.familysearch.org/en/search/catalog). Search by place, institution and name in the catalog language. Try reference formats with different separators and queries such as `"ДАОО" "39-5-52"` and `"Одеса" "рабинат" "1890"`. If another platform holds a copy of the same volume, keep both access paths and one origin group for the same entry. These follow-up searches are proposed exercises.
 
-**Зразок короткого журналу**
+**Sample journal entry**
 
-> Питання — чи вистачить однієї книги для пошуку народження у 1890 році? Метод — огляд двох карток Commons. Перевірено шифр, рік, назву, обсяг. Знайдено дві кандидатні справи. Прочитано 0 актів. Наступний крок — порівняти заголовки розділів і першу й останню датовані записи кожного розділу, перевірити покажчик і внутрішні розриви. Висновків про наявність конкретної особи немає.
+> Question — will one register cover a birth search for 1890? Method — compared two Commons descriptions. Checked reference, year, title and size. Two candidate files, zero entries read. Next compare section headings and the first and last dated entries of each section. Check indexes and internal gaps. No conclusion yet about any individual.

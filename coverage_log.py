@@ -1,4 +1,4 @@
-"""Перевірка журналу читання без зміни файлів."""
+"""Read-only coverage log check."""
 import argparse
 import csv
 from collections import defaultdict
@@ -11,7 +11,7 @@ import sys
 HEADER = 'id;book;copy;unit;start;end;access;method;fields;reader;date;repeat_of;reason'
 UNITS = ('pdf', 'frame', 'folio_r', 'folio_v')
 LEVELS = ('full', 'partial', 'ocr', 'unavailable')
-LABELS = ('Прочитано повністю', 'Частково', 'Лише OCR', 'Без перегляду')
+LABELS = ('Read in full', 'Partial', 'OCR only', 'Not inspected')
 ACCESS = {
     'open': ('full', 'partial', 'ocr'),
     'blocked': ('none',),
@@ -27,50 +27,50 @@ def require(ok, message):
 
 def parse(stream):
     rows = csv.reader(stream, delimiter=';', strict=True)
-    require(next(rows, None) == HEADER.split(';'), 'Потрібен заголовок ' + HEADER)
+    require(next(rows, None) == HEADER.split(';'), 'Expected header ' + HEADER)
     history = {}
     groups = defaultdict(list)
     for row in rows:
-        loc = f'Рядок {rows.line_num} · '
-        require(len(row) == len(HEADER.split(';')), loc + 'Перевірте кількість полів')
+        loc = f'Line {rows.line_num} · '
+        require(len(row) == len(HEADER.split(';')), loc + 'Wrong field count')
         values = [cell.strip() for cell in row]
-        require(all(values[:-2]), loc + 'Порожнє обов’язкове поле')
+        require(all(values[:-2]), loc + 'Empty required field')
         key, book, copy, unit, start, end, access, method, fields, reader, day, repeat, reason = values
-        require(key not in history, loc + 'Повтор ID ' + key)
-        require(unit in UNITS, loc + 'Допустимі одиниці ' + ', '.join(UNITS))
-        require(all(re.fullmatch(r'[1-9][0-9]{0,11}', x) for x in (start, end)), loc + 'Межі від 1 до 999999999999 без початкових нулів')
+        require(key not in history, loc + 'Duplicate ID ' + key)
+        require(unit in UNITS, loc + 'Allowed units ' + ', '.join(UNITS))
+        require(all(re.fullmatch(r'[1-9][0-9]{0,11}', x) for x in (start, end)), loc + 'Use 1 to 999999999999 without leading zeros')
         lo, hi = int(start), int(end)
-        require(lo <= hi, loc + 'Початок після кінця')
+        require(lo <= hi, loc + 'Start after end')
         try:
             require(date.fromisoformat(day).isoformat() == day, '')
         except ValueError:
-            raise ValueError(loc + 'Потрібна дата РРРР-ММ-ДД') from None
-        require(method in ACCESS.get(access, ()), loc + 'Несумісні access і method')
+            raise ValueError(loc + 'Expected YYYY-MM-DD') from None
+        require(method in ACCESS.get(access, ()), loc + 'Invalid access and method combination')
         if method == 'full':
-            require(fields == 'all', loc + 'Для full вкажіть all')
+            require(fields == 'all', loc + 'Use all with full')
         if method == 'partial':
-            require(fields.casefold() not in ('all', 'none', '-'), loc + 'Опишіть частину, яку оглянули')
+            require(fields.casefold() not in ('all', 'none', '-'), loc + 'Describe the part inspected')
         if method == 'none':
-            require(fields == 'none', loc + 'Без перегляду вкажіть fields=none')
+            require(fields == 'none', loc + 'Set fields=none if not inspected')
         group = (book, copy, unit)
         if repeat:
-            require(reason, loc + 'Поясніть повтор')
-            require(repeat in history, loc + 'Немає попереднього ID ' + repeat)
+            require(reason, loc + 'Explain the repeat')
+            require(repeat in history, loc + 'Unknown prior ID ' + repeat)
             old, a, b, old_day = history[repeat]
-            require(group == old and lo <= b and a <= hi, loc + 'Повтор має перекривати попередній діапазон тієї самої книги, копії та одиниці')
-            require(day >= old_day, loc + 'Повтор датовано раніше')
+            require(group == old and lo <= b and a <= hi, loc + 'Repeat must overlap the prior range for the same book, copy and unit')
+            require(day >= old_day, loc + 'Repeat predates original')
         else:
-            require(not reason, loc + 'Для причини потрібен repeat_of')
+            require(not reason, loc + 'Reason requires repeat_of')
             require(not any(lo <= b and a <= hi for a, b, _ in groups[group]),
-                    loc + 'Є перекриття. Розділіть діапазон або заповніть repeat_of і reason')
+                    loc + 'Overlap detected. Split the range or specify repeat_of and reason')
         history[key] = (group, lo, hi, day)
         groups[group].append((lo, hi, 'unavailable' if method == 'none' else method))
-    require(history, 'Журнал без записів')
+    require(history, 'Empty log')
     return groups
 
 
 def summarize(intervals):
-    # Межі відрізків дозволяють обійтися без переліку всіх сторінок.
+    # Use interval endpoints to avoid enumerating every page.
     changes = defaultdict(list)
     for start, end, level in intervals:
         changes[start].append((level, 1))
@@ -128,14 +128,14 @@ def self_test():
         except ValueError:
             continue
         raise RuntimeError('test failed')
-    print('Самоперевірку пройдено')
+    print('Self-test passed')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     opts = parser.add_mutually_exclusive_group(required=True)
-    opts.add_argument('path', nargs='?', type=Path, help='Шлях до CSV')
-    opts.add_argument('--self-test', action='store_true', help='Вбудовані перевірки в пам’яті')
+    opts.add_argument('path', nargs='?', type=Path, help='CSV path')
+    opts.add_argument('--self-test', action='store_true', help='Run built-in tests in memory')
     args = parser.parse_args()
     if args.self_test:
         self_test()
@@ -144,8 +144,11 @@ def main():
         with args.path.open(encoding='utf-8-sig', newline='') as stream:
             display(parse(stream))
     except (ValueError, OSError, csv.Error) as error:
-        sys.exit(f'Помилка · {error}')
+        sys.exit(f'Error · {error}')
 
 
 if __name__ == '__main__':
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure') and not stream.isatty():
+            stream.reconfigure(encoding='utf-8')
     main()

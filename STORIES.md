@@ -1,89 +1,89 @@
-# Як повернути людині голос
+# Bringing a person’s voice back into a family history
 
-Дві вправи для дослідника й незалежного читача. **Усі історії, імена, місця, дати й уривки вигадані.** Нижче подано весь навчальний матеріал. Коди в дужках позначають фрагменти вправи. Не записуйте їх у сімейне дерево й не шукайте ці справи в архівах.
+Two exercises for a researcher and an independent reader. **All stories, people, places, dates and extracts are fictional.** All the material needed is below. The codes identify excerpts in these exercises. Keep them out of your family tree and do not request these records from an archive. The extracts are given in English for this edition. The newspaper exercise keeps the Ukrainian spellings needed to demonstrate OCR errors.
 
-Почніть із запитання та уривків. Перед читанням розбору запишіть свій висновок одним реченням. Якщо працюєте вдвох, дайте іншому читачеві лише уривки. Порівняйте, де ви прочитали різні слова, а де однаково прочитане витлумачили по-різному.
+Start with the question and the extracts. Write a one-sentence conclusion before reading the analysis. If working together, give the second reader only the extracts. Compare where you read different words and where you interpreted the same words differently.
 
-## 1. Чи справді тітка керувала кінотеатром?
+## 1. Did our aunt run the cinema?
 
-Родина хоче підписати фотографію. Зберіть коротку історію першого кінопоказу так, щоб читач почув саму героїню. Окремо вирішіть, чи можна вказати її посаду.
+The family wants a caption for a photograph. Tell the story of the first screening in a way that lets the woman speak for herself. Decide separately whether the caption should include a job title.
 
-### Матеріали для роботи
+### Evidence to examine
 
-| Ключ | Що маємо |
+| Key | Material |
 |---|---|
-| КІНО-А | Спогад племінниці. 00:14–00:24 «Я носила їй вечерю. Завжди було чути, як тріщить апарат». 01:32–01:39 «Мама казала, що тітка відкрила наш кінотеатр і була там за головну». Дозволено приватне використання без публікації запису. |
-| КІНО-Б | Невідомий фотограф. Лицьовий бік за описом власника — дві жінки біля проєктора, над дверима частина напису «…рило». Зворот, рукою племінниці багато років по тому «Тітка Ярина праворуч, директорка. Зі слів мами». Самого знімка у вправі немає. |
-| КІНО-В | Зошит, який родина приписує Ярині Ладозвін. Аркуш 7 зв., запис від 18 лютого 1963 року «Учора перший сеанс у “Вітрилі”. Я крутила, а коли обірвалась стрічка, в залі почали свистіти». Підпису немає. |
-| КІНО-Г | Газета «Голос Синьовир’я», випуск від 21 лютого 1963 року. С. 2, шпальта 3, машинне читання «Я. Ладоэвін […] завідувачка». У розшифровці друку «Кіномеханік Я. Ладо-» і наступним рядком «звін провела перший сеанс 17 лютого». С. 4, шпальта 1, продовження «Завідувачка клубу Е. Кленограй подякувала глядачам». Імені кореспондента немає. |
-| КІНО-Д | Ювілейна брошура, с. 11 «Перший сеанс провела Я. Ладозвін». Примітка посилається на КІНО-Г. |
+| CINEMA-A | A niece’s account. 00:14–00:24 “I used to take her supper. You could always hear the projector rattling.” 01:32–01:39 “Mum said Auntie opened our cinema and was in charge there.” Private use only. No permission to publish the recording. |
+| CINEMA-B | Photographer unknown. The owner describes two women by a projector and a partial sign above the door, “…rylo”. On the back, in the niece’s hand many years later, “Aunt Yaryna on the right, director. According to Mum.” The photograph itself is unavailable here. |
+| CINEMA-C | A notebook the family attributes to Yaryna Ladozvin. Leaf 7 verso, entry dated 18 February 1963. “First screening at Vitrylo yesterday. I was running the projector, and when the film broke the audience started whistling.” Unsigned. |
+| CINEMA-D | The newspaper *Voice of Synovyria*, 21 February 1963. Page 2, column 3, OCR text “Я. Ладоэвін […] завідувачка” (“Ya. Ladoevin […] manager”). The supplied transcription has “Кіномеханік Я. Ладо-” followed on the next line by “звін провела перший сеанс 17 лютого” (“Projectionist Ya. Ladozvin ran the first screening on 17 February”). Continuation on page 4, column 1, “Club manager E. Klenohrai thanked the audience.” No byline. |
+| CINEMA-E | Anniversary booklet, page 11. “Ya. Ladozvin ran the first screening.” The footnote cites CINEMA-D. |
 
-**Завдання.** Випишіть окремо, що племінниця пережила сама, що почула й що пізніше написала на фото. Назвіть дві різні дії, які в родинній розмові могли перетворитися на «відкрила кінотеатр».
+**Your task.** Separate what the niece experienced, what she heard and what she later wrote on the photograph. Identify two different actions that could have become “opened the cinema” in family conversation.
 
-### Розмова, яка залишає місце для несподіваного
+### An interview that leaves room for surprises
 
-Узгодьте, чи можна записувати, хто почує запис і чи дозволено цитувати окремі слова в родинному альбомі. Спершу запитайте «Що ви пам’ятаєте з тих вечорів, коли приносили вечерю?». Дайте людині закінчити. Потім уточніть «Якими словами ваша мама описувала роботу тітки?». Покажіть обидва боки фото після вільної розповіді. Запитайте «За чим ви впізнали жінку праворуч?». Запишіть, що співрозмовниця пригадала до перегляду й що додала після нього.
+Agree on whether to record, who may hear the recording and whether you may quote individual remarks in a family album. Start with “What do you remember about the evenings when you brought supper?” Let the speaker finish. Then ask “What words did your mother use to describe your aunt’s work?” Show both sides of the photograph after the uninterrupted account. Ask “How did you recognise the woman on the right?” Record what the speaker remembered before seeing the photograph and what she added afterwards.
 
-> **Запит до агента.** Працюй лише з КІНО-А і КІНО-Б. Відокрем безпосередній спогад від материного переказу. Запропонуй одне питання, яке допоможе розрізнити щоденну роботу й офіційну посаду, не називаючи жодної можливої посади. Не контактуй із родичами.
+> **Agent prompt.** Work only with CINEMA-A and CINEMA-B. Separate firsthand memories from the mother’s account. Suggest one question that distinguishes everyday duties from an official job title without naming a possible position. Do not contact relatives.
 
-### Як перевірити газетний слід
+### Following a newspaper lead
 
-1. У реальній колекції звірте населений пункт, тодішню назву клубу, назву газети, дати на титулі й доступні номери. Почніть із місяця події й наступного. Занотуйте фільтри, відсутні випуски та сторінки без зображення.
-2. Шукайте по черзі «Ладозвін», «Ладо», «звін», помилкове «Ладоэвін», «Вітрило», «сеанс», «кіномеханік». Перевірте пошук за словом, яке точно бачите у шпальті. Якщо воно не знаходиться, позначте проблему з розпізнаванням або індексацією.
-3. Прочитайте зображення всієї шпальти, заголовок, підпис і продовження. Тут автоматичне читання зблизило два різні речення. У розшифровці збережіть «Ладо-» і перенесення, у полі пошуку — «Ладозвін». Зіставте посаду з підметом кожного речення. Тут завідувачкою **клубу** названа інша жінка.
-4. Чесна межа вправи — три подані газетні фрагменти одного випуску. Зображень, повного номера й пошуку в каталозі немає. 👁 Потрібні обидві шпальти, щоб звірити перенесення прізвища й продовження статті.
+1. In a real collection, verify the locality, the club’s name at the time, the newspaper title, masthead dates and the issues available. Start with the month of the event and the following month. Log filters, missing issues and pages without images.
+2. Search separately for “Ладозвін”, “Ладо”, “звін”, the OCR error “Ладоэвін”, “Вітрило”, “сеанс” and “кіномеханік”. Test the search with a word you can see in the column. If it returns no matches, note a possible recognition or indexing problem.
+3. Read the entire column image, headline, byline and continuation. Here OCR brought parts of two sentences together. Keep the line break after “Ладо-” in the transcription and use “Ладозвін” in the search field. Match each title to the subject of its sentence. Another woman is identified as the **club** manager.
+4. The exercise covers three supplied newspaper fragments from one issue. No page images, complete issue or catalogue search were available. 👁 Obtain both column images to check the split surname and the continuation.
 
-### Від свідчення до рішення
+### From evidence to a decision
 
-| Теза | Що з нею робимо |
+| Claim | Assessment |
 |---|---|
-| Ярина була директоркою | Материн переказ у КІНО-А і підпис КІНО-Б мають одне походження. Слова «за головну» стали конкретнішою посадою вже в підписі. Залишаємо версію. Шукаємо наказ про призначення і штатний список саме цього закладу за потрібний місяць. |
-| Перший сеанс провела Я. Ладозвін | КІНО-Г прямо повідомляє про показ. КІНО-Д його цитує. В обох записах поставте однакове значення `origin`. Публікація не дає повного імені. |
-| Кіномеханік і авторка зошита — одна людина | «Учора» в КІНО-В дає 17 лютого за датою запису. Збігаються час і робота. Перевірте назву залу в повній статті, почерк за підписаним листом та ім’я в табелі. До перевірки авторства і походження не додавайте ще одного незалежного свідчення. |
+| Yaryna was the director | The mother’s story in CINEMA-A and the caption in CINEMA-B have a single origin. “In charge” became a formal title in the caption. Keep it as a hypothesis. Look for an appointment order and a staff list for this venue and month. |
+| Ya. Ladozvin ran the first screening | CINEMA-D reports this directly. CINEMA-E quotes it. Give both records the same `origin` value. The publication omits the full first name. |
+| The projectionist wrote the notebook | “Yesterday” in CINEMA-C implies 17 February based on the entry date. The date and activity agree. Check the venue in the full article, compare the hand to a signed letter and look up the employee’s full name on a timesheet. Give the notebook no additional independent weight until you verify authorship and provenance. |
 
-**Занадто сміливо.** «Ярина заснувала кінотеатр і багато років була його незмінною директоркою». Підмінили проведення першого сеансу заснуванням установи й додали тривалість, про яку джерела мовчать.
+**Overstatement.** “Yaryna founded the cinema and remained its director for many years.” Running an opening screening has become founding an institution. The evidence gives no length of service.
 
-**Нарис для приватного читання.** У зошиті, який у родині вважають Ярининим, від першого вечора у «Вітрилі» залишилося одне речення. «Я крутила, а коли обірвалась стрічка, в залі почали свистіти». За кілька днів місцева газета назвала кіномеханіка, яка провела перший сеанс 17 лютого, — Я. Ладозвін.
+**Draft for private reading.** In the notebook the family attributes to Yaryna, one sentence survives from the opening night at Vitrylo. “I was running the projector, and when the film broke the audience started whistling.” A few days later the local newspaper named the projectionist who ran the first screening on 17 February, Ya. Ladozvin.
 
-**Редакторська перевірка.** Перше речення потребує звуження. Ми маємо лише уривок і не знаємо, скільки написано про той вечір. Замініть початок на «У записі від 18 лютого із зошита, який родина приписує Ярині, є згадка про перший вечір у “Вітрилі”». Цитата йде за КІНО-В, газетна згадка за КІНО-Г. Не приписуйте звук тріску саме вечору прем’єри.
+**Editorial check.** Narrow the first sentence. Only an extract is available, so we cannot tell how much she wrote about that evening. Replace the opening with “An entry dated 18 February in a notebook the family attributes to Yaryna mentions opening night at Vitrylo.” The quotation comes from CINEMA-C and the press account from CINEMA-D. Avoid placing the sound of the rattling projector on opening night specifically.
 
-## 2. Де обривається слід зв’язківця?
+## 2. Where does the signaller’s trail end?
 
-Рідні хочуть знати, чи їхній Северин Міднокрил похований під прізвищем на меморіальній плиті. Почніть із останньої звістки, яку справді можна пов’язати з конкретною людиною.
+The family wants to know whether the inscription on a memorial marks the grave of their Severyn Midnokryl. Begin with the last communication that can be linked to a particular person.
 
-### Матеріали для роботи
+### Evidence to examine
 
-| Ключ | Уривок і походження |
+| Key | Extract and provenance |
 |---|---|
-| СЛІД-А | Сімейний лист, підпис «Твій Северин», дата автора 6 вересня 1944 року «Сестро, полагодив годинника. Тепер поспішає рівно на п’ять хвилин». Конверт зберігали окремо. На ньому штемпель 10 вересня й прізвище адресатки Міднокрил. |
-| СЛІД-Б | Картка служби, рядок 8 «Міднокрил Северин, зв’язківець, рота “Бурштин”». Контактна особа — сестра Рута, село Семидзвони. |
-| СЛІД-В | Журнал роти «Бурштин», запис за 12 вересня «Бій біля переправи Рибний Схил». Імен немає. |
-| СЛІД-Г | Донесення від 23 вересня, рядок 14 «Міднокрил С., зв’язківець […] зник безвісти 13.IX, урочище Глиняна Дуга». У графі сповіщення «сестра Рута, Семидзвони». |
-| СЛІД-Д | Післявоєнна анкета сестри, графа 6 «Листів нема з жовтня». Приписка іншою рукою «вважати зниклим у грудні». Підставу й рік приписки не зазначено. |
-| СЛІД-Е | Шпитальний журнал, рядок 31 «Міднокрил С., стрілець, помер 16.IX.44, шпиталь Білий Яр». Контакт — дружина, село Трищогли. Імені й підрозділу немає. |
-| СЛІД-Є | Схема первинних поховань біля млина у Крутоводді, місце 8 «С. Міднокрил». У пізнішому акті перенесення з Крутоводдя до Яснокручі вказано тільки загальну кількість останків. На плиті в Яснокручі «С. Міднокрил». |
+| TRACE-A | Family letter signed “Yours, Severyn”, dated 6 September 1944 by the writer. “Sister, I fixed the clock. It now runs exactly five minutes fast.” A separately stored envelope bears a 10 September postmark and the recipient’s surname Midnokryl. |
+| TRACE-B | Service card, line 8. “Midnokryl, Severyn, signaller, Amber Company.” Contact recorded as sister Ruta, village of Semydzvony. |
+| TRACE-C | Amber Company journal, entry for 12 September. “Fighting near the Rybnyi Skhyl crossing.” No individuals named. |
+| TRACE-D | Report dated 23 September, line 14. “Midnokryl S., signaller […] missing on 13.IX, Hlyniana Duha tract.” Notification field “sister Ruta, Semydzvony”. |
+| TRACE-E | Sister’s postwar questionnaire, field 6. “No letters since October.” A note in another hand reads “Presume missing in December”. The note gives neither grounds nor year. |
+| TRACE-F | Hospital register, line 31. “Midnokryl S., rifleman, died 16.IX.44, Bilyi Yar hospital.” Contact recorded as wife, village of Tryshchohly. First name and unit missing. |
+| TRACE-G | Plan of original burials by the mill at Krutovoddia, plot 8, “S. Midnokryl”. A later transfer record from Krutovoddia to Yasnokrucha gives only a total count of remains. A plaque in Yasnokrucha reads “S. Midnokryl”. |
 
-> **Запит до агента.** Побудуй дві картки кандидатів за СЛІД-Б і СЛІД-Е. Не приєднуй до них поховання автоматично. Для кожної дати вкажи, хто її назвав, про яку подію йдеться й чи можна пов’язати її з людиною. Назви один документ, який міг би спростувати твою найсильнішу версію. Працюй тільки з уривками.
+> **Agent prompt.** Prepare separate candidate profiles from TRACE-B and TRACE-F. Leave the burial unassigned. For each date, say who supplied it, what event it describes and whether it can be linked to the person. Name one record that could disprove your strongest hypothesis. Use only these extracts.
 
-### Контрольний розбір
+### Compare your findings
 
-- **6 і 10 вересня.** Одне число поставив автор листа, друге — пошта на окремому конверті. Щоб поєднати їх, перевірте адресу, польову пошту й складки аркуша. Місце відправлення ще не встановлено.
-- **12 вересня, Рибний Схил.** Відомо про бій роти. Присутність Северина в конкретному місці залишається відкритою.
-- **13 вересня, Глиняна Дуга.** Це дата й місце зникнення за донесенням, складеним 23 вересня. Збіг прізвища, ініціала, спеціальності, імені сестри й села дає сильну підставу зіставити СЛІД-Б та СЛІД-Г. Звірте підрозділ у заголовку повного донесення. Сестра є адресаткою сповіщення. Її присутності в урочищі документ не засвідчує.
-- **Жовтень і грудень.** Пам’ять про листування і службова оцінка стосуються різних питань. Запитайте, коли сім’я отримала останній лист і яку дату він мав. Збережіть обидва читання анкети окремо від вересневого донесення.
-- **16 вересня, Білий Яр.** Смерть записано для стрільця. Інша спеціальність, інша контактна особа й село вимагають окремої картки. Одна людина могла мати і дружину, і сестру. Зміна контактів сама по собі не виключає тотожності.
-- **Крутоводдя та Яснокруча.** Для місця 8 бракує повного імені. Груповий акт підтверджує перенесення групи. Напис на плиті засвідчує увічнення імені. Жоден із цих уривків не простежує шлях конкретних останків.
+- **6 and 10 September.** The writer dated the letter. The postal service stamped a separately stored envelope. To link them, check the address, military postal details and paper folds. The place of dispatch remains unknown.
+- **12 September, Rybnyi Skhyl.** The company saw fighting. Severyn’s presence at the crossing remains open.
+- **13 September, Hlyniana Duha.** The report compiled on 23 September gives this date and place for the disappearance. The surname, initial, specialty, sister’s name and village make a strong case for linking TRACE-B and TRACE-D. Check the unit in the complete report heading. The sister is the notification recipient. There is no evidence she was at the scene.
+- **October and December.** A memory of correspondence and an administrative estimate answer different questions. Ask when the family received the last letter and what date it bore. Preserve both questionnaire entries separately from the September report.
+- **16 September, Bilyi Yar.** The death entry concerns a rifleman. The different specialty, contact and village warrant a separate candidate profile. One person could have had both a wife and a sister. A different contact alone cannot rule out a match.
+- **Krutovoddia and Yasnokrucha.** The entry for plot 8 lacks a full name. The collective transfer record establishes that a group of remains was moved. The plaque establishes commemoration. None of the extracts traces a particular person’s remains.
 
-**Що шукати далі.** Спочатку звірте списки особового складу роти, іменні додатки до донесення та виправлення втрат. Далі шукайте картку приймання до шпиталю з частиною, роком народження й місцем призову. Паралельні версії полону або повернення перевіряйте за іменними картками полонених, списками звільнення та післявоєнного обліку. Для місця 8 потрібні книга поховань, схема з номерами й іменний додаток до акта перенесення. Для кожної потреби зазначте, яке поле змінить рішення. Не замовляйте повторно наявну книгу заради іншої сторінки.
+**Where to look next.** Start with company rosters, nominal annexes to the report and casualty corrections. Then look for a hospital admission card giving unit, birth year and place of enlistment. Test alternative possibilities of captivity or return against named prisoner cards, release lists and postwar registers. For plot 8, seek the burial register, numbered plan and nominal annex to the transfer record. For each request, specify which field could change the decision. Reuse an existing volume when you need another page.
 
-**Занадто сміливо.** «Северин загинув на переправі 12 вересня і спочиває в Яснокручі». Журнал роти й ініціал на плиті не дають підстав визначити дату смерті й місце поховання конкретної людини.
+**Overstatement.** “Severyn died at the crossing on 12 September and rests in Yasnokrucha.” A unit journal and an initial on a plaque have been used to assign an individual a death and a grave.
 
-**Готовий абзац для приватної біографії.** У листі від 6 вересня Северин розповів сестрі, що полагодив годинника. «Тепер поспішає рівно на п’ять хвилин». Через тиждень, за донесенням, у Глиняній Дузі зник безвісти зв’язківець С. Міднокрил. У графі для сповіщення вказали Руту із Семидзвонів. Саме це ім’я й село пов’язують запис із карткою Северина. Чиє ім’я викарбуване на плиті в Яснокручі, родині ще належить з’ясувати.
+**A paragraph for the private biography.** In a letter dated 6 September, Severyn told his sister he had fixed the clock. “It now runs exactly five minutes fast.” A week later, according to a casualty report, a signaller named S. Midnokryl went missing in Hlyniana Duha. The person to notify was Ruta of Semydzvony. Her name and village connect the entry to Severyn’s service card. The family has yet to discover whose name is on the plaque in Yasnokrucha.
 
-**Перевірка по реченнях.** Звірте слова й дату листа за СЛІД-А. Для «через тиждень» рахуйте від авторської дати до дати зникнення у СЛІД-Г. Для ототожнення потрібні СЛІД-Б і СЛІД-Г разом. СЛІД-Є залишає відкритим питання про особу на плиті й окреме питання про місце поховання.
+**Sentence check.** Verify the letter’s date and words against TRACE-A. For “a week later”, count from the writer’s date to the date of disappearance in TRACE-D. The identification depends on TRACE-B and TRACE-D together. TRACE-G leaves two separate questions open. Whom does the plaque commemorate? Where was the person buried?
 
-## Перед родинним показом
+## Before showing the story to the family
 
-> **Запит до незалежного читача.** Для кожного речення знайди точний уривок, назви мовця та перевір, чи не додано посади, мотиву, тривалості, причинності або певності. Поверни приватну таблицю з полями «речення», «ключ і місце», «вердикт», «редакція», «хто й коли перевірив». Не закривай людську перевірку.
+> **Independent reader prompt.** For each sentence, locate the exact passage and identify the speaker. Flag any added job title, motive, duration, causal link or degree of certainty. Return a private table with the sentence, source key and location, verdict, revision, reviewer and review date. Leave human review items open.
 
-Збережіть попередній текст і підставу зміни у приватному журналі. Отримайте окрему згоду на показ цитат і фото, перевірте імена третіх осіб та адреси у підписах. Для непогоджених рядків залиште `show=no`. Перевірте сам HTML, включно з вбудованими даними. Для показу без дозволу на голос племінниці залиште в першій історії лише дозволені уривки. Приберіть приватні позначки редактора. Додайте до журналу точку продовження за [методикою](METHOD.md) і передайте заявки за [порядком роботи](WORKFLOW.md).
+Preserve earlier drafts and reasons for changes in the private journal. Get separate permission to show quotations and photographs. Check captions for other people’s names and addresses. Keep unapproved rows at `show=no`. Inspect the HTML itself, including embedded data. If permission to share the niece’s words is missing, show only authorised passages from the first story. Remove private editorial notes. Record where to resume using the [research method](METHOD.md) and hand off requests through the [workflow](WORKFLOW.md).

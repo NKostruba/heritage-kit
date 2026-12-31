@@ -12,14 +12,40 @@ import fetch
 
 class Tests(unittest.TestCase):
     def setUp(self):
+        output = patch("sys.stdout", new_callable=io.StringIO)
+        output.start()
+        self.addCleanup(output.stop)
         tmp=tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.root=Path(tmp.name)/'Рід з пробілом'
+        self.root=Path(tmp.name)/'Family with spaces É'
         kit.init(self.root,False)
 
     def append(self,name,*values):
         with kit.table(self.root,name).open('a',encoding='utf-8-sig',newline='') as f:
             csv.writer(f,delimiter=';').writerow(values)
+
+    def test_redirected_unicode(self):
+        import os, subprocess, sys
+        folder=self.root.parent/'Копія É'
+        proc=subprocess.run([sys.executable,'-B',str(kit.ROOT/'kit.py'),'init',str(folder),'--demo'],
+                            env={**os.environ,'PYTHONIOENCODING':'cp1252'},capture_output=True)
+        self.assertEqual(proc.returncode,0,proc.stderr)
+        self.assertIn(folder.name,proc.stdout.decode('utf-8'))
+
+    def test_language_guard(self):
+        flag=self.root/'.heritage-language'
+        self.assertEqual(flag.read_text(encoding='ascii'),kit.LANGUAGE)
+        other='uk' if kit.LANGUAGE=='en' else 'en'
+        flag.write_text(other,encoding='ascii')
+        with self.assertRaises(ValueError):
+            kit.branch(self.root,'mixed')
+        self.assertFalse((self.root/'03_Families/mixed').exists())
+        flag.unlink()
+        kit.audit(self.root)
+        (self.root/'view.html').write_text(f'<html lang="{other}">',encoding='utf8')
+        with self.assertRaises(ValueError):
+            kit.show(self.root)
+        self.assertFalse((self.root/'11_Publications/album.html').exists())
 
     def test_profiles(self):
         for role in kit.ROLES:
@@ -42,20 +68,20 @@ class Tests(unittest.TestCase):
     def test_cycle(self):
         self.append('people','A','A','','no')
         self.append('people','B','B','','no')
-        self.append('mentions','M','E','A','роль','А','А','README.md','1','А','origin','?','?','?','test','2026-01-01')
+        self.append('mentions','M','E','A','role','A','A','README.md','1','A','origin','?','?','?','test','2026-01-01')
         for child,parent in [('A','B'),('B','A')]:
-            self.append('claims',child,child,'','Родич','підтверджено',parent,'no','')
-            self.append('evidence',child,'M','за')
-        with self.assertRaisesRegex(ValueError,'цикл'):
+            self.append('claims',child,child,'','Relative','confirmed',parent,'no','')
+            self.append('evidence',child,'M','support')
+        with self.assertRaisesRegex(ValueError,'cycle'):
             kit.audit(self.root)
 
     def test_opposition(self):
         self.append('people','A','A','','no')
-        self.append('claims','C','A','','Теза','підтверджено','','no','')
-        for mid,stance in [('M1','за'),('M2','проти')]:
-            self.append('mentions',mid,'E','A','роль','А','А','README.md','1','А','origin','?','?','?','test','2026-01-01')
+        self.append('claims','C','A','','Claim','confirmed','','no','')
+        for mid,stance in [('M1','support'),('M2','oppose')]:
+            self.append('mentions',mid,'E','A','role','A','A','README.md','1','A','origin','?','?','?','test','2026-01-01')
             self.append('evidence','C',mid,stance)
-        with self.assertRaisesRegex(ValueError,'заперечення'):
+        with self.assertRaisesRegex(ValueError,'opposing evidence'):
             kit.audit(self.root)
 
     def test_private(self):
@@ -65,7 +91,7 @@ class Tests(unittest.TestCase):
         html=(self.root/'11_Publications/album.html').read_text(encoding='utf8')
         self.assertNotIn('SECRET_TEST',html)
         self.assertNotIn('<img src=x>',html)
-        self.append('people','B','Повтор','','no')
+        self.append('people','B','Duplicate','','no')
         with self.assertRaises(ValueError):
             kit.audit(self.root)
 
@@ -227,4 +253,8 @@ class Tests(unittest.TestCase):
             practice.check(self.root)
 
 if __name__=='__main__':
+    import sys
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure') and not stream.isatty():
+            stream.reconfigure(encoding='utf-8')
     unittest.main()

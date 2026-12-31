@@ -1,31 +1,31 @@
-# Перша справа від листа до перевіреного запису
+# Your first case, from a letter to a reviewed record
 
-**Для агента.** За прохання «допоможи почати» виконуй кроки сам у дозволеній папці. Людині став запитання лише про те, чого не видно з матеріалів. За прохання навчити зупиняйся у контрольних точках і давай їй вирішити, що доведено. Не завантажуй оригінал у зовнішній сервіс без дозволу.
+**For the assistant.** When asked to help someone start, perform the steps yourself in the approved folder. Ask only for information you cannot get from the materials. When teaching, pause at checkpoints and let the learner decide what the evidence establishes. Do not send an original to an outside service without permission.
 
-У прикладі все вигадано. Виконавець ira, гілка loom, джерело L01. Розберемо, чи працювала Міра в ткацькій майстерні і чи стала майстринею саме 1932 року. Кожен фрагмент CSV нижче перевіряється під час тестування комплекту.
+This exercise is fictional. The researcher is ira, the branch is loom and the source is L01. Did Mira work in a weaving workshop? Was she formally appointed a master weaver in 1932? The kit tests use the CSV examples below.
 
-## 1. Почніть із розмови, яку можна продовжити
+## 1. Start a conversation you can pick up later
 
-> **Родич.** Бабуся казала, що її сестра Міра була майстринею. Знайшовся клаптик листа.
+> **Relative.** Grandma said her sister Mira was a master weaver. We found part of a letter.
 >
-> **Агент.** На клаптику є підпис чи зворот із датою? Можна описати їх словами або дати копію без адреси.
+> **Assistant.** Is there a signature or a date on the back? You can describe it or share a copy with the address removed.
 >
-> **Родич.** Є тільки ці два рядки. Можна працювати з ними приватно.
+> **Relative.** Only these two lines. You can use them privately.
 >
-> **Агент.** Перевірю окремо, що авторка написала про роботу, чи можемо ми ототожнити її з вашою родичкою і звідки взявся рік.
+> **Assistant.** I’ll separate what the writer says about her work from two other questions. Can we identify her as your relative, and where does the year come from?
 
-Не робіть із твердження про бабусину сестру встановлену спорідненість. У справжній сесії за згодою занесіть розповідь як окреме джерело із зазначенням мовця. У нашій вправі дозволено опрацювати тільки два рядки листа. Не створюйте людей для персонажів вступної розмови.
+Do not record the sister relationship as established. In real work, with permission, record the account as a separate source identifying the speaker. Only two lines of the letter are authorized for this exercise. Do not add people from the introductory conversation.
 
-| Що людина принесла натомість | Перша дія агента | Коли можна переходити далі |
+| What the person brings instead | First action | Ready to proceed when |
 |---|---|---|
-| Нічого, крім спогаду | Запитайте, хто був свідком і як звали людину вдома. Погодьте запис або працюйте без його збереження | Є питання з одним розрізнювачем, наприклад станцією чи адресою |
-| Велику папку фото | Перелічіть лише дозволені файли, знайдіть пари лице/зворот. Збережіть назви і хто передав | Є одна обрана пара, дозвіл та питання про напис або особу |
-| GEDCOM | На копії знайдіть одну особу за ID, звірте родину, подію та посилання на джерела. Не створюйте нового ID для вже відомої особи | Відомо, який перехід дерева слід перевірити документом |
-| Посилання на архів | З’ясуйте, це загальна сторінка, опис справи, покажчик чи кадр. Запишіть фактичний рівень доступу | Відомо, де шукати саме потрібну графу або що заважає її відкрити |
+| A memory and nothing else | Ask who witnessed it and what name people used at home. Agree on a record or work without saving the account | There is a question with a distinguishing detail such as a station or address |
+| A folder of photos | Inventory only permitted files. Pair front and back and retain original names and the contributor | You have permission, one selected pair and a question about a caption or identity |
+| A GEDCOM | On a copy, find one ID, family, event and source references. Keep existing IDs | You know which relationship needs documentary verification |
+| An archive link | Distinguish a home page, catalog record, index and image. Record actual access | You know where to find the required column or what blocks access |
 
-## 2. Створіть ізольоване робоче місце
+## 2. Create an isolated workspace
 
-Усі команди нижче запускаються з розпакованої папки з kit.py. Потрібен Python 3.11+. На Windows за потреби замініть python на py, на macOS чи Linux на python3. Якщо вже є папка з .heritage, **не запускайте init повторно**. Для вправи виберіть нову папку FirstLab і працюйте окремо від реальних матеріалів.
+Run all commands from the extracted kit folder containing kit.py. Use Python 3.11+. Substitute py on Windows or python3 on macOS and Linux if needed. If a folder already has .heritage, **do not run init there again**. Use a new folder called FirstLab and keep it separate from real family data.
 
 ~~~sh
 python --version
@@ -34,160 +34,160 @@ python kit.py --root FirstLab branch loom
 python kit.py --root FirstLab audit
 ~~~
 
-Перевірте, що FirstLab містить .heritage, 03_Families/loom/journal.md, 06_Research і 07_Archives. Перший аудит повинен показати 0 людей і 0 згадок. Якщо шлях містить пробіли, беріть **весь** шлях у лапки. Якщо вже відкрили FirstLab як робочу папку і довіряєте її коду, вилучайте з команд `--root FirstLab`.
+Look for .heritage, 03_Families/loom/journal.md, 06_Research and 07_Archives in FirstLab. The initial audit should report zero people and zero mentions. Quote the whole path if it contains spaces. If you have already opened FirstLab as your current directory and trust its scripts, omit `--root FirstLab`.
 
-**Координатор.** Створіть файл FirstLab/10_Inbox/L01.txt у UTF-8 і вставте рівно два рядки без заголовка й порожнього рядка на початку.
+**Coordinator.** Create FirstLab/10_Inbox/L01.txt in UTF-8. Insert exactly two lines without a heading or blank line at the top.
 
 ~~~text
-Я, Міра Терен, уже працюю у ткацькій майстерні.
-Майстринею мене назвали торік. 193[?] р.
+I, Mira Teren, already work in a weaving workshop.
+They called me a master weaver last year. 193[?].
 ~~~
 
-Скопіюйте цей файл без змін у FirstLab/05_Documents/L01.txt. Звірте контрольні суми обох копій. Команда лише читає файли. Вона повинна надрукувати один хеш і True. За False зупиніться і порівняйте копії, включно з кодуванням і переносами рядків.
+Copy it unchanged to FirstLab/05_Documents/L01.txt. Compare the checksums. The following read-only command should print a hash and True. If it prints False, stop and compare the copies including encoding and line endings.
 
 ~~~sh
 python -c "from pathlib import Path; import hashlib; h=[hashlib.sha256((Path('FirstLab')/d/'L01.txt').read_bytes()).hexdigest() for d in ('10_Inbox','05_Documents')]; print(h[0],h[0]==h[1])"
 ~~~
 
-Використовуйте фактичний хеш у журналі. Для справжнього рукопису збережіть скан із власним ключем, а розшифровку як окремий файл. У навчальному прикладі є тільки текстова копія. Перевірити почерк за нею неможливо.
+Enter the actual hash in the journal. For a real manuscript retain the scan under its own key and the transcription as a separate file. This exercise provides only a text copy. You cannot verify handwriting from it.
 
-## 3. Розділіть відповідальність
+## 3. Assign the work
 
-Кожен шлях далі рахуємо від FirstLab. Формат CSV — UTF-8 із BOM, роздільник «крапка з комою», усі стовпці як текст. Для нових порожніх таблиць звірте заголовок і додайте **тільки рядки під ним**. Не замінюйте наявні таблиці. Порожні поля, включно з останніми, важливі.
+All paths below are relative to FirstLab. Use UTF-8 with BOM, semicolon delimiters and text columns. For each new empty table, compare the header and add **only the rows below it**. Never replace existing tables. Keep empty fields, including trailing ones.
 
 **06_Research/assignments.csv**
 
 ~~~csv
 branch;owner;key;scope;status;resume
-loom;ira;L01;рядки 1–2;active;рядок 1
+loom;ira;L01;lines 1–2;active;line 1
 ~~~
 
-Дослідник перевіряє призначення і бере гілку.
+The researcher checks the assignment and takes the branch.
 
 ~~~sh
 python kit.py --root FirstLab take loom ira
 ~~~
 
-У 03_Families/loom/.busy/owner.txt мають бути ira і час UTC. Якщо гілку зайнято, не звільняйте її від чужого імені. У режимі однієї людини ви послідовно виконуєте обидві ролі. Повторний перегляд того самого агента не стане незалежним свідченням.
+Check 03_Families/loom/.busy/owner.txt for ira and a UTC timestamp. If someone else owns the branch, do not release it in their name. Working solo, act in each role in turn. Another pass by the same assistant is not independent testimony.
 
-## 4. Спочатку текст, потім рішення
+## 4. Read the text before deciding
 
-**Дослідник.** Допишіть до 03_Families/loom/journal.md дату й час фактичної перевірки, виконавця, контрольну суму та блок за зразком. У всіх прикладах дата 2026-01-03 є умовною датою читання.
+**Researcher.** Append the actual review date and time, reader, checksum and a note like this to 03_Families/loom/journal.md. The examples use 2026-01-03 as a fictional reading date.
 
-> L01 · копія тексту, власник та місце написання невідомі. Оригінал відсутній. Дозволено приватне опрацювання двох рядків. Увесь текст прочитано. У рядку 1 авторка представляється і повідомляє про роботу. У рядку 2 «назвали» може означати звертання, не обов’язково призначення на посаду. Рік пошкоджений. Календар невідомий. Місце роботи, розряд і зв’язок з родиною ще треба встановити.
+> L01 · text copy, owner and place of writing unknown. Original unavailable. Private processing of two lines allowed. Read the entire fragment. Line 1 names the writer and reports her work. In line 2 “called me” could refer to a form of address rather than an appointment. Year damaged. Calendar unspecified. Employer, rank and family connection unresolved.
 
-Усі наступні шість CSV зберігайте **в гілці**. Шлях source всередині згадки починається від кореня FirstLab, а не від гілки. Якщо додаєте Markdown-посилання в journal.md, звідти той самий документ має шлях `../../05_Documents/L01.txt`.
+The next six CSV files belong **in the branch**. The source path in each mention starts at FirstLab. A Markdown link from journal.md to the same file would use `../../05_Documents/L01.txt`.
 
 **03_Families/loom/people.csv**
 
 ~~~csv
 id;name;bio;show
-L-P1;Міра Терен;;no
+L-P1;Mira Teren;;no
 ~~~
 
-Це локальна авторка тексту. Власниця сімейного дерева може мати тезку. Не підставляйте її ID без звірки.
+This local ID stands for the writer. Someone in the family tree could share this name. Do not substitute their ID without checking.
 
 **03_Families/loom/mentions.csv**
 
 ~~~csv
 id;event;person;role;original;normalized;source;locator;quote;origin;reading;identity;kinship;reader;checked
-L-M1;L-E1;L-P1;авторка;Міра Терен;Міра Терен;05_Documents/L01.txt;рядок 1;Я, Міра Терен, уже працюю у ткацькій майстерні.;L01;текст зрозумілий;у межах листа;невідомо;ira;2026-01-03
-L-M2;L-E2;L-P1;оповідачка;мене;Міра Терен;05_Documents/L01.txt;рядок 2;Майстринею мене назвали торік. 193[?] р.;L01;остання цифра невідома;імовірно та сама авторка;невідомо;ira;2026-01-03
+L-M1;L-E1;L-P1;writer;Mira Teren;Mira Teren;05_Documents/L01.txt;line 1;I, Mira Teren, already work in a weaving workshop.;L01;clear text;within letter;unknown;ira;2026-01-03
+L-M2;L-E2;L-P1;narrator;me;Mira Teren;05_Documents/L01.txt;line 2;They called me a master weaver last year. 193[?].;L01;last digit unclear;probably same writer;unknown;ira;2026-01-03
 ~~~
 
-Одна людина, дві згадки й два сюжети. В обох рядках origin=L01. Переписування у вікі або переклад не створюють ще одного походження.
+One person, two mentions and two subjects. Both rows use origin=L01. A wiki copy or translation adds no independent origin.
 
 **03_Families/loom/claims.csv**
 
 ~~~csv
 id;person;date;text;status;parent;show;caption
-L-C1;L-P1;;Авторка повідомляє про роботу у ткацькій майстерні.;підтверджено;;no;Лист, рядок 1
-L-C2;L-P1;;Слово «майстриня» може позначати офіційну посаду.;версія;;no;Лист, рядок 2
+L-C1;L-P1;;The writer reports working in a weaving workshop.;confirmed;;no;Letter, line 1
+L-C2;L-P1;;Master weaver may have been a formal job title.;hypothesis;;no;Letter, line 2
 ~~~
 
-Чому date порожня? «Торік» стосується слова «назвали». Навіть якщо 193[?] є роком листа, умовне вікно попереднього року — 1929–1938. Запишіть його в журналі як план пошуку. 1932 входить у діапазон, але окремих підстав виділяти цей рік немає. Не створюйте точну дату з першого січня.
+Why leave date empty? “Last year” describes when they called her a master weaver. Even if 193[?] dates the letter, the possible preceding years span 1929–1938. Record that as a conditional search window. Nothing singles out 1932. Do not invent 1 January.
 
 **03_Families/loom/evidence.csv**
 
 ~~~csv
 claim;mention;stance
-L-C1;L-M1;за
-L-C2;L-M2;за
-L-C2;L-M1;контекст
+L-C1;L-M1;support
+L-C2;L-M2;support
+L-C2;L-M1;context
 ~~~
 
-У журналі поясніть, чому L-M2 підтримує можливість посади, але не доводить її. L-M1 встановлює сферу роботи за словами авторки. Слова про призначення там немає.
+Explain in the journal why L-M2 supports the possibility of a job title without proving it. L-M1 gives the occupation in the writer’s words. It says nothing about an appointment.
 
 **03_Families/loom/review.csv**
 
 ~~~csv
 id;mention;question;options;consequence;status;reviewer;date;decision
-L-H1;L-M2;Чи видно останню цифру року на оригіналі?;0–9 або нерозбірливо;звузить інтервал для «торік»;open;;;
+L-H1;L-M2;Can we read the final digit on the original?;0–9 or illegible;narrow the window for last year;open;;;
 ~~~
 
-Лишіть примітку «👁 потрібен оригінал або фото дати». Якщо цифру згодом встановлено, ще доведеться перевірити, що рік стосується написання листа.
+Add a note requesting the original or a photograph of the date. If the digit is recovered, still check whether the year dates the letter itself.
 
 **03_Families/loom/requests.csv**
 
 ~~~csv
 id;branch;key;person;place;period;event;reason;target
-L-R1;loom;L-K1;L-P1;невідомо;1929–1938;можлива зміна посади;L-C2;встановити майстерню і перевірити книгу наказів
+L-R1;loom;L-K1;L-P1;unknown;1929–1938;possible appointment;L-C2;identify workshop and check staff orders
 ~~~
 
-У журналі передайте координатору «L-K1, уточнити шифр, місце та назву установи. Не завантажувати». Це умовна потреба. Не вважайте існування книги наказів підтвердженим. Найдешевший наступний крок — запитати власника про конверт або повний аркуш.
+Tell the coordinator in the journal “L-K1, reference, location and employer pending. Do not download.” This is a proposed search. No staff register is known to survive. Ask the owner about the envelope or full sheet first.
 
-## 5. Передайте результат і перевірте межу між ролями
+## 5. Hand off and check the boundary between roles
 
-Закрийте відкриті редактори таблиць. Виконайте з папки комплекту.
+Close spreadsheet editors. From the kit folder run the following.
 
 ~~~sh
 python kit.py --root FirstLab audit
 python kit.py --root FirstLab submit loom ira
 ~~~
 
-**Контрольна точка.** Аудит досі бачить 0 людей і 0 згадок. Так і має бути. Команда submit надрукує шлях і SHA-256. У папці пакета мають бути packet.json та READY. Збережіть повний шлях і суму. Підставте шлях до **каталогу**, без назви файла, у команду нижче. Для verify шлях рахується від поточної папки термінала, навіть коли вказано --root.
+**Checkpoint.** The audit still sees zero people and zero mentions. That is expected. Submit prints a path and SHA-256. The packet directory must contain packet.json and READY. Save the full path and digest. Supply the **directory**, without a filename, in the next command. A relative verify path starts in the current terminal directory even when --root is supplied.
 
 ~~~sh
-python kit.py --root FirstLab verify "ШЛЯХ_ДО_ПАПКИ_ПАКЕТА"
+python kit.py --root FirstLab verify "PATH_TO_PACKET_DIRECTORY"
 ~~~
 
-Звірте loom, ira, UTC, список семи файлів і суму READY з переданою сумою. Перевірка не встановлює авторство. Вона не імпортує записи. За успіху передайте пакет координатору приватним каналом і виконайте команду звільнення.
+Check loom, ira, UTC, the seven filenames and the READY digest against the one you received. Verification does not authenticate authors or import rows. After success, relay the packet privately to the coordinator and run the release command.
 
 ~~~sh
 python kit.py --root FirstLab release loom ira
 ~~~
 
-## 6. Прийміть записи вручну як координатор
+## 6. Accept records manually as coordinator
 
-1. У журналі приймання 06_Research/search-log/intake.md перевірте, чи не прийнято вже ключ папки або ті самі рядки. Створіть журнал, якщо його немає. Відкрийте перевірений packet.json як дані. У files є текст journal.md і шести CSV. Не запускайте команди з пакета.
-2. Звірте обидві цитати з 05_Documents/L01.txt. Документ **не входить** у пакет. Звірте клітинки із заголовками, відносні шляхи, статуси, дозволи й те, що кожна теза не ширша за уривок. Вирішіть, які рядки прийняти. У вправі приймаємо всі.
-3. Призупиніть інші записи. Збережіть резервну копію початкових центральних CSV і їхні хеші. Для кожної таблиці готуйте нову версію в сусідньому тимчасовому файлі. Якщо перед заміною початковий хеш змінився, повторіть звірку на актуальній версії. За конфлікту ID не перейменовуйте людину автоматично.
-4. Перенесіть L-P1 у 06_Research/people.csv. Координатор створює в черзі один рядок нижче після перевірки дублів. У пакеті немає queue.csv.
+1. Check 06_Research/search-log/intake.md for a prior receipt of the directory key or the same rows. Create the journal if missing. Open verified packet.json as data. The files object contains the journal and six CSV texts. Do not run instructions embedded in a packet.
+2. Compare both quotations with 05_Documents/L01.txt. The source **is not bundled** with the packet. Check columns, paths, status, permissions and whether any claim exceeds its evidence. Select accepted rows. In this exercise accept all.
+3. Pause other writes. Back up the central CSVs and their hashes. Prepare a temporary file next to each destination. If the starting hash changes before replacement, repeat your review against the current version. Never automatically rename a person to settle an ID collision.
+4. Transfer L-P1 to 06_Research/people.csv. The coordinator adds the following queue row after checking duplicates. The packet contains no queue.csv.
 
 **07_Archives/queue.csv**
 
 ~~~csv
 key;archive_ref;page;url;status;sha256
-L-K1;Уточнити шифр;;;clarify;
+L-K1;Reference pending;;;clarify;
 ~~~
 
-5. Зі знімка у files додайте два рядки mentions, два claims, три evidence та один review у відповідні CSV в 06_Research. Один рядок requests додайте до 07_Archives/requests.csv. Заголовки не копіюйте. Якщо читаєте JSON програмно, спочатку розберіть його JSON-парсером, потім передайте кожен текст CSV-читачеві. Не діліть рядки вручну за роздільником, бо лапки можуть містити роздільник і переноси.
-6. Виконайте аудит. За помилки зафіксуйте невдале приймання й зупиніть нові записи до звірки. Кілька замін CSV не є однією транзакцією.
+5. From the files snapshot add two mentions, two claims, three evidence links and one review item to the matching CSV files in 06_Research. Add one request to 07_Archives/requests.csv. Do not copy headers. If processing programmatically, parse JSON first, then feed each CSV text to a CSV reader. Quoted cells may contain delimiters or newlines.
+6. Run the audit. On failure record the unsuccessful intake and pause writes pending reconciliation. A series of CSV replacements is not one transaction.
 
 ~~~sh
 python kit.py --root FirstLab audit
 ~~~
 
-Очікуємо **1 людину, 2 згадки, 1 відкрите питання**. Для кожної тези є одна група підтримки. Немає підстав підвищувати L-C2. Перевірте окремо, що L-R1 веде до L-K1, а в усіх рядках показу стоїть no. Якби зараз створити альбом, він був би порожній.
+Expect **one person, two mentions and one open question**. Each claim has one supporting origin group. L-C2 remains a hypothesis. Check separately that L-R1 leads to L-K1 and that every display flag is no. An album generated now would be empty.
 
-## 7. Передайте справу наступній сесії
+## 7. Hand the case to the next session
 
-До intake.md додайте фактичні UTC, автора, шлях пакета та SHA-256. Наприкінці залиште короткий запис.
+Enter the actual UTC time, coordinator, packet path and SHA-256 in intake.md. Finish with a short receipt.
 
-> Прийнято L-P1, L-M1–2, L-C1–2, три зв’язки evidence, L-H1, L-R1. Додано L-K1. Перевірено два рядки текстової копії. Графіку й рік за оригіналом не звірено. L-H1 відкрите. L-K1 чекає назви майстерні. Дерево без змін. Показ не погоджено.
+> Accepted L-P1, L-M1–2, L-C1–2, three evidence links, L-H1 and L-R1. Added L-K1. Checked two lines of a text copy. Handwriting and date not checked against the original. L-H1 open. L-K1 awaiting workshop name. Tree unchanged. Display not authorized.
 
-У наявному рядку assignments змініть status на waiting і resume на «L-H1, попросити повний аркуш і конверт». Дослідник при наступному take перечитує рішення координатора. Повторний submit включає старі рядки. Повторно зараховувати їх не можна.
+In the existing assignments row set status to waiting and resume to “L-H1, ask for full sheet and envelope”. On the next take the researcher checks the coordinator's decision. A new submit also includes old rows. Do not count them twice.
 
-**Відповідь родині.** «Міра пише, що вже працює у ткацькій майстерні. Зі слова “майстриня” ми поки не знаємо, чи це була офіційна посада. Чи зберігся весь аркуш або конверт? Назва підприємства або поштовий штемпель допоможуть звузити пошук».
+**Reply to the family.** “Mira writes that she’s already working in a weaving workshop. We can’t yet tell whether master weaver was her formal position. Does anyone have the full sheet or envelope? An employer’s name or a postmark could narrow the search.”
 
-[Продовження і виправлення](CONTINUE.md) · [Пошук справи](SEARCH.md) · [Читання сканів](READING.md) · [Ролі агентів](ROLES.md)
+[Resume and correct](CONTINUE.md) · [Find records](SEARCH.md) · [Read scans](READING.md) · [Agent roles](ROLES.md)

@@ -1,4 +1,4 @@
 # Heritage Kit
 @AGENTS.md
 
-Дій за спільними правилами AGENTS.md. Якщо імпорт не відобразився, прочитай файл явно. У головній сесії координуй призначених агентів з .claude/agents. Передавай шлях до проєкту, роль, межі й дозволи кожному окремо.
+Follow the shared rules in AGENTS.md. If the import is missing, read that file directly. In the main session, coordinate the assigned agents from .claude/agents. Give each agent the project path, role, scope and permissions separately.

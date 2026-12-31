@@ -1,4 +1,4 @@
-"""Кооперація на одному живому файловому ресурсі з атомарним mkdir."""
+"""Collaborate on one live file share with atomic directory creation."""
 import hashlib
 import json
 import re
@@ -10,7 +10,7 @@ FILES = ['journal.md','people.csv','mentions.csv','claims.csv','evidence.csv','r
 
 def token(value):
     if not re.fullmatch('[a-z][a-z0-9-]{0,39}',value) or re.fullmatch('con|prn|aux|nul|com[0-9]|lpt[0-9]',value):
-        raise ValueError('Потрібен короткий ключ малими латинськими літерами, далі можливі цифри й дефіси')
+        raise ValueError('Use a short key with lowercase ASCII letters. Digits and hyphens may follow the first letter.')
     return value
 
 def run(root,action,key,owner):
@@ -25,27 +25,27 @@ def run(root,action,key,owner):
         print(key,owner,now)
         return
     if who.read_text(encoding='utf8').splitlines()[0]!=owner:
-        raise ValueError('Гілка закріплена за іншим учасником')
+        raise ValueError('Another contributor has claimed this branch')
     if action=='submit':
         snapshot={n:(folder/n).read_text(encoding='utf-8-sig') for n in FILES}
         if any((folder/n).read_text(encoding='utf-8-sig')!=v for n,v in snapshot.items()):
-            raise RuntimeError('Паралельне редагування. Повторіть після звірки')
+            raise RuntimeError('Concurrent edits detected. Compare changes before trying again')
         path=folder/'handoffs'/uuid4().hex
         path.mkdir(parents=True)
         body=json.dumps(dict(branch=key,owner=owner,utc=now,files=snapshot),ensure_ascii=False,indent=2).encode()
         (path/'packet.json').write_bytes(body)
         if (path/'packet.json').read_bytes()!=body:
-            raise RuntimeError('Помилка передачі')
+            raise RuntimeError('Handoff failed')
         checksum=hashlib.sha256(body).hexdigest()
         (path/'READY').write_text(checksum,encoding='ascii')
         print(path,checksum)
     elif action=='release':
         lock.rename(folder/('.done-'+uuid4().hex))
-        print('Звільнено',key)
+        print('Released',key)
 
 def verify(path):
     body=(path/'packet.json').read_bytes()
     if hashlib.sha256(body).hexdigest()!=(path/'READY').read_text(encoding='ascii'):
-        raise ValueError('Пакет змінився')
+        raise ValueError('The handoff packet has changed')
     packet=json.loads(body)
     print(packet['branch'],packet['owner'],packet['utc'],list(packet['files']))

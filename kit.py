@@ -1,4 +1,4 @@
-"""Heritage Kit · автономний робочий простір."""
+"""Heritage Kit · offline research workspace."""
 import argparse
 import team
 import csv
@@ -10,6 +10,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parent
+LANGUAGE = 'en'
 R = '06_Research'
 A = '07_Archives'
 TABLES = {
@@ -44,28 +45,43 @@ def read(root,name):
     with table(root,name).open(encoding='utf-8-sig',newline='') as f:
         reader=csv.DictReader(f,delimiter=';',strict=True)
         if reader.fieldnames != TABLES[name].split():
-            raise ValueError(f'{name}: перевірте заголовок і роздільник')
+            raise ValueError(f'{name}: check the headers and delimiter')
         for row in reader:
             if None in row or None in row.values():
-                raise ValueError(f'{name}:{reader.line_num} кількість полів')
+                raise ValueError(f'{name}:{reader.line_num} wrong number of fields')
             yield {k:v.strip() for k,v in row.items()}
 
+def check_language(root):
+    marker=root/'.heritage-language'
+    template=root/'view.html'
+    recorded=marker.read_text(encoding='utf-8-sig').strip() if marker.is_file() else None
+    legacy=None
+    if template.is_file():
+        with template.open(encoding='utf-8-sig') as f:
+            tag=re.search(r'<html\s+lang="([a-z]+)"', f.read(1024))
+            legacy=tag[1] if tag else None
+    if (recorded is None and legacy is None) or any(
+            x is not None and x!=LANGUAGE for x in (recorded,legacy)):
+        raise ValueError('Workspace language mismatch or unknown. Check .heritage-language and view.html and use the matching edition.')
+
+
 def branch(root,key):
+    check_language(root)
     if not re.fullmatch('[a-z][a-z0-9-]{0,39}',key):
-        raise ValueError('Ключ гілки має починатися з малої латинської літери. Далі літери, цифри або дефіс.')
+        raise ValueError('Start the branch key with a lowercase ASCII letter. Use lowercase letters, digits or hyphens after that.')
     team.token(key)
     folder=root/'03_Families'/key
     folder.mkdir()
     (folder/'journal.md').write_text(f"""# {key}
 
-## Завдання
-Дата, виконавець, ID, місце, роки, книга, сторінки, перша прогалина, кандидати, ціна перевірки.
+## Assignment
+Date, researcher, IDs, place, years, volume, pages, first gap, candidates, cost of checking.
 
-## Пошук і рішення
-Запит, варіанти, маршрут, покриття і пропуски, цитата, ID згадок і тез, альтернативи, H7.
+## Search and decisions
+Query, variants, search route, coverage and gaps, quotation, mention and claim IDs, alternatives, H7 checks.
 
-## Передача
-Заявки, 👁, інші гілки, перелік змін, точка продовження.
+## Handoff
+Requests, 👁 manual review, other branches, changes, where to resume.
 """,encoding='utf8')
     for name in ('people','mentions','claims','evidence','review','requests'):
         with (folder/(name+'.csv')).open('w',encoding='utf-8-sig',newline='') as f:
@@ -73,31 +89,31 @@ def branch(root,key):
 
 def sample(root):
     src='05_Documents/letter.txt'
-    lines=['Я, Орися Ліхтар, донька Марка Ліхтаря й Лади Росинки.',
-           'Мій брат Левко — син Марка Ліхтаря й Лади Росинки.',
-           'У 1912 я навчилася ткати.','Левко, здається, тоді вже вчився в майстерні.']
+    lines=['I, Orysia Likhtar, am the daughter of Marko Likhtar and Lada Rosynka.',
+           'My brother Levko is the son of Marko Likhtar and Lada Rosynka.',
+           'In 1912 I learned to weave.','I think Levko was already training in a workshop by then.']
     (root/src).write_text('\n'.join(lines),encoding='utf8')
-    p=[('P1','Орися Ліхтар','Авторка листа','yes'),('P2','Марко Ліхтар','','yes'),
-       ('P3','Лада Росинка','','yes'),('P4','Левко Ліхтар','','yes')]
+    p=[('P1','Orysia Likhtar','Letter writer','yes'),('P2','Marko Likhtar','','yes'),
+       ('P3','Lada Rosynka','','yes'),('P4','Levko Likhtar','','yes')]
     m=[]
-    for i,(line,who,role,raw) in enumerate([(1,1,'донька','Орися Ліхтар'),(1,2,'батько','Марка Ліхтаря'),
-        (1,3,'мати','Лади Росинки'),(2,4,'син','Левко'),(2,2,'батько','Марка Ліхтаря'),
-        (2,3,'мати','Лади Росинки'),(3,1,'авторка','я'),(4,4,'учень?','Левко')],1):
-        m.append((f'M{i}',f'E{line}',f'P{who}',role,raw,p[who-1][1],src,f'рядок {line}',lines[line-1],
-                  'letter','певне','певна','за листом','ШІ · приклад','2026-01-01'))
+    for i,(line,who,role,raw) in enumerate([(1,1,'daughter','Orysia Likhtar'),(1,2,'father','Marko Likhtar'),
+        (1,3,'mother','Lada Rosynka'),(2,4,'son','Levko'),(2,2,'father','Marko Likhtar'),
+        (2,3,'mother','Lada Rosynka'),(3,1,'writer','I'),(4,4,'apprentice?','Levko')],1):
+        m.append((f'M{i}',f'E{line}',f'P{who}',role,raw,p[who-1][1],src,f'line {line}',lines[line-1],
+                  'letter','clear','certain','as stated in the letter','AI · example','2026-01-01'))
     c=[]; e=[]
     for i,(who,parent,mid) in enumerate([(1,2,2),(1,3,3),(4,2,5),(4,3,6)],1):
-        c.append((f'C{i}',f'P{who}','',('Батько' if parent==2 else 'Мати')+' за листом — '+p[parent-1][1],
-                  'підтверджено',f'P{parent}','yes','Лист Орисі, рядок '+('1' if who==1 else '2')))
-        e.extend([(f'C{i}',f'M{mid}','за'),(f'C{i}','M1' if who==1 else 'M4','за')])
-    c.extend([('C5','P1','1912','Орися згадує, як навчилася ткати.','підтверджено','','yes','Лист Орисі, рядок 3'),
-              ('C6','P4','бл. 1912','Можливо, навчався в майстерні.','версія','','yes','Лист Орисі, рядок 4')])
-    e.extend([('C5','M7','за'),('C6','M8','за')])
+        c.append((f'C{i}',f'P{who}','',('Father' if parent==2 else 'Mother')+' according to the letter — '+p[parent-1][1],
+                  'confirmed',f'P{parent}','yes','Letter from Orysia, line '+('1' if who==1 else '2')))
+        e.extend([(f'C{i}',f'M{mid}','support'),(f'C{i}','M1' if who==1 else 'M4','support')])
+    c.extend([('C5','P1','1912','Orysia recalls learning to weave.','confirmed','','yes','Letter from Orysia, line 3'),
+              ('C6','P4','c. 1912','Levko may have trained in a workshop.','hypothesis','','yes','Letter from Orysia, line 4')])
+    e.extend([('C5','M7','support'),('C6','M8','support')])
     return dict(people=p,mentions=m,claims=c,evidence=e,
-        review=[('HR1','M8','На який рік вказує «тоді»?','1912 або раніше','датування навчання','open','','','')],
-        queue=[('K1','Уточнити шифр','','','clarify','')],
-        requests=[('R1','lantern','K1','P4','Містечко Зразок','1911–1913','навчання','C6','список учнів майстерні')],
-        assignments=[('lantern','ШІ','letter','рядки 1–4','done','HR1, R1')])
+        review=[('HR1','M8','Which year does “then” refer to?','1912 or earlier','date of training','open','','','')],
+        queue=[('K1','Reference pending','','','clarify','')],
+        requests=[('R1','lantern','K1','P4','Example Town','1911–1913','training','C6','workshop apprentice register')],
+        assignments=[('lantern','AI','letter','lines 1–4','done','HR1, R1')])
 
 def init(root,demo):
     root.mkdir()
@@ -109,6 +125,7 @@ def init(root,demo):
                    R,'06_Research/search-log',A,'08_Interviews','09_Backups','10_Inbox','11_Publications','12_Tools','wiki'):
         (root/folder).mkdir(parents=True,exist_ok=True)
     (root/'.gitignore').write_text('*\n',encoding='utf8')
+    (root/'.heritage-language').write_text(LANGUAGE,encoding='ascii')
     (root/'.heritage').write_text('demo' if demo else 'private',encoding='utf8')
     data=sample(root) if demo else {}
     for name in TABLES:
@@ -116,12 +133,13 @@ def init(root,demo):
     if demo:
         branch(root,'lantern')
         with (root/'03_Families/lantern/journal.md').open('a',encoding='utf8') as f:
-            f.write('\n2026-01-01 · ШІ · Навчальна реконструкція. Лист без дати, авторка Орися, календар невідомий. Прочитано рядки 1–4. C1–C4 відображають прямі слова авторки про сім’ю. Єдине походження letter. C6 залежить від «здається» й «тоді». Звірити HR1, розшукати R1.\n')
+            f.write('\n2026-01-01 · AI · Worked example. Undated letter by Orysia, calendar unknown. Read lines 1–4. C1–C4 reflect direct statements about her family. Single origin group “letter”. C6 depends on “I think” and “by then”. Check HR1 and follow up on R1.\n')
         show(root)
     print(root.resolve())
 
 
 def audit(root):
+    check_language(root)
     data={n:list(read(root,n)) for n in TABLES}
     def check(ok,msg):
         if not ok:
@@ -129,7 +147,7 @@ def audit(root):
     def unique(name,field):
         rows=data[name]
         result={r[field]:r for r in rows}
-        check(len({k.casefold() for k in result})==len(rows) and all(result),f'{name}: повтор або порожній {field}')
+        check(len({k.casefold() for k in result})==len(rows) and all(result),f'{name}: duplicate or empty {field}')
         return result
     people=unique('people','id')
     claims=unique('claims','id')
@@ -139,65 +157,65 @@ def audit(root):
     unique('requests','id')
     for field in ('url','archive_ref'):
         values=[r[field].casefold() if field=='archive_ref' else r[field] for r in queue.values()
-                if r[field] and r[field]!='Уточнити шифр']
-        check(len(values)==len(set(values)),f'queue: повтор {field}')
+                if r[field] and r[field]!='Reference pending']
+        check(len(values)==len(set(values)),f'queue: duplicate {field}')
     for k,q in queue.items():
-        check(q['status'] in ('clarify','pending','approved','received','hold'),k+' статус черги')
+        check(q['status'] in ('clarify','pending','approved','received','hold'),k+' invalid queue status')
         if q['status']=='approved':
             check(q['url'].startswith('https://') and q['page'].startswith('https://') and
-                  q['archive_ref'] not in ('','Уточнити шифр'),k+' бракує реквізитів')
+                  q['archive_ref'] not in ('','Reference pending'),k+' missing source details')
     for r in data['requests']:
-        check(r['key'] in queue and r['person'] in people and all(r.values()),r['id']+' неповна заявка')
+        check(r['key'] in queue and r['person'] in people and all(r.values()),r['id']+' incomplete request')
     for name in ('people','claims'):
         for r in data[name]:
             check(r['show'] in ('','yes','no'),r['id']+' show')
     for k,p in people.items():
-        check(p['name'],k+' ім’я')
+        check(p['name'],k+' missing name')
     for k,m in mentions.items():
-        check(m['person'] in people and all(v for f,v in m.items() if f!='origin'),k+' неповна згадка')
+        check(m['person'] in people and all(v for f,v in m.items() if f!='origin'),k+' incomplete mention')
         path=Path(m['source'])
         check(not path.anchor and '..' not in path.parts and ':' not in str(path)
-              and (root/path).resolve().is_relative_to(root.resolve()) and (root/path).is_file(),k+' немає локального джерела')
+              and (root/path).resolve().is_relative_to(root.resolve()) and (root/path).is_file(),k+' local source file missing or invalid')
     for h in data['review']:
-        check(h['mention'] in mentions and h['question'] and h['status'] in ('open','closed'),h['id']+' перевірка')
+        check(h['mention'] in mentions and h['question'] and h['status'] in ('open','closed'),h['id']+' invalid review')
         if h['status']=='closed':
-            check(h['reviewer'] and h['date'] and h['decision'],h['id']+' бракує рішення людини')
+            check(h['reviewer'] and h['date'] and h['decision'],h['id']+' missing human review decision')
     links=set()
     groups={k:set() for k in claims}
     against=set()
     for r in data['evidence']:
         c,m,s=r['claim'],r['mention'],r['stance']
-        check(c in claims and m in mentions and s in ('за','проти','контекст') and (c,m) not in links,
+        check(c in claims and m in mentions and s in ('support','oppose','context') and (c,m) not in links,
               f'evidence: {c} {m}')
         links.add((c,m))
-        if s=='за' and mentions[m]['origin']:
+        if s=='support' and mentions[m]['origin']:
             groups[c].add(mentions[m]['origin'])
-        if s=='проти':
+        if s=='oppose':
             against.add(c)
     parents={k:set() for k in people}
     for k,c in claims.items():
         p,t,a=c['person'],c['status'],c['parent']
-        check(p in people and c['text'] and t in ('підтверджено','версія','спірно','відхилено'),k+' теза')
-        check(not a or a in people,k+' невідомий ID батька чи матері')
-        check(any(x==k for x,_ in links),k+' без згадок')
-        if t=='підтверджено':
-            check(groups[k] and k not in against,k+' перегляньте походження або заперечення')
+        check(p in people and c['text'] and t in ('confirmed','hypothesis','disputed','rejected'),k+' invalid claim')
+        check(not a or a in people,k+' unknown parent ID')
+        check(any(x==k for x,_ in links),k+' no linked mentions')
+        if t=='confirmed':
+            check(groups[k] and k not in against,k+' check source provenance or opposing evidence')
             if a:
                 parents[p].add(a)
         if c['show']=='yes':
-            check(people[p]['show']=='yes' and c['caption'] and t!='відхилено' and
-                  (not a or people[a]['show']=='yes'),k+' приватність або підпис')
-        print(f"{k} · {t} · незалежних груп за {len(groups[k])} · заперечення {int(k in against)}")
+            check(people[p]['show']=='yes' and c['caption'] and t!='rejected' and
+                  (not a or people[a]['show']=='yes'),k+' check sharing permissions and source caption')
+        print(f"{k} · {t} · independent groups in support {len(groups[k])} · opposing evidence {int(k in against)}")
     seen=set()
     def visit(k,path):
-        check(k not in path,k+' цикл батьківства')
+        check(k not in path,k+' parentage cycle')
         if k not in seen:
             for a in parents[k]:
                 visit(a,path|{k})
             seen.add(k)
     for k in people:
         visit(k,set())
-    print('Осіб',len(people),'· згадок',len(mentions),'· відкритих питань',sum(r['status']=='open' for r in data['review']))
+    print('People',len(people),'· mentions',len(mentions),'· open questions',sum(r['status']=='open' for r in data['review']))
     return data
 
 def album_html(root):
@@ -207,10 +225,10 @@ def album_html(root):
     events=[]
     for c in d['claims']:
         if c['show']=='yes':
-            if c['parent'] and c['status']=='підтверджено':
+            if c['parent'] and c['status']=='confirmed':
                 people[c['person']]['parents'].append(c['parent'])
             events.append(dict(person=c['person'],date=c['date'],text=c['text'],status=c['status'],source=c['caption']))
-    obj=dict(title='Родинна пам’ять',demo=(root/'.heritage').read_text(encoding='utf8')=='demo',
+    obj=dict(title='Family Memories',demo=(root/'.heritage').read_text(encoding='utf8')=='demo',
              people=list(people.values()),events=events)
     html=(ROOT/'view.html').read_text(encoding='utf8').replace('__DATA__',json.dumps(obj,ensure_ascii=False).replace('<',r'\u003c'))
     return html
@@ -246,7 +264,8 @@ def main():
     if args.cmd=='init':
         return init(args.folder,args.demo)
     if not (root/'.heritage').is_file():
-        raise ValueError('Спершу init, потім перейдіть у нову папку')
+        raise ValueError('Run init first, then switch to the new folder')
+    check_language(root)
     if args.cmd in ('take','submit','release'):
         return team.run(root,args.cmd,args.branch,args.owner)
     if args.cmd=='verify':
@@ -263,7 +282,10 @@ def main():
         print(fetch.fetch(root,args.key,args.host))
 
 if __name__=='__main__':
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure') and not stream.isatty():
+            stream.reconfigure(encoding='utf-8')
     try:
         main()
     except (ValueError,OSError,RuntimeError,csv.Error) as exc:
-        sys.exit(f'Зупинено · {exc}')
+        sys.exit(f'Stopped · {exc}')

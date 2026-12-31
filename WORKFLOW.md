@@ -1,72 +1,72 @@
-# Від сімейного запитання до альбому
+# From a family question to an album
 
-## Карта робочої папки
+## Project folders
 
-| Місце | Вміст |
+| Folder | Contents |
 |---|---|
-| 01_Tree | Незмінна копія GEDCOM. Окреме рішення власника на кожну зміну |
-| 02_People | Приватна картка за ID, варіанти імен, біографія та посилання на тези |
-| 03_Families | По одній робочій папці на гілку або діапазон. Журнал, пропозиції CSV, пакети передачі |
-| 04_Photos/originals | Оригінали, поряд створюйте окремі копії для збільшень |
-| 05_Documents | Перевірені джерела. archive-books для PDF |
-| 06_Research | Спільні таблиці й search-log для рішень, прогалин та історії |
-| 07_Archives | Заявки, черга, журнал отримання |
-| 08_Interviews | Згода, запис, розшифровка з часовими позначками й умовами використання |
-| 09_Backups | Короткочасні локальні копії перед змінами |
-| 10_Inbox | Нові оригінали. Зберігайте назву, походження, автора й дату отримання |
-| 11_Publications | Локальний показ |
-| 12_Tools | Власні додаткові інструменти. Базові команди запускаються з кореня |
-| wiki | За бажанням ведіть index.md, people/ID.md, families/KEY.md і log.md з відносними посиланнями |
+| 01_Tree | Unaltered GEDCOM copy. Each change requires the owner’s approval |
+| 02_People | Private profiles by ID, name variants, biographies and links to claims |
+| 03_Families | One working folder per branch or range, with a journal, proposed CSV rows and handoff packets |
+| 04_Photos/originals | Original images. Keep enlargements as separate copies |
+| 05_Documents | Checked sources, with PDFs in archive-books |
+| 06_Research | Shared tables and search-log for decisions, gaps and revision history |
+| 07_Archives | Requests, download queue and retrieval log |
+| 08_Interviews | Consent, recordings, timestamped transcripts and terms of use |
+| 09_Backups | Short-term local copies before changes |
+| 10_Inbox | Incoming originals. Preserve filenames, provenance, authors and receipt dates |
+| 11_Publications | Local album |
+| 12_Tools | Your additional tools. Run the core commands from the project root |
+| wiki | Optional index.md, people/ID.md, families/KEY.md and log.md with relative links |
 
-## Перший цикл
+## First research cycle
 
-1. Координатор фіксує питання, межі, автора і вільні ключі в assignments.csv. Створює гілку через `python kit.py branch north`, якщо її ще немає. Зберігає наявний матеріал з 10_Inbox, робить робочу копію у 05_Documents. Звіряє розмір і SHA-256, наприклад `Get-FileHash -Algorithm SHA256 "05_Documents/letter.txt"` у PowerShell або `shasum -a 256 05_Documents/letter.txt` на macOS.
-2. Дослідник бере гілку через `python kit.py take north ira`. Використовує [зошит і сім перевірок](METHOD.md). Ставить новим ID префікс гілки, наприклад north-M001. Для існуючих людей використовує чинний ID. Пише пропозиції тільки у CSV своєї гілки. Для змін наявного рядка вказує в журналі попереднє й запропоноване значення. Наприкінці запускає `python kit.py submit north ira`, передає шлях і після перевірки виконує `python kit.py release north ira`.
-3. Координатор [приймає пакет](TEAM.md), доручає незалежне читання. Додає спочатку людей і ключі книг, потім згадки, твердження, докази, сумніви й заявки. Зберігає стару версію в журналі з причиною зміни. Виконує `python kit.py audit`. Якщо є помилка, виправляє за документом і повторює. Для кожної нової потреби перевіряє, хто продовжить роботу.
-4. Завантажувач отримує конкретний дозвіл на відкриту книгу. Після отримання координатор звіряє файл, позначає received і призначає діапазон. Поверніться до кроку 2.
-5. За згодою на показ координатор ставить yes окремо на людях і тезах. Автор показу запускає `python kit.py show`. Перевіряє результат без мережі. Кожна зміна потребує повторної генерації. Якщо аудит зупинився, останній альбом може бути застарілим.
+1. The coordinator records the question, scope, researcher and available keys in `assignments.csv`. Create the branch with `python kit.py branch north` if it does not exist. Preserve the material in `10_Inbox` and make a working copy in `05_Documents`. Compare sizes and SHA-256 checksums. Use `Get-FileHash -Algorithm SHA256 "05_Documents/letter.txt"` in PowerShell or `shasum -a 256 05_Documents/letter.txt` on macOS.
+2. The researcher claims the branch with `python kit.py take north ira` and follows the [journal template and seven checks](METHOD.md). Prefix new IDs with the branch key, such as `north-M001`. Reuse established IDs for known people. Enter proposals only in the branch CSVs. For changes to an existing row, record the old and proposed values in the journal. Run `python kit.py submit north ira`, share the packet path and run `python kit.py release north ira` after verification.
+3. The coordinator [receives the packet](TEAM.md) and arranges an independent reading. Add people and register keys first, then mentions, claims, evidence, open questions and requests. Preserve the previous version and reason for each change in the journal. Run `python kit.py audit`. If it fails, check the source, make corrections and rerun. Identify who will follow up on each new request.
+4. The downloader obtains specific approval for a publicly available register. After retrieval, the coordinator checks the file, marks it `received` and assigns a range. Return to step 2.
+5. With consent to show the material, the coordinator sets `show` to `yes` separately for people and claims. The presenter runs `python kit.py show` and checks the result offline. Regenerate after every change. If the audit stops, the last album may be out of date.
 
-## Як заповнювати таблиці
+## Filling in the tables
 
-UTF-8 з BOM, роздільник «крапка з комою», заголовки залишайте без змін. Імпортуйте стовпці як текст, щоб зберегти нулі, приблизні дати й дослівні уривки. Не виконуйте формули з неперевірених CSV. Для прикладів створіть Demo й відкрийте таблиці у звичайному редакторі.
+Use UTF-8 with a BOM and a semicolon delimiter. Keep headers unchanged. Import columns as text to preserve leading zeros, approximate dates and quotations. Never execute formulas from untrusted CSV files. For examples, create Demo and open the tables in a text editor.
 
-- **people** · id, name та bio для дозволеного опису. show порожнє або no приховує людину. Для невідомого імені дайте опис із джерела. Не записуйте здогад як прізвище.
-- **mentions** · id згадки, event спільної події, person людини, role, original як написано, normalized робоча форма. source є відносним шляхом від кореня з / до наявної копії, locator дає точний орієнтир, quote дає цитату. origin є ключем первісного походження. Копії мають один ключ, за невідомого залиште порожнім. reading, identity, kinship є окремими оцінками. reader і checked фіксують виконавця й дату ISO. Для відсутньої деталі вкажіть «невідомо». У журналі доповніть шифр, календар, URL, автора і межі за [шаблоном](METHOD.md).
-- **claims** · id, person, date події як текст, text однієї тези, status з переліку «підтверджено», «версія», «спірно», «відхилено». parent заповнюйте лише для переходу від дитини до ID одного з батьків. Вкажіть тип зв’язку в text. У схемі відображаються лише підтверджені переходи з дозволом на обох людей і тезу. Для show=yes підготуйте безпечний caption джерела. Порожня дата дозволена. Відхилені версії залишаються приватними.
-- **evidence** · claim і mention є точними ключами, stance приймає «за», «проти» або «контекст». Пояснення занесіть у журнал. За наявності заперечення використайте «спірно» до розбору. Для відхиленого заперечення збережіть історію й обґрунтуйте зміну його ролі. Кількість походжень не встановлює істину.
-- **review** · id питання, mention, question, options, consequence, status=open. Лише після відповіді людини запишіть reviewer, date, decision і closed. Посилання на кадр і збільшення тримайте в журналі.
-- **assignments** · branch, owner, key джерела, scope діапазону, status і resume. Для привезених матеріалів ключ джерела може бути поза чергою завантаження.
-- **requests** · id заявки, branch, key книги, person, place, period, event, reason і target для перевірки. Нова книга без шифру отримує тимчасовий унікальний ключ. Передайте реквізити координатору в журналі. Заявки двох гілок можуть посилатися на один key.
-- **queue** · один рядок на книгу. key латиницею з цифрами, дефісом або підкресленням. archive_ref повний шифр з установою або «Уточнити шифр». page сторінка опису, url прямий HTTPS на PDF. sha256 за наявності від довіреного джерела. Стани clarify, pending, approved, received, hold означають уточнення, очікування, дозвіл, отримання та паузу.
+- **people** · Use `id`, `name` and `bio` for the approved profile. A blank `show` or `no` hides the person. If the name is unknown, describe the person using the source. Never guess a surname.
+- **mentions** · Give each mention an `id`, a shared `event` key, a `person` ID, a `role`, the `original` spelling and a `normalized` form. Use `source` for a path from the project root to the available copy, using forward slashes. Give the exact position in `locator` and the excerpt in `quote`. Use `origin` for the original source group. Copies share a key. Leave it blank if unknown. Assess `reading`, `identity` and `kinship` separately. Use `reader` and `checked` for the researcher and ISO date. Write “unknown” for missing details. Add the archival reference, calendar, URL, author and scope to the journal using the [template](METHOD.md).
+- **claims** · Supply `id`, `person`, event `date` as text, `text` for one statement and `status` from `confirmed`, `hypothesis`, `disputed` or `rejected`. Use `parent` only for a link from a child to one parent’s ID. Specify the relationship type in `text`. The diagram shows only confirmed links with permission for both people and the claim. Prepare a source `caption` safe to display for `show=yes`. Dates may be blank. Rejected hypotheses stay private.
+- **evidence** · Use exact keys for `claim` and `mention`. Set `stance` to `support`, `oppose` or `context`. Explain the reasoning in the journal. Mark the claim `disputed` while considering contrary evidence. If you dismiss an objection, retain its history and explain any change to its role. Counting origins cannot establish truth.
+- **review** · Record the question’s `id`, `mention`, `question`, `options`, `consequence` and `status=open`. Only after a human responds, fill in `reviewer`, `date` and `decision` and set the status to `closed`. Keep links to the full image and enlargement in the journal.
+- **assignments** · Record `branch`, `owner`, source `key`, range in `scope`, `status` and where to `resume`. A source supplied directly may have a key outside the download queue.
+- **requests** · Include request `id`, `branch`, register `key`, `person`, `place`, `period`, `event`, `reason` and the `target` to check. Give a new register without a reference a unique temporary key. Pass details to the coordinator in the journal. Two branches can refer to the same register key.
+- **queue** · One row per register. Use Latin letters, digits, hyphens or underscores for `key`. Give the full reference including the institution in `archive_ref`, or enter `Reference pending`. Use `page` for the catalog page, `url` for the direct HTTPS PDF link and `sha256` for a checksum from a trusted source if available. The status values `clarify`, `pending`, `approved`, `received` and `hold` mean details needed, awaiting approval, authorized, obtained and paused.
 
-audit перевіряє центральні таблиці, структуру, ключі, локальні шляхи, зв’язки, цикли батьківства, походження та частину правил показу. Він не читає скан, не визначає тотожність, не перевіряє згоду, повноту покриття чи реальну незалежність джерел. Зіставляйте версії за журналом.
+The `audit` command checks the central tables, structure, keys, local paths, relationships, parentage cycles, origin groups and some display rules. It cannot read a scan, establish identity or verify consent, coverage or actual source independence. Compare versions using the journal.
 
-## Коли потрібен PDF
+## Requesting a PDF
 
-Звірте шифр, назву місця, роки, URL, старі ключі, обидва диски за наявності, хеші, пакети в роботі й огляди. Якщо файл є, призначте перегляд конкретних сторінок. Якщо відомий лише опис, залиште clarify. До approved координатор перевіряє умови доступу й пряме посилання без токенів. Зразок команди з умовним доменом, який потрібно замінити на фактичний.
+Check the archival reference, place name, years, URL, previous keys, both drives if applicable, checksums, active packets and prior reviews. If the file exists, assign specific pages for review. If only a description is available, keep the status at `clarify`. Before setting `approved`, the coordinator checks access terms and a direct link free of tokens. Substitute the actual domain for the example below.
 
 ~~~sh
 python kit.py fetch K7 archive.example.org
 ~~~
 
-Один виклик отримує один PDF до 512 МіБ за точною публічною адресою HTTPS без переспрямувань. Для не-ASCII адрес потрібне URL-кодування. Звіряйте fetch.jsonl, розмір, SHA-256, титул, перший і останній кадри. Перевірка сигнатури та кінця файла не доводить повноти чи безпечності. Після 429 чекайте до retry_at в Unix UTC. За помилки не стирайте fetch.lock або .part під час роботи. Після перевірки зупинки процесу координатор переносить залишки до захищеного архіву й документує повтор. Автодокачування немає.
+Each call retrieves one PDF up to 512 MiB from an exact public HTTPS address without following redirects. URL-encode non-ASCII characters. Check `fetch.jsonl`, size, SHA-256, title page and the first and last images. Checking the file signature and end marker cannot establish completeness or safety. After HTTP 429, wait until `retry_at` (Unix time, UTC). Do not remove `fetch.lock` or `.part` while a process is active. After verifying that the process stopped, the coordinator moves leftovers into a protected archive and documents the retry. Downloads do not resume automatically.
 
-## Запити, які можна вставити у сесію
+## Prompts to paste into a session
 
-Замініть умовні значення. Передайте кожному виконавцю правила і корінь проєкту.
+Replace the example values. Give each agent the rules and project root.
 
-**Головна сесія**
+**Main session**
 
-> Працюй як coordinator. Перевір призначення і ключі. Доручи двом окремим family гілки north для P1, PDF 1–8 та south для P4, PDF 9–16 книги K7. Зістав їхні заявки, склади одну чергу без повторів. Не запускай отримання до дозволу. Перед прийманням доручи reviewer незалежне читання. Покажи мені розбіжності та точку відновлення.
+> Act as coordinator. Check assignments and keys. Assign two separate family agents to register K7, one for north, P1, PDF pages 1–8 and the other for south, P4, PDF pages 9–16. Compare their requests and prepare one queue without duplicates. Do not start downloading before approval. Ask reviewer for an independent reading before accepting the work. Show me the discrepancies and where to resume.
 
-**Окрема гілка**
+**One branch**
 
-> Ти family, виконавець ira, гілка north. З’ясуй, чи особа P1 у записі є тією самою людиною з листа. Звір рідних і місце. Опрацюй лише призначені сторінки. Запиши всіх учасників, сумніви і наступні заявки з шифром, сторінкою опису та прямим URL, якщо перевірено. Передай пакет.
+> You are the family agent for ira, branch north. Determine whether P1 in the entry is the person in the letter. Compare relatives and locations. Read only the assigned pages. Record every participant, uncertainty and follow-up request, including the archival reference, catalog page and direct URL if verified. Submit a packet.
 
-**Отримання**
+**Retrieval**
 
-> Ти downloader. Перевір призначену книгу K7 і погоджений домен з мого доручення. Якщо файл уже є, поверни його реквізити. Інакше виконай один погоджений запит. Звітуй про хеш або причину паузи.
+> You are the downloader. Check assigned register K7 and the domain approved in my instructions. If the file exists, return its details. Otherwise, make one authorized request. Report the checksum or the reason for pausing.
 
-**Показ**
+**Presentation**
 
-> Ти presenter. Працюй лише з погодженими людьми та тезами. Перевір видимі поля, сформуй локальний альбом і звір перехід від дитини до батьків, видимість версій і відсутність закритих відомостей у самому HTML. Публікація заборонена.
+> You are the presenter. Use only approved people and claims. Check visible fields, generate a local album and test navigation from a child to the parents. Check that hypotheses are labeled and that the HTML itself contains no restricted information. Do not publish.

@@ -1,6 +1,6 @@
-# Що перевірити до приймання і показу
+# Checks before intake and display
 
-Команди читають локальний проєкт. Запускайте їх із довіреної папки комплекту, маючи дозвіл на всі таблиці. Вивід містить приватні ID. Для демонстрації один раз створіть новий Demo командою `python kit.py init Demo --demo`. Для іншого проєкту замініть шлях і ключі. Не запускайте init поверх наявного проєкту.
+Run from a trusted copy of the kit with permission to read all project tables. Output includes private IDs. For the demo run `python kit.py init Demo --demo` once in a new location. Substitute the appropriate path and IDs for other projects. Never initialize over an existing workspace.
 
 ~~~sh
 python checks.py --root Demo trace M8
@@ -9,55 +9,55 @@ python checks.py --root Demo quotes
 python checks.py --root Demo album
 ~~~
 
-Спочатку виконується звичайний audit. За помилки структури не покладайтеся на результати. Успішна команда повертає 0. Помилка запуску, недоступний файл або неактуальний альбом дають 2. Для quotes код 1 означає неповну звірку.
+Each command runs the regular audit first. Resolve structural errors before relying on results. Success returns 0. An invocation error, unavailable file that prevents the audit, or outdated album returns 2. For quotes, 1 means incomplete verification.
 
-## 1. Що переглянути після виправлення
+## 1. What to revisit after a correction
 
-У Demo згадка M8 веде до C6, питання HR1 та людини P4. Її заявка R1 варта перегляду. Інші згадки походять з того самого листа. Зміна датування навчання не скасовує автоматично батьківства. Команда trace відділяє прямі залежності від інших тез зі спільною подією або походженням. Вона не виявить переказ без ключів, текст у старому PDF чи зміст чужої вікі. До закриття виправлення звірте їх за [порядком відновлення](CONTINUE.md).
+In Demo, M8 leads to C6, review item HR1 and person P4. Their request R1 merits another look. Other mentions share the same letter. Revising the date of Levko’s apprenticeship does not by itself change the parentage claims. Trace separates direct dependencies from other claims sharing an event or origin. It cannot find an unlinked retelling, a sentence in an old PDF or an external wiki entry. Follow the [resumption guide](CONTINUE.md) before closing a correction.
 
-**Пастка одного документа.** У вигаданій заяві про шлюб свідок назвав місце роботи, а дату народження переписано з доданого витягу. У mentions створіть окремі рядки для відомостей, навіть якщо person, event і шлях однакові. У першому origin позначте свідчення, у другому — першоджерело витягу, спільне з відповідним актом. Розділіть цитати й локатори. У evidence підв’яжіть до кожної тези лише доречні рядки. Якщо не знаєте, звідки взято дату, залиште origin порожнім. Кількість різних файлів нічого не вирішує.
+**One document, two origins.** In a fictional marriage application a witness describes an employer, but a birth date was copied from an attached extract. Use distinct mention rows for those details even when person, event and file match. Give the first the origin of the testimony and the second the same origin as the underlying birth entry. Separate quotations and locators. Link only relevant mentions to each claim. If the origin of the date is unknown, leave origin blank. The number of files cannot resolve this.
 
-**Пастка прізвища.** Якщо дитина має інше прізвище, перевірте виправлення в акті, час появи імені, попередній шлюб, зміну прізвища й запис опіки. Не оголошуйте всиновлення на підставі відмінності. У тексті тези дослівно збережіть роль. Для опікуна, вітчима або господаря двору не заповнюйте parent лише на підставі спільного проживання. Для документованого усиновлення зазначте вид батьківства. Якщо загальний напис «Батьки» у схемі може ввести в оману, залиште таку тезу закритою. Інструменти не визначають біологічне споріднення.
+**Different surnames.** Check amendments to the record, when the name appeared, prior marriage, name changes and guardianship records. A discrepancy alone cannot establish adoption. Preserve the exact role in the claim. A guardian, stepfather or head of household should never acquire a parent link simply through co-residence. For documented adoption, record the type of relationship. If the generic “Parents” label could mislead viewers, keep the claim private. These tools do not establish biological descent.
 
-## 2. Як обрати контрольну вибірку
+## 2. Select a review sample
 
-sample бере по одній ще не вибраній тезі з кожної групи origin по черзі, доки не вичерпано ліміт або матеріал. Порядок сталий за ключами. Знак ? об’єднує невідоме походження лише для вибірки. У кожному рядку є ID тези, стартова згадка й походження. Відкрийте **всі** її підстави, включно з позиціями «проти». Для незалежної звірки не давайте перевіряльникові готового висновку до його читання уривка.
+Sample cycles through origin groups, picking one previously unselected claim per group until it reaches the limit or exhausts the material. IDs determine order. The ? group pools unknown origins for sampling only. Each result gives a claim ID, starting mention and origin. Open **all** its evidence, including opposing evidence. For an independent first reading give the reviewer the excerpt before showing the conclusion.
 
-Це спосіб урізноманітнити перевірку, а не випадкова вибірка. Demo містить лише одне походження. Три вибрані тези не означають три джерела. Додайте до ручної перевірки спірні переходи й усі чутливі речення перед показом. Для кожної тези запишіть «відповідає», «суперечить», «замало даних» або «потрібно звузити», локатор, причину та хто звірив. Після виправлення перевірте нове формулювання.
+This diversifies checks without random sampling. Demo contains only one origin. Three selected claims do not represent three sources. Add disputed links and every sensitive sentence to manual review before sharing. For each claim record “supported”, “contradicted”, “insufficient evidence” or “narrow the wording”, a locator, reason and reviewer. Review revised wording again.
 
-## 3. Чи є цитата на вказаному рядку
+## 3. Check a quotation at its stated line
 
-quotes шукає дослівний уривок у конкретному рядку UTF-8 файла .txt розміром до 8 МіБ. Формат локатора `рядок 4` або `line 4`, нумерація від одиниці. У Demo очікуйте 8 MATCH. Перевіряються внутрішні пробіли, регістр і розділові знаки. Початкові та кінцеві пробіли полів прибирає звичайний читач CSV.
+Quotes looks for an exact excerpt on a specified line of a UTF-8 .txt file up to 8 MiB. Use a one-based locator such as `line 4` or `рядок 4`. Expect eight MATCH results in Demo. Case, internal spaces and punctuation matter. The regular CSV reader strips outer whitespace from fields.
 
-- MATCH — уривок є на цьому рядку. Правильність тлумачення, перекладу та розшифровки з рукопису перевіряйте окремо.
-- CHECK — рядок є, але фрагмент не збігається. Звірте версію файла, сусідні рядки та попередню цитату. Не змінюйте оригінал, щоб прибрати сигнал.
-- RANGE — такого рядка немає. Перевірте, чи врахували заголовок і пропуски.
-- SKIP — інший формат, складений локатор або файл не придатний до цієї звірки. Перейдіть до [візуального читання](READING.md). Нуль згадок також не є успішною звіркою.
+- MATCH means the excerpt occurs on that line. Check interpretation, translation and transcription against the manuscript separately.
+- CHECK means the line exists but the quotation differs. Inspect the file version, neighboring lines and previous reading. Preserve the original.
+- RANGE means the line does not exist. Check the header and blank lines.
+- SKIP means a different file format, compound locator or unsuitable file. Use [visual reading](READING.md). Zero mentions also counts as incomplete.
 
-## 4. Чи можна показувати збережений HTML
+## 4. Is the saved HTML current?
 
-album обчислює поточну версію сторінки у пам’яті й побайтово порівнює з 11_Publications/album.html. Зміна видимих даних, шаблону або самого HTML потребує звірки. Зміна прихованого профілю, що не впливає на видимі поля, не змінює результат. Якщо файл застарів або перевірка зупинилась, припиніть показ. Після перевірки дозволів виконайте `python kit.py --root Demo show` і повторіть контроль. Окремо перевірте текст про інших людей у відкритих біографіях.
+Album computes the current page in memory and compares its bytes with 11_Publications/album.html. Changes to visible data, the template or the HTML itself require review. Edits to hidden profiles that do not affect visible fields leave the result unchanged. If the file is outdated or verification stops, pause display. After reviewing permissions, run `python kit.py --root Demo show` and check again. Review mentions of other people inside public biographies separately.
 
-Команда не знає про відкликання згоди поза таблицями, не перевіряє істинність джерел і не відкликає роздані копії. У приватному журналі залиште дату, аудиторію, межі згоди, ключі показаних тез, хеш виданого HTML і відповідального за заміну старих копій.
+This check cannot detect consent withdrawn outside the tables, verify sources or recall copies. Keep a private log with date, audience, scope of consent, visible claim IDs, the hash of the issued HTML and the person responsible for replacing older copies.
 
-## 5. Якщо архів перемістив справу
+## 5. When an archive moves a file
 
-Приклад для приватного журналу, усі шифри вигадані. Окремий рядок на кожен перехід. Номер фонду без установи, відділу й префікса не унікальний.
+Fictional example for a private log. Use one row per change. A fonds number alone is ambiguous without repository, department and prefix.
 
-| Звідки | Куди | Підстава | Межа відповідності |
+| From | To | Basis | Scope |
 |---|---|---|---|
-| Архів А, Ф-4/2/7 | Архів А, Ф-4/2/17 | Примітка до опису, стор. 6 | Перенумерація цілої справи |
-| Архів А, Ф-4/2/17 | Архів Б, Р-3/1/9 | Акт передачі, п. 2 | Лише арк. 8–11, решта потребує перевірки |
+| Archive A, F-4/2/7 | Archive A, F-4/2/17 | Inventory note, p. 6 | Entire file renumbered |
+| Archive A, F-4/2/17 | Archive B, R-3/1/9 | Transfer document, item 2 | Leaves 8–11 only, remainder unresolved |
 
-Для запиту на арк. 12 другий перехід не підтверджено. Не міняйте старий шифр у цитаті. Збережіть усі проміжні назви, точний уривок, дату перевірки й локатор підстави. Знайдіть за обома кінцями в каталозі й черзі, перевірте сусідні описи та обсяг. Зіставте за [маршрутом пошуку](SEARCH.md). Повторне читання записуйте за [правилами покриття](COVERAGE.md).
+For leaf 12, the second transfer remains unverified. Keep the old reference in the quotation. Retain intermediate references, exact wording, review date and locator for each step. Search both ends in the catalog and queue, checking adjacent descriptions and extent. Follow the [search guide](SEARCH.md). Record repeat readings in the [coverage log](COVERAGE.md).
 
-## Що перевірили у вихідних проєктах
+## Upstream review
 
-31 грудня 2026 року зіставили версію 1.4 із вибраними інструкціями, шаблонами та інструментами на таких зрізах. Код перевірок Heritage Kit написаний для власних таблиць. Це вибірковий огляд, не сертифікація сумісності.
+On 31 December 2026 we compared 1.4 against selected instructions, templates and tools at the linked revisions. The checks are independent implementations for our own tables. This review does not certify compatibility.
 
-| Джерело | Що було у 1.4 | Що змінили |
+| Source | In 1.4 | Changes |
 |---|---|---|
-| Андрій Попович · [покриття](https://github.com/AndriiPopovych/genealogy-kit/blob/dfab19464a87a6a15006f052a9064ea445648bc8/templates/records.md#L35), [склад видання](https://github.com/AndriiPopovych/genealogy-kit/blob/dfab19464a87a6a15006f052a9064ea445648bc8/guide/family_presentation.md#L15) | Ручний журнал і попередження про старий HTML | Перевірка діапазонів і порівняння альбому без його перезапису |
-| Matt Prusak · [залежність від переходу](https://github.com/mattprusak/autoresearch-genealogy/blob/ce3c31ac7698f0599c934dc757e8c7d42f0b6376/prompts/15-weakest-link-audit.md), [брати й сестри](https://github.com/mattprusak/autoresearch-genealogy/blob/ce3c31ac7698f0599c934dc757e8c7d42f0b6376/prompts/18-sibling-sweep.md), [свідки](https://github.com/mattprusak/autoresearch-genealogy/blob/ce3c31ac7698f0599c934dc757e8c7d42f0b6376/vault-template/Witness_Network.md) | Уявне вилучення зв’язку, поодинокі згадки | [Альтернативні шляхи, події за ID і перевірка бічних гілок](LINKS.md) |
-| DenisSergeevitch · [походження окремої деталі](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2c8e2b3b85e58c526ab053ec7e646dc0cc93d9ca/references/evidence-protocol.md#L73-L85), [тип спорідненості](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2c8e2b3b85e58c526ab053ec7e646dc0cc93d9ca/references/evidence-protocol.md#L221-L253), [зміна шифру](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2c8e2b3b85e58c526ab053ec7e646dc0cc93d9ca/references/search-result-validation.md#L34-L59) | Один origin на згадку, загальне правило звірки шифру | Окремі згадки за походженням факту, контроль спорідненості, журнал зміни шифру |
-| «Місток» · [пастки](https://github.com/mistok-wiki/chytalnia/blob/c2e1fed7d3f07827db79fc5efa9c453902147cf5/materials/pastky.md#L11-L17), [читання таблиць](https://github.com/mistok-wiki/chytalnia/blob/c2e1fed7d3f07827db79fc5efa9c453902147cf5/skills/metryky/references/chytannia.md#L50-L71), [вибірка](https://github.com/mistok-wiki/chytalnia/blob/c2e1fed7d3f07827db79fc5efa9c453902147cf5/skills/zvirka/references/audyt.md#L5-L13) | Контрольне слово, повторне читання | [Засвідчувач, перевірка OCR, спільна форма рядка](READING.md) і вибірка з різних джерел |
+| Andrii Popovych · [coverage](https://github.com/AndriiPopovych/genealogy-kit/blob/dfab19464a87a6a15006f052a9064ea445648bc8/templates/records.md#L35), [edition inputs](https://github.com/AndriiPopovych/genealogy-kit/blob/dfab19464a87a6a15006f052a9064ea445648bc8/guide/family_presentation.md#L15) | Manual log and stale HTML warning | Range checks and a read-only comparison of the album |
+| Matt Prusak · [weak links](https://github.com/mattprusak/autoresearch-genealogy/blob/ce3c31ac7698f0599c934dc757e8c7d42f0b6376/prompts/15-weakest-link-audit.md), [siblings](https://github.com/mattprusak/autoresearch-genealogy/blob/ce3c31ac7698f0599c934dc757e8c7d42f0b6376/prompts/18-sibling-sweep.md), [witnesses](https://github.com/mattprusak/autoresearch-genealogy/blob/ce3c31ac7698f0599c934dc757e8c7d42f0b6376/vault-template/Witness_Network.md) | Mental link removal and single mentions | [Alternate paths, events by ID and collateral checks](LINKS.md) |
+| DenisSergeevitch · [provenance by detail](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2c8e2b3b85e58c526ab053ec7e646dc0cc93d9ca/references/evidence-protocol.md#L73-L85), [relationship types](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2c8e2b3b85e58c526ab053ec7e646dc0cc93d9ca/references/evidence-protocol.md#L221-L253), [changed call numbers](https://github.com/DenisSergeevitch/ex-ussr-kinship-research/blob/2c8e2b3b85e58c526ab053ec7e646dc0cc93d9ca/references/search-result-validation.md#L34-L59) | One origin per mention and general reference checks | Split mentions by the origin of each detail, check relationship type and log reference changes |
+| Mistok · [pitfalls](https://github.com/mistok-wiki/chytalnia/blob/c2e1fed7d3f07827db79fc5efa9c453902147cf5/materials/pastky.md#L11-L17), [table reading](https://github.com/mistok-wiki/chytalnia/blob/c2e1fed7d3f07827db79fc5efa9c453902147cf5/skills/metryky/references/chytannia.md#L50-L71), [sampling](https://github.com/mistok-wiki/chytalnia/blob/c2e1fed7d3f07827db79fc5efa9c453902147cf5/skills/zvirka/references/audyt.md#L5-L13) | Control word and second reading | [Certification sheet, OCR checks and shared row layout](READING.md) plus a cross-source sample |

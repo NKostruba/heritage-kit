@@ -1,88 +1,86 @@
-# Heritage Kit 1.5 · родинне дослідження з агентами
+# Heritage Kit 1.5.1 · Family history with AI assistants
 
-**Українська** · [English guide](https://github.com/NKostruba/heritage-kit/blob/main/en/README.md) · [Download English kit](https://github.com/NKostruba/heritage-kit/releases/latest/download/Heritage-Kit-en.zip) · [MIT](LICENSE)
+**English** · [Українська](https://github.com/NKostruba/heritage-kit/blob/main/uk/README.md) · [MIT](LICENSE)
 
-> «Прабабуся шила одяг у Полтаві. У нас лишилася одна фотографія. Як дізнатися про неї більше?»
+> “My great-grandmother made clothes in Poltava. We only have one photograph. How can we find out more about her?”
 
-Heritage Kit допомагає пройти шлях від такого запитання до першого документа. Помічник розпитає про те, що ви вже знаєте, налаштує робочу папку й допоможе відрізнити дослівне свідчення від родинної версії. Почати можна без готового дерева.
+Heritage Kit helps you turn a family memory into a question you can investigate. Start with a photograph, a letter or a story. Your assistant will help you set up a workspace, find a source and distinguish what it actually says from what the family remembers. You can start without a family tree.
 
-## Як почати
+## Start here
 
-**[Завантажити комплект для Codex або Claude Code](https://github.com/NKostruba/heritage-kit/releases/latest/download/Heritage-Kit.zip)** · [Окремий скіл](https://github.com/NKostruba/heritage-kit/releases/latest/download/heritage-start.zip)
+**[Download Heritage Kit](https://github.com/NKostruba/heritage-kit/releases/latest/download/Heritage-Kit.zip)** · [Standalone English skill](https://github.com/NKostruba/heritage-kit/releases/latest/download/heritage-start.zip)
 
-Відкрийте **[START.html](START.html)** подвійним кліком після розпакування. Для розмови з помічником відкрийте папку з kit.py в Codex або Claude Code. Проєктний скіл heritage-start уже вкладено у .agents/skills та .claude/skills. Для першої розмови достатньо написати «Почнімо» або викликати `$heritage-start` у Codex чи `/heritage-start` у Claude Code.
+**English is the default from 1.5.1.** For existing Ukrainian projects use the [Ukrainian kit](https://github.com/NKostruba/heritage-kit/releases/latest/download/Heritage-Kit-uk.zip) or [Ukrainian skill](https://github.com/NKostruba/heritage-kit/releases/latest/download/heritage-start-uk.zip). New projects record their edition in .heritage-language. Older ones are identified by their local view.html template.
 
-Розкажіть про людину, яку хочете знайти, або про матеріали, з яких можна почати. Скіл допоможе підготувати робоче місце, розібрати перший документ чи знайти джерела. Якщо команда не з’явилася, відкрийте нову сесію в розпакованій папці й попросіть прочитати `.agents/skills/heritage-start/SKILL.md` та провести першу розмову.
+1. Extract the full kit. Double-click [START.html](START.html) for a prompt you can copy. You can also open the [fictional family album](demo.html) directly in a browser.
+2. Open the extracted folder containing kit.py in Codex or Claude Code. For English in a Git clone, open the repository root.
+3. In Codex type `$heritage-start`. In Claude Code type `/heritage-start`. Tell the assistant about someone you want to learn more about. If you have no documents, a memory is enough.
 
-Якщо отримали **окремий архів скіла** heritage-start.zip, розпакуйте папку heritage-start у ~/.agents/skills для Codex або ~/.claude/skills для Claude Code. У Windows ~ означає папку вашого профілю. Переконайтеся, що безпосередньо в heritage-start є SKILL.md і assets/kit/kit.py. Відкрийте нову сесію в папці для роботи. Не перезаписуйте попередню інсталяцію. Одного способу встановлення достатньо.
+If the command is missing, start a new session in that folder and say “Read .agents/skills/heritage-start/SKILL.md and guide me through my first family history search.”
 
-**Для спільної папки виберіть одну мову комплекту.** Українська й англійська версії використовують різні значення статусів і оцінок у CSV. Для наявного українського проєкту продовжуйте працювати з українською версією. Агент може відповідати іншою мовою без перекладу таблиць.
+**Standalone installation.** If you chose heritage-start.zip instead, extract the heritage-start folder into ~/.agents/skills for Codex or ~/.claude/skills for Claude Code. On Windows, ~ is your user profile folder. Check that heritage-start contains SKILL.md and assets/kit/kit.py. Open a new session in your working folder. Both languages use the same skill name. Keep one personal installation at a time and preserve any existing copy.
 
-## Як виконати першу справу разом з агентом
+**Choose one edition per workspace.** The two editions use different words for claim status, evidence stance and pending archive references. Keep existing Ukrainian workspaces on the Ukrainian edition. You can ask the assistant to reply in another language without changing stored values or original quotations.
 
-**[Від двох рядків листа до перевіреного запису](FIRST-CASE.md)** — повний приклад із командами, усіма вісьмома CSV і контрольними результатами. Спробуйте в новій сесії такий запит.
+## Work through a first case with your assistant
 
-> Проведи мене через FIRST-CASE.md у новій навчальній папці FirstLab. Спершу запитай, що саме можна довести за листом. Після моєї відповіді сам підготуй таблиці. Покажи, що бачить координатор до й після передачі. Не додавай навчальних людей до справжнього проєкту.
+**[From two lines of a letter to a reviewed record](FIRST-CASE.md)** walks through the commands, all eight CSV files and expected results. Try this in a fresh session.
 
-| На якому ви етапі | Що відкрити |
+> Guide me through FIRST-CASE.md in a new training folder called FirstLab. First ask me what the letter can establish. Once I answer, prepare the tables yourself. Show what the coordinator sees before handoff and after acceptance. Keep training records out of my real project.
+
+| Where you are | What to open |
 |---|---|
-| Є ім’я і приблизний рік, але невідомо, де шукати | [Знайти установу, опис, книгу і кадр](SEARCH.md) |
-| На руках розворот, де графи й дати не збігаються | [Прочитати скан, зберегти збільшення і звірити рядок](READING.md) |
-| Працює кілька агентів або кілька людей | [Розподілити завдання й прийняти результат](ROLES.md) |
-| Повернулися після паузи або з’явилося нове свідчення | [Відновити стан, виправити висновок і перевірити залежні записи](CONTINUE.md) |
+| You have a name and a rough year, but no archive reference | [Find the institution, inventory, register and image](SEARCH.md) |
+| The dates and columns on a spread do not line up | [Read a scan, save an enlargement and verify the row](READING.md) |
+| Several agents or people share a project | [Assign work and review handoffs](ROLES.md) |
+| You are returning after a pause or have new evidence | [Resume, correct the conclusion and check dependent records](CONTINUE.md) |
 
-**Для наявного проєкту.** Розпакуйте нову версію в окрему папку. Вона не оновлює старі копії інструкцій автоматично. Відкрийте агенту новий комплект і вкажіть точний шлях до чинного проєкту тієї самої мовної версії. Почніть із читання за допомогою `python kit.py --root "ШЛЯХ_ДО_ПРОЄКТУ" audit`. Якщо заголовки таблиць відрізняються, спочатку порівняйте їх на окремій копії. Не виконуйте init поверх наявного архіву.
+**Existing project?** Extract the new release into a separate directory. It does not update older instructions automatically. Open the new kit and give the assistant the exact path to the existing workspace in the same language edition. Start with a read-only check using `python kit.py --root "PROJECT_PATH" audit`. If column headers differ, compare them on a separate copy first. Never run init over an existing archive.
 
-## Перевірки, які можна запустити на наявному проєкті
+## Checks for existing projects
 
-| Питання | Інструмент |
+| Question | Tool |
 |---|---|
-| Яких предків втратимо, якщо помилилися в одному переході? Хто знову з’являється серед свідків? | [Шляхи спорідненості й події за ID](LINKS.md) |
-| Чи справді ми прочитали всю книгу, а не двічі той самий розворот? | [Перевірка журналу покриття](COVERAGE.md) |
-| Які тези залежать від виправленого слова? Чи збігаються цитати й чинний альбом? | [Залежності, вибірка й перевірка показу](CHECKS.md) |
+| Which ancestors depend on a disputed step? Which witnesses appear again? | [Relationship paths and events by ID](LINKS.md) |
+| Did we read the whole register or count a spread twice? | [Coverage log checker](COVERAGE.md) |
+| Which claims depend on a corrected word? Do quotations and the saved album match? | [Dependencies, sampling and display checks](CHECKS.md) |
 
-Команди працюють локально без зміни таблиць. Звіти можуть містити приватні ID. [Зіставлення з чотирма вихідними проєктами](CHECKS.md) містить посилання на конкретні версії матеріалів.
+These local checks leave the tables unchanged. Reports can include private IDs. The [comparison with four upstream projects](CHECKS.md) links to the specific revisions reviewed.
 
-## Майстерня дослідника
+## Research workshop
 
-Виберіть питання, яке зараз заважає рухатися далі. Кожна вправа дає матеріал для власного рішення і показує, як його перевірити. Усі навчальні родини вигадані. У кінці першої вправи також є пошук за двома реальними картками архівних книг.
+Start with the problem in front of you. Each exercise gives you evidence to interpret before you compare your decision with a worked example. All practice families are fictional. The first exercise also includes two real archival catalog entries.
 
-| Ситуація | Що спробувати |
+| Your situation | Try this |
 |---|---|
-| У дереві збігаються прізвище, вік і навіть номер акта | [Два Леви](PRACTICE.md) · знайдіть п’ять помилок у таблицях, які проходять звичайну перевірку |
-| Незрозуміло, з якого двору походить родина | [Чия донька Ярина?](FIELDWORK.md) · реконструюйте три покоління за сімома уривками, звірте вік і зміну парафії |
-| Є фото, сімейна легенда або звістка з війни | [Як повернути людині голос](STORIES.md) · перевірте переказ за пресою або розмежуйте зникнення і поховання |
-| Двоє людей працюють з однією книгою | [Дві гілки й один запис](OPERATIONS.md) · розділіть сторінки, знайдіть прогалини і передайте два пакети |
+| The surname, age and even the entry number match | [Two boys named Lev](PRACTICE.md) · spot five errors in tables that pass the structural audit |
+| You cannot tell which household a person came from | [Three generations](FIELDWORK.md) · reconcile age ranges, namesakes and a parish change using seven excerpts |
+| You have a photo, family story or wartime notification | [Life stories](STORIES.md) · check a family account against newspapers or distinguish a disappearance from a burial |
+| Two people need the same register | [Two branches, one entry](OPERATIONS.md) · divide the work, identify coverage gaps and hand off two packets |
 
-Спробуйте в чаті агента **«Проведи мене через вправу про двох Левів. Показуй тільки джерело і по одному питанню. Дай мені спочатку запропонувати рішення»**. Для самостійної роботи виконайте `python practice.py start Lab` з розпакованої папки. Відкрийте Lab/05_Documents/K9.txt, потім перейдіть до [інструкції](PRACTICE.md).
+Try asking **“Guide me through the two boys named Lev exercise. Show me the source and one question at a time. Let me propose my own solution first.”** To work on your own, run `python practice.py start Lab` in the extracted folder. Open Lab/05_Documents/K9.txt and follow the [instructions](PRACTICE.md).
 
-## Як працює родина
+## Research together
 
-Двоє людей можуть досліджувати різні гілки у [спільній папці](TEAM.md). Координатор розподіляє сторінки й приймає перевірені записи. Дослідники замовляють потрібні книги в одного завантажувача. Незалежний читач звіряє сумнівні місця. Для показу родині окремий агент створює локальний HTML-альбом із погоджених відомостей.
+Two relatives can investigate different branches in a [shared folder](TEAM.md). The coordinator assigns page ranges and reviews incoming records. Family researchers send requests to a single downloader. A second reader independently checks uncertain passages. The presenter builds an offline HTML album using only approved fields.
 
-[Порядок роботи агентів](WORKFLOW.md) · [Перевірка доказів](METHOD.md) · [Вигаданий приклад для браузера](demo.html)
+[Roles and workflow](WORKFLOW.md) · [Checking evidence](METHOD.md) · [Shared folders](TEAM.md)
 
-**Приватність.** Зберігайте робочий проєкт поза публічним репозиторієм. Не публікуйте скани, листи, сімейні дерева чи приватні дані у комітах та GitHub Issues. Перед використанням хмарного агента узгодьте, які матеріали можна йому передати.
+**Privacy.** Keep family workspaces outside public repositories. Never include family records, scans or personal details in commits or public issues. Before using a cloud assistant, agree on what it may process. Local storage does not guarantee local AI processing.
 
-## Звідки почали й чим надихалися
+## Where we started
 
-Відправною точкою для нас став [genealogy-kit Андрія Поповича](https://github.com/AndriiPopovych/genealogy-kit). Ідея зібрати досвід родинного пошуку в комплект інструкцій, шаблонів та інструментів допомогла організувати власне дослідження. У Heritage Kit ми розвинули роботу кількох людей зі спільною папкою, розподіл ролей агентів і передачу перевірених матеріалів.
+[Andrii Popovych’s genealogy-kit](https://github.com/AndriiPopovych/genealogy-kit) was our starting point. Its combination of practical family research experience, instructions, templates and tools helped us organize our own research. Heritage Kit develops that approach for families sharing a workspace, coordinating agents and reviewing each other’s findings.
 
-Дякуємо також авторам трьох проєктів, які вплинули на нашу методику.
+Three other projects shaped our methods.
 
-- [mattprusak/autoresearch-genealogy](https://github.com/mattprusak/autoresearch-genealogy) допоміг продумати перевірку слабких ланок родоводу й підготовку запитань до родичів.
-- [DenisSergeevitch/ex-ussr-kinship-research](https://github.com/DenisSergeevitch/ex-ussr-kinship-research) надихнув на облік походження доказів. Так копії одного запису не збільшують кількості незалежних свідчень.
-- [Читальня «Містка»](https://github.com/mistok-wiki/chytalnia) дала орієнтири для роботи з місцевою пресою, покажчиками й редакторської звірки тексту з документом.
+- [mattprusak/autoresearch-genealogy](https://github.com/mattprusak/autoresearch-genealogy) inspired our approach to fragile family links and interview preparation.
+- [DenisSergeevitch/ex-ussr-kinship-research](https://github.com/DenisSergeevitch/ex-ussr-kinship-research) informed our source tracking. Several copies of one record still represent a single line of evidence.
+- [Mistok’s reading room](https://github.com/mistok-wiki/chytalnia) helped us develop ways of searching local newspapers, using indexes and checking narratives against original documents.
 
-## Довідник для агента і ручного запуску
+## Try it manually
 
-Почніть із запитання, на яке хоче відповісти родина. Комплект створює робочу папку, де кожне твердження можна простежити до конкретного рядка документа. Один учасник може працювати самостійно, кілька людей — [у спільній папці](TEAM.md).
-
-**Швидкий огляд** · [Відкрити вигаданий альбом](demo.html) у розпакованому комплекті. Власний альбом у створеному проєкті лежить у 11_Publications/album.html.
-
-## Перші п’ять хвилин
-
-Розпакуйте ZIP цілком. Відкрийте термінал у папці з kit.py. Потрібен [Python](https://www.python.org/downloads/) 3.11 або новіший. У Windows за потреби замініть python на py, у macOS та Linux на python3. Додаткових бібліотек, ключів, сервера чи доступу до інтернету для демо не потрібно.
+Use [Python](https://www.python.org/downloads/) 3.11 or later. Open a terminal in the folder containing kit.py. Substitute py on Windows or python3 on macOS and Linux if needed. The demo needs no third-party packages, API keys, server or internet connection.
 
 ~~~sh
 python --version
@@ -94,9 +92,9 @@ python -B -X utf8 kit.py show
 cd ..
 ~~~
 
-Відкрийте Demo/11_Publications/album.html подвійним кліком. Знайдіть Левка, перейдіть до його батька і через дітей поверніться до Орисі. Звірте C6 з рядком 4 у Demo/05_Documents/letter.txt. Чому датування навчання залишилося версією? Подивіться на HR1 у review.csv. Усі персонажі й приклади вигадані.
+Open Demo/11_Publications/album.html. Find Levko, select his father and follow the children back to Orysia. Compare C6 with line 4 of Demo/05_Documents/letter.txt. Why is the date still a hypothesis? Look at HR1 in review.csv. Everyone in the example is fictional.
 
-## Чистий проєкт
+## Start a private workspace
 
 ~~~sh
 python kit.py init MyFamily
@@ -105,27 +103,23 @@ python kit.py branch north
 python kit.py audit
 ~~~
 
-Створюйте у новій папці, бажано поза публічним репозиторієм. init відмовиться перезаписувати наявну. Якщо у вас є GEDCOM, покладіть копію у 01_Tree, збережіть його ID. Почніть із однієї особи та однієї події. Автоімпорту дерева немає. Без дерева призначайте власні сталі ID. Додайте перший дозволений документ у 10_Inbox і прочитайте [порядок роботи](WORKFLOW.md) та [методику](METHOD.md).
+Use a new folder. The initializer refuses to overwrite an existing one. If you already have a GEDCOM, place a copy in 01_Tree and keep its IDs. There is no automatic tree import. Otherwise assign stable IDs. Place an authorized copy of your first document in 10_Inbox. Start with one person and one event.
 
-## Підключення агента
+## Connect an assistant
 
-Виберіть одну програму. Встановіть її за офіційною інструкцією та увійдіть у свій обліковий запис. Для роботи обох програм одночасно дайте їм різні завдання.
+Choose a client and follow its official installation and sign-in instructions. If both clients are in use, give them separate assignments.
 
-- [Codex CLI](https://developers.openai.com/codex/cli/) з установленим Node.js і npm можна встановити командою `npm install -g @openai/codex`. Перевірте `codex --version`, у корені проєкту запустіть `codex`. У застосунку відкрийте ту саму папку. Спільні правила в AGENTS.md, [профілі](https://developers.openai.com/codex/subagents/) у .codex/agents/*.toml.
-- [Claude Code](https://code.claude.com/docs/en/setup) у Windows встановлюється через `winget install Anthropic.ClaudeCode`, у macOS з Homebrew через `brew install --cask claude-code`. Для Linux скористайтесь інструкцією за посиланням. Перезапустіть термінал, перевірте `claude --version` і виконайте `claude`. CLAUDE.md підключає AGENTS.md, [профілі](https://code.claude.com/docs/en/sub-agents) лежать у .claude/agents/*.md.
+- [Codex CLI](https://developers.openai.com/codex/cli/) can be installed with `npm install -g @openai/codex` when Node.js and npm are available. Check `codex --version` and run `codex` in the project folder. In the desktop app, open that same folder. See AGENTS.md and the [profiles](https://developers.openai.com/codex/subagents/) in .codex/agents.
+- [Claude Code](https://code.claude.com/docs/en/setup) can be installed with `winget install Anthropic.ClaudeCode` on Windows or `brew install --cask claude-code` on macOS with Homebrew. Follow the linked guide for Linux. Restart the terminal, check `claude --version` and run `claude`. CLAUDE.md imports AGENTS.md. Find [profiles](https://code.claude.com/docs/en/sub-agents) in .claude/agents.
 
-Перед довірою до папки перегляньте код і правила. Локальні файли й офлайн-альбом не гарантують локальної обробки запитів до ШІ. Без дозволу родини використовуйте демо або знеособлені витяги. Не додавайте паролі. Перевірте, що після розпакування є обидві приховані папки профілів.
+Review the scripts and rules before trusting the folder. Check that both hidden profile directories survived extraction. Never include passwords. Try this in a separate session opened in Demo.
 
-Для перевірки відкрийте Demo як окремий проєкт і вставте цей запит.
+> Read the project rules. Identify the workspace, the five roles and what each may write. As coordinator, ask the reviewer to read line 4 in 05_Documents/letter.txt independently without giving them our interpretation. Then compare their reading with C6 and HR1. Run audit and have the presenter check the demo album. Leave HR1 open. Stay offline. If agent profiles are unavailable, give me assignments for two separate sessions.
 
-> Прочитай правила проєкту. Назви активну папку, п’ять ролей і дозволені записи кожної. Як координатор запусти reviewer для незалежного читання рядка 4 у 05_Documents/letter.txt без підказки. Після відповіді звір C6 і HR1. Запусти audit, доручи presenter перевірити готовий навчальний альбом. Не закривай HR1. Не використовуй мережу. Якщо профілі недоступні, дай окремі завдання для двох сесій.
+Agents run on request. For separate sessions, ask each assistant to read the relevant role file from .claude/agents or .codex/agents. See [sample prompts](WORKFLOW.md).
 
-Агенти працюють за викликом. Постійного фонового процесу немає. Якщо профіль не завантажився, відкрийте окрему сесію в тій самій папці й попросіть прочитати відповідний файл .claude/agents або .codex/agents та виконати його інструкції. Обидві версії мають однакові ролі. [Готові запити для першої справи](WORKFLOW.md).
+## Sharing and license
 
-## Як поділитися
+Share the original release ZIP. A working folder may contain private logs, addresses and handoff packets. For a family viewing, use only a reviewed album.html. Visible data is embedded as plain text. Editing a CSV does not recall older copies.
 
-Передавайте початковий ZIP. Папка після init містить приватні дані, включно з журналами, адресами та пакетами. Не архівуйте її для роздачі. Для показу родині використовуйте лише перевірений album.html. Згенерований файл містить видимі дані у відкритому вигляді. Видалення рядка з CSV не відкликає раніше створених копій.
-
-## Ліцензія
-
-Код, інструкції та навчальний приклад поширюються за [ліцензією MIT](LICENSE). Особисті матеріали родин до комплекту не входять.
+The code, instructions and fictional example are distributed under the [MIT License](LICENSE). Personal family materials are outside the distribution.

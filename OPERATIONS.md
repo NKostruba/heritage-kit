@@ -1,12 +1,12 @@
-# Дві гілки, одна книга і запис на межі сторінок
+# Two branches, one volume and a record across a page break
 
-[Робота в команді](TEAM.md) · [Поля таблиць](WORKFLOW.md) · [Перевірка доказів](METHOD.md)
+[Team setup](TEAM.md) · [CSV fields](WORKFLOW.md) · [Evidence checks](METHOD.md)
 
-**Мета вправи** — передати два пакети й показати, чому дві заявки, два читання і три зображення можуть стосуватися однієї події. Усі особи, роки, шифри й фрагменти вигадані. PDF до вправи не додається. Команди створюють навчальний проєкт і перевіряють передачу без мережевих запитів. Усі висновки про зміст книги нижче є симуляцією.
+**Goal** — submit two packets and see why two requests, two readings and three images can all point to a single event. All people, dates, references and excerpts are fictional. No PDF is included. The commands create a practice project and test the handoff offline. The reading exercise below is a simulation.
 
-## 1. Два питання до одного джерела
+## 1. Two questions for one source
 
-У книзі шлюбів 1908 року з умовного села Медовець 400 сторінок. Гілка «Сад» шукає наречену, гілка «Млин» — поручителя. Координатор запускає команди з папки комплекту. Для спільного диска замініть **кожне** входження BookLab на той самий змонтований шлях. Використовуйте нову папку.
+A 400-page volume records marriages in the fictional village of Medovets in 1908. The Garden branch is looking for a bride. The Mill branch wants to identify a witness. Run the following commands as coordinator from the kit folder. On a shared drive, replace **every** occurrence of BookLab with the same mounted path. Use a new folder.
 
 ~~~sh
 python kit.py init BookLab
@@ -14,29 +14,29 @@ python kit.py --root BookLab branch garden
 python kit.py --root BookLab branch mill
 ~~~
 
-Координатор вносить такі рядки. Збережіть наявні заголовки один раз, роздільник «крапка з комою» та UTF-8 з BOM. Для реальної роботи учасники спочатку подають пропозиції у власних папках, а координатор перевіряє й переносить їх.
+As coordinator, add the following rows. Keep only one copy of each existing header. Use a semicolon delimiter and UTF-8 with BOM. In a real project contributors first propose changes in their own folders for the coordinator to review and merge.
 
 **06_Research/people.csv**
 
 ~~~csv
 id;name;bio;show
-G-P1;Інна Яснолист;;no
-M-P1;Мирон Круговій;;no
+G-P1;Inna Yasnolyst;;no
+M-P1;Myron Kruhovii;;no
 ~~~
 
 **07_Archives/queue.csv**
 
 ~~~csv
 key;archive_ref;page;url;status;sha256
-V8;Навчальний архів ф. 8 оп. 2 спр. 5;;;pending;
+V8;Practice Archive fonds 8 inventory 2 file 5;;;pending;
 ~~~
 
 **07_Archives/requests.csv**
 
 ~~~csv
 id;branch;key;person;place;period;event;reason;target
-G-R1;garden;V8;G-P1;Медовець;1908;шлюб;сімейний переказ;звірити наречену і батьків
-M-R1;mill;V8;M-P1;Медовець;1908;поручительство;напис на листівці;звірити ім’я та підпис поручителя
+G-R1;garden;V8;G-P1;Medovets;1908;marriage;family story;check bride and parents
+M-R1;mill;V8;M-P1;Medovets;1908;witness;postcard inscription;check witness name and signature
 ~~~
 
 **06_Research/assignments.csv**
@@ -51,13 +51,13 @@ mill;rob;V8;PDF 201–204;planned;201
 python kit.py --root BookLab audit
 ~~~
 
-Очікуйте 2 людей і 0 згадок. Це ще не доказ присутності в книзі. Стан pending залиште для всієї вправи. Команда audit не звіряє перекриття діапазонів чи наявність книги за записом черги.
+Expect two people and zero mentions. Neither person has been identified in a record yet. Keep the queue entry pending throughout the exercise. The audit does not check page overlaps or confirm that a queued volume exists.
 
-## 2. Звідки взялися два ключі
+## 2. Reconciling two keys
 
-Уявіть, що в листуванні фігурує «старий том B12», а на диску — V8.pdf. Звірте установу, фонд, опис, справу, роки, парафію, частину тому, сторінку опису і пряму адресу. Перегляньте обидва сховища, чергу, заявки, fetch.jsonl та журнали гілок. Перевірте, чи не йде передача.
+Suppose an earlier message refers to “old volume B12” while the shared drive has V8.pdf. Compare the archive, fonds, inventory, file, years, parish, part number, catalogue page and direct URL. Check both storage locations, the queue, requests, fetch.jsonl and branch journals. Check for active transfers.
 
-Для **наявних** копій у PowerShell підставте справжні шляхи.
+For **existing** copies, use the actual paths in PowerShell.
 
 ~~~powershell
 $copies = Get-Item -LiteralPath 'D:/Shelf/B12.pdf','R:/Family/05_Documents/archive-books/V8.pdf'
@@ -65,59 +65,59 @@ $copies | Select-Object FullName,Length
 $copies | Get-FileHash -Algorithm SHA256
 ~~~
 
-- Однакові розмір і повний SHA-256 вказують на однаковий вміст. Зіставте титул із шифром. У журналі збережіть відповідність B12 → V8, обидва шляхи, дату і хеші. Залиште дві заявки під V8. Не змінюйте активних ключів.
-- За різних хешів звірте титул, початок, кінець, порядок кадрів і пропуски. Зафіксуйте, наприклад, що PDF 200 у V8 відповідає PDF 202 в іншому скані. Не замінюйте старшу копію. Два скани одного акта мають спільне походження.
-- Якщо одне сховище недоступне, залиште звірку відкритою. Якщо книги справді немає, координатор звіряє право доступу, page, прямий url та очікуваний sha256 за наявності. Лише після approved призначений завантажувач виконує `python kit.py --root BookLab fetch V8 HOST` для реального погодженого домену замість HOST. У вправі пропустіть цю команду.
+- Matching sizes and full SHA-256 values indicate identical contents. Verify the archive reference on the title page. Record the alias B12 → V8, both paths, the date and hashes in the journal. Keep both requests under V8. Leave active keys unchanged.
+- For different hashes, compare the title, first and last pages, image order and omissions. Record offsets, for example that V8 PDF page 200 matches page 202 in a second scan. Retain the older copy. Two scans of a single entry share one origin.
+- If one location is offline, leave the check open. For a genuinely missing volume the coordinator checks access terms, page, direct url and an expected sha256 when available. Only after approval with status approved may the designated downloader run `python kit.py --root BookLab fetch V8 HOST` with the actual approved domain in place of HOST. Skip this command in the exercise.
 
-**Збій.** Після HTTP 429 знайдіть запис зі статусом 429 у 07_Archives/fetch.jsonl та дочекайтеся retry_at у секундах Unix UTC. Наступний запис error не скасовує паузи. Не запускайте дубль. Якщо передача обірвалася, .part або .partial не слід відкривати як повну книгу. Звірте процес і fetch.lock. Після підтвердженої зупинки координатор архівує залишки з поясненням і вирішує, чи повторити отримання з початку. Автоматичного продовження немає. До received вручну звірте хеш, розмір, титул та крайні кадри. Цей стан не означає, що сторінки прочитано.
+**Interrupted downloads.** After HTTP 429 look for status 429 in 07_Archives/fetch.jsonl. Wait until retry_at, a Unix timestamp in seconds UTC. A later error entry does not cancel the wait. Avoid duplicate requests. A .part or .partial file is incomplete. Check the process and fetch.lock. Once the process has stopped, the coordinator archives any leftovers with a note and decides whether to restart the download from scratch. There is no automatic resume. Before marking a volume received, manually verify its hash, size, title and first and last images. Track actual reading separately.
 
-## 3. Хто відповідає за запис №42
+## 3. Who owns entry 42?
 
 ~~~sh
 python kit.py --root BookLab take garden ana
 python kit.py --root BookLab take mill rob
 ~~~
 
-Кожен виконує свою команду і веде лише власний 03_Families/КЛЮЧ/journal.md. На спільному диску take створює .busy для гілки. Конфлікти між різними гілками контролює координатор. У синхронізованих папках призначте по одному автору заздалегідь.
+Each contributor runs their own command and writes only in their 03_Families/BRANCH/journal.md. On a live share, take creates .busy for that branch. The coordinator handles overlaps across branches. For synchronized folders, agree on one writer per folder in advance.
 
-Умовні фрагменти для обговорення, сторінки PDF рахуються від одиниці.
+Use these fictional excerpts for discussion. PDF page numbers start at one.
 
-| Кадр | Зміст |
+| Image | Content |
 |---|---|
-| 200, арк. 96 зв., №42, наречена | «Инна Яснолистъ» |
-| 201, арк. 97, продовження №42, поручитель | «Мир[?]нъ Круговій» |
-| 399, покажчик, рядок 7 | «Яснолистъ … 42» |
+| 200, folio 96 verso, entry 42, bride | “Инна Яснолистъ” |
+| 201, folio 97 recto, continuation of entry 42, witness | “Мир[?]нъ Круговій” |
+| 399, index, line 7 | “Яснолистъ … 42” |
 
-Перевірте заголовок, лінії рядка, нумерацію та початок наступного акта. За умовою це один запис. Після погодження з координатором читачі можуть оглянути сусідній кадр для контексту, не зараховуючи його до свого діапазону. За цією домовленістю автор початку веде акт **V8-1908-M-096v-42**. Автор продовження додає окрему згадку поручителя під тим самим event. Покажчик має власний локатор і той самий origin, коли він походить з акта. Якщо номер повторився в іншому акті, використайте його власний аркуш у ключі.
+Check the header, row boundaries, numbering and the start of the next entry. For this exercise the two pages form one record. With the coordinator’s agreement, readers may consult the adjacent image for context without adding it to their coverage. The reader who owns the first page maintains event **V8-1908-M-096v-42**. The second reader adds a separate witness mention under that same event. An index derived from the entry has its own locator and shares the same origin. If another entry repeats the number, use its own folio in the key.
 
-На практиці занесіть кожну особу й роль окремо, зокрема свідків і підписантів. Для непевного поручителя використайте локальний ID V8-U1 до звірки з M-P1. Вкажіть фактичний шлях, аркуш, графу та дослівний текст. У вправі запишіть лише навчальні нотатки у журнали. Не створюйте згадок із посиланням на неіснуючий PDF.
+In real research, record each person and role separately, including witnesses and signatories. Use local ID V8-U1 for the uncertain witness pending comparison with M-P1. Give the actual file path, folio, column and exact wording. In the exercise, put practice notes only in the journals. Do not create mentions pointing to a nonexistent PDF.
 
-## 4. Журнал покриття і розбіжності
+## 4. Coverage and conflicting readings
 
-Впишіть відповідну частину цієї **симуляції** у кожен журнал. На реальній справі записуйте фактичні дату, автора, спосіб читання, останній рядок і наступну позицію.
+Copy each contributor’s part of this **simulation** into their journal. In real work, record the actual date, reader, method, last row and next position.
 
-| Хто | Порядково, усі графи | Частково | Пропущено | Наступна дія |
+| Reader | Every row and column | Partial | Gaps | Next action |
 |---|---|---|---|---|
-| ana | 197, 200 | 199 лише графа наречених | 198 кадр відсутній | знайти інший скан 198 і завершити 199 |
-| rob | 201–203 | 399 один рядок за окремим дозволом | 204 кадр не відкрився | перевірити 204, повернутися до 201 |
+| ana | 197, 200 | 199 brides only | 198 missing image | locate an alternate scan for 198 and finish 199 |
+| rob | 201–203 | 399 one index line by separate agreement | 204 failed to open | check 204, revisit 201 |
 
-З восьми призначених сторінок повністю пройдено п’ять, частково одну, пропущено дві. Огляд покажчика поза межами та повторне читання стику не збільшують ці п’ять. Зафіксуйте покриття вручну. Ось різниця між двома висновками.
+Of eight assigned pages, five were read in full, one partly and two skipped. Neither the additional index lookup nor a second look at the page break increases the five. Record coverage manually. Compare these conclusions.
 
-- **Хибний.** «У 1908 році Мирона в цій книзі немає».
-- **Обмежений доказами.** «На PDF 202–203 у графах поручителів переглянуто всі рядки за варіантами Мирон, Миронъ, Круговій, Круговий. Певного збігу не знайдено. На 201 є кандидат, 204 недоступна. Інші сторінки з цього висновку виключено».
+- **Overstated.** “Myron does not appear in the 1908 volume.”
+- **Supported by the search.** “On PDF pages 202–203 we checked every witness row for Мирон, Миронъ, Круговій and Круговий. No certain match there. Page 201 has a candidate and page 204 was inaccessible. This finding excludes all other pages from its scope.”
 
-**Конфлікт.** ana читає «Миронъ», rob — «Мир[?]нъ». Координатор зберігає обидві версії з датами й авторами. Для справжнього скана вносить у review.csv відкрите питання V8-HR1, прив’язане до згадки поручителя. Дає посилання на весь кадр і збільшення. Незалежний читач спершу оглядає слово без підказки. Навіть якщо людина підтвердить літеру, тотожність із M-P1 і спорідненість потребують окремої перевірки. Автоматично закривати 👁 не можна.
+**Disagreement.** Ana reads “Миронъ” and Rob reads “Мир[?]нъ”. The coordinator preserves both versions with dates and readers. With an actual scan, add open question V8-HR1 to review.csv linked to the witness mention. Include links to the full image and the enlargement in the journal. An independent reader first examines the word without hints. Even if a human confirms the letter, identity with M-P1 and kinship require separate checks. Never close 👁 automatically.
 
-## 5. Передача, приймання і продовження
+## 5. Handoff, intake and resumption
 
-Закрийте редактори. Кожен подає лише свій пакет. Якщо працюєте самостійно, пройдіть обидві ролі послідовно.
+Close your editors. Each person submits their own packet. Working alone, take both roles in sequence.
 
 ~~~sh
 python kit.py --root BookLab submit garden ana
 python kit.py --root BookLab submit mill rob
 ~~~
 
-Кожна команда виводить шлях і SHA-256. Замість GARDEN_PACKET і MILL_PACKET підставте **шляхи до папок** без хешів. Звірте READY з отриманою окремо сумою для кожного пакета. Після успішної перевірки кожен автор звільняє власну гілку.
+Each command prints a path and SHA-256. Replace GARDEN_PACKET and MILL_PACKET with the **directory paths** only. Compare each READY file with the checksum received separately. After verification, each contributor releases their branch.
 
 ~~~sh
 python kit.py --root BookLab verify "GARDEN_PACKET"
@@ -126,10 +126,10 @@ python kit.py --root BookLab release garden ana
 python kit.py --root BookLab release mill rob
 ~~~
 
-verify звіряє packet.json із READY і виводить реквізити. Координатор окремо підтверджує авторство, перечитує вміст, резервує таблиці й вручну приймає узгоджені рядки. У повторному пакеті старі рядки можуть з’явитися знову. Для однакового ID з іншим змістом запишіть обидва варіанти та причину відкладення. Не перезаписуйте зміни колеги. Запустіть `python kit.py --root BookLab audit`. У вправі очікуються ті самі 2 людей і 0 згадок.
+verify checks packet.json against READY and displays metadata. The coordinator separately confirms authorship, reads the packet, backs up the tables and manually merges accepted rows. Resubmitted packets may include old rows. If an ID has conflicting content, record both versions and why a decision is pending. Preserve concurrent edits. Run `python kit.py --root BookLab audit`. The exercise should still show two people and zero mentions.
 
-**Приклад запису в 06_Research/search-log/intake.md** після додавання фактичних часу UTC, автора, ключів пакетів і сум.
+**Sample 06_Research/search-log/intake.md entry** after adding the actual UTC time, reviewer, packet IDs and hashes.
 
-> Навчальна симуляція V8 · G-R1, M-R1. Два журнали прийнято. Повне покриття 5/8. Стик №42 узгоджено як одну подію. Читання поручителя відкрите. До бази подій нічого не додано. ana продовжує з перевірки іншої копії PDF 198, rob перевіряє доступ до 204. Після цього повернутися до графи на 201.
+> V8 simulation · G-R1, M-R1. Two journals accepted. Full coverage 5/8. Entry 42 spans two pages and counts as one event. Witness reading unresolved. No event data imported. Ana checks another copy of page 198 and Rob checks access to 204. Then revisit the column on 201.
 
-Оновіть вручну status і resume у призначеннях. Після обриву спочатку звірте .busy, READY, журнал приймання й останній збережений рядок. Якщо submit міг завершитися, перевірте наявний пакет до повтору. Папку без READY не приймайте. Після release для відновлення знову виконайте take у своєму діапазоні.
+Manually update status and resume in the assignments table. After a disconnect, first check .busy, READY, the intake journal and the last saved row. If submit might have completed, verify the existing packet before retrying. Reject any folder without READY. After release, run take again for your assigned range before resuming.

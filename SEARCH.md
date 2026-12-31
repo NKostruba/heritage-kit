@@ -1,46 +1,46 @@
-# Як знайти потрібну справу, коли невідомо, що завантажувати
+# Finding the right file when you don’t know what to download
 
-Інструкція для агента `family`. Під час першого проходу з’ясуй, **хто міг записати потрібну деталь і де тепер його документи**. Передай координатору найкращий маршрут, запасний варіант і точку відновлення. Якщо доступний кадр, перевір його до завершення пошуку. Не запускай завантаження від імені іншої ролі.
+Instructions for the `family` agent. On the first pass, establish **who might have recorded the detail you need and where their records are now**. Give the coordinator your strongest lead, a backup route and a place to resume. If an image is accessible, check it before finishing the search. Leave downloads to the designated role.
 
-Далі всі особи, населені пункти, архівні шифри й результати пошуку вигадані. Запити з ними не виконувалися. Посилання ведуть на справжні довідкові ресурси. У реальній сесії заміни приклади й запиши, що вдалося відкрити.
+The people, settlements, archival references and search results in this example are fictional. The example queries have not been run. The links lead to real research resources. In a live session, substitute your own search terms and record what you actually accessed.
 
-## 1. Вибери перше питання за тим, що вже відомо
+## 1. Choose the first question based on what you know
 
-Перечитай призначення, останній запис гілки й дозволені матеріали. Відокрем напис на документі від слів власника. Якщо бракує вирішальної зачіпки, постав одне запитання, яке змінить маршрут. Наприклад, «Назва на фото стосується школи чи села, де жила родина?»
+Read the assignment, the latest branch entry and the materials you may access. Separate inscriptions on documents from the owner’s account. If a decisive lead is missing, ask one question that will change the search route. For example, “Does the name on the photograph refer to the school or the village where the family lived?”
 
-| Прогалина | Перший крок | Якщо не спрацює | Коли переходити далі |
+| Gap | Start here | If that fails | Move on when |
 |---|---|---|---|
-| Є прізвище, місце невідоме | Звір адреси, штемпелі, звороти фото, місце видачі документів родичів | Розпитай про станцію, ярмарок, підприємство, сусіднє місто | Є перевірювана місцевість або короткий перелік кандидатів |
-| Одна назва в кількох повітах | Зістав сусідні села й установи за довідником відповідного року | Перевір стару карту, поштове відділення, відстань до станції | Відомо, за якою ознакою розрізнити місця |
-| Відомі школа й приблизний рік | Шукай книгу прийому, алфавіт учнів, особову справу | Перевір фонд органу, якому підлягала школа, та додатки до звітів | Є ім’я опікуна, адреса або місце народження |
-| Відомі село й рік народження, конфесія невідома | Визнач, хто реєстрував народження саме тоді. Звір перелік громад та установ | Перевір шлюб, записи братів і сестер, паралельний примірник книги | Виявлено розділ потрібного виду за відповідний рік |
-| Людина зникає між двома списками | Перевір графи вибуття, зміну двору, склад родини | Шукай документи про переселення, місце роботи, наступний перепис | Є напрямок вибуття або документ про конкретну подію |
+| A surname with no location | Check addresses, postmarks, backs of photographs and where relatives’ documents were issued | Ask about a station, market, employer or nearby town | You have a location to investigate or a shortlist |
+| Several districts have the same place name | Compare neighboring villages and institutions in a contemporary directory | Check an old map, post office or distance to a station | You know which clue could distinguish the locations |
+| A school and approximate year | Seek the admissions register, alphabetical pupil roll or student file | Check records of the school’s governing body and attachments to annual reports | You have a guardian’s name, address or birthplace |
+| A village and birth year but no denomination | Identify who registered births at the time. Check local congregations and civil offices | Check marriage records, siblings’ entries or a duplicate register | You have the right section for the relevant year |
+| A person disappears between two lists | Check departure columns, household changes and family composition | Look for relocation records, employment records or the next census | You have a destination or a record of a specific event |
 
-## 2. Склади картку місця на рік події
+## 2. Establish the location for the event year
 
-Заповни по рядку для кожного кандидата. Для іншої дати перевір межі заново.
+Complete one block per candidate. Recheck boundaries when the date changes.
 
 ~~~text
-Ключ · рік · назва дослівно · сучасна назва або ?
-Сусідні орієнтири · цивільна одиниця · парафія / громада / шкільний округ
-Установа, що створила документ · правонаступник · ймовірне місце зберігання
-Джерело кожної прив’язки · видання, сторінка або URL · певність · що суперечить
+Key · year · literal place name · modern name or ?
+Nearby landmarks · civil jurisdiction · parish / congregation / school district
+Record creator · successor institution · likely repository
+Source of each link · edition, page or URL · confidence · contrary evidence
 ~~~
 
-**Приклад.** На звороті групового фото PH7 написано «Сапфірові Луки, школа при гатці, 1912». Оповідач упізнав ученицю P73. Умовний довідник D4 за 1911 рік, с. 88, згадує в одному з двох однойменних сіл школу біля греблі. Це перший кандидат. Інше село залиш відкритим. Рік на фотографії може означати випуск, а родина могла жити за межами села.
+**Example.** The reverse of group photo PH7 reads “Сапфірові Луки, школа при гатці, 1912” (Sapfirovi Luky, school by the dam, 1912). The narrator recognized pupil P73. Fictional directory D4 for 1911, page 88, lists a school by a dam in one of two villages with that name. Start there. Keep the second village open. The date on the photo could be the graduation year and the family may have lived outside the village.
 
-Збери варіанти окремо від дослівного напису. Для пошуку спробуй `Сапфірові Луки`, `Сапфірових Луках`, `Сапфировые Луга`, `Sapfirovi Luky`, `Szafirowe Łąki`. Це пошукові гіпотези різними мовами. Вважай назву історично засвідченою тільки після знахідки в датованому джерелі. Перевір також короткий корінь, написання без діакритики й назву центру округу. Обирай мову за описом і документом. Не виводь конфесію з прізвища.
+Keep variants separate from the inscription. Try `Сапфірові Луки`, `Сапфірових Луках`, `Сапфировые Луга`, `Sapfirovi Luky` and `Szafirowe Łąki`. These are multilingual search hypotheses. Treat a historical name as attested only once you find it in a dated source. Also try a short stem, spelling without diacritics and the district seat. Choose the language based on the finding aid and document. Never infer religious affiliation from a surname.
 
-## 3. Виконай пошук від установи до номера справи
+## 3. Work from the institution to the file number
 
-Спершу звір локальні та спільні копії, чергу, заявки, історію отримання й журнали. Якщо один диск недоступний, познач прогалину. За дозволу на відкритий пошук використовуй назви місць та установ без приватних відомостей. Не вставляй персональні дані живих людей у зовнішні запити.
+First check local and shared copies, the queue, requests, retrieval history and journals. Note any unavailable drive as a gap. When public searching is authorized, use places and institutions without private details. Keep living people’s personal information out of external queries.
 
-1. Через [Укрдержархів](https://archives.gov.ua/ua/) знайди відповідний центральний або обласний архів. На його сайті шукай путівник по фондах, історичну довідку установи й описи. Перевір за роками попередника й правонаступника. Пошукова система може не бачити сканованого опису.
-2. У [Міжархівному пошуковому порталі](https://searcharchives.net.ua/) перевір назву установи, потім місце й варіанти окремо. Розгорни батьківські рівні знайденої справи. Прочитай заголовки сусідніх справ і примітки про передачу або перенумерацію. Звір охоплення архівів і фондів.
-3. Для метрик добери відповідний том «Зведеного каталогу метричних книг». Наприклад, [том 2](https://undiasd.archives.gov.ua/doc/metric-books/mbv2.pdf#page=1) охоплює архіви чотирьох областей, зазначених на титулі. Перевір населений пункт, парафіяльний центр, роки й вид записів. Зістав друкований шифр із чинним описом.
-4. Якщо потрібна інша копія, перевір [каталог FamilySearch](https://www.familysearch.org/en/search/catalog) за місцем і установою, а також Wikimedia Commons за шифром. Уточни, які зображення доступні. Для втраченої ланки шукай окремо інший примірник, витяг у додатках або пов’язану справу установи вищого рівня.
+1. Use the [State Archival Service of Ukraine](https://archives.gov.ua/ua/) to identify the relevant central or regional archive. On its site, look for a guide to fonds, the institution’s administrative history and inventories. Check the predecessor and successor for the relevant years. Search engines may miss scanned inventories.
+2. On the [Interarchival Search Portal](https://searcharchives.net.ua/), try the institution, then the place and variants separately. Open the higher levels of the archival hierarchy for any file you find. Read neighboring file titles and notes on transfers or renumbering. Check which archives and fonds the portal covers.
+3. For vital records, choose the relevant volume of the Ukrainian consolidated catalog of metrical registers, “Зведений каталог метричних книг”. For example, [volume 2](https://undiasd.archives.gov.ua/doc/metric-books/mbv2.pdf#page=1) covers archives in the four regions listed on its title page. Check the settlement, parish seat, years and record types. Compare the printed reference with the current inventory.
+4. For another copy, check the [FamilySearch Catalog](https://www.familysearch.org/en/search/catalog) by place and institution and Wikimedia Commons by reference. Determine which images you can access. For a missing link, seek a duplicate, an extract in supporting papers or a related file from a supervisory body.
 
-Зовнішні пошукові запити, по одному на рядок. Оператори `site:` і `filetype:` використовуй у вебпошуку. У внутрішньому каталозі почни з короткої назви без операторів.
+Try each web query separately. Use `site:` and `filetype:` in a web search engine. In a catalog’s own search box, start with the short name without operators. The examples progress from schools and pupil lists to parish registers and exact archival references.
 
 ~~~text
 site:archives.gov.ua "Сапфірові Луки" училище
@@ -53,53 +53,53 @@ site:archives.gov.ua "Сапфірові Луки" "метричні книги"
 site:commons.wikimedia.org "АГТ" "ШК-4-27"
 ~~~
 
-Якщо видача порожня, прибери рік, потім лапки, потім обмеження домену. За один крок змінюй одну умову. Перевір пошук за словом із видимого заголовка. Якщо його не знайдено, оглянь покажчик і скани вручну. Відрізняй збій розпізнавання тексту від відсутності справи.
+If you get no results, remove the year, then the quotation marks, then the domain restriction. Change one condition per step. Search for a word from a visible heading as a control. If the search misses it, inspect the index and scans manually. Distinguish OCR failure from missing records.
 
-## 4. Перевір шлях від опису до кадру
+## 4. Trace the catalog entry to an image
 
-| Рівень | Умовна знахідка | Дія агента |
+| Level | Fictional finding | What to check |
 |---|---|---|
-| Фонд | Архів Гатки, ШК, шкільна управа | Звір, які школи та роки входили до управи |
-| Опис | Опис 4, с. 12, рядок 27 | Звір номер справи з окремою графою шифру, не покладайся на номер рядка |
-| Справа | АГТ ШК/4/27, «Книги прийому за 1910–1913» | Перевір обкладинку, внутрішні заголовки, відсутні роки й додатки |
-| Розділ | PDF 31, заголовок школи, прийом 1911 року | Перевір кожен навчальний рік окремо. Учениця могла вступити до 1912 року |
-| Кадр | PDF 34, арк. 16 зв., рядок 8, графа «Опікун» | Прочитай увесь рядок і продовження. Зістав адресу, вік і опікуна з незалежним джерелом |
+| Fonds | Hatka Archive, ШК, school board | Which schools and years the board covered |
+| Inventory | Inventory 4, page 12, row 27 | Check the file number in its own reference column. Row numbers can differ from file numbers |
+| File | АГТ ШК/4/27, “Admission registers for 1910–1913” | Cover, internal headings, missing years and attachments |
+| Section | PDF page 31, school heading, admissions for 1911 | Check each school year separately. The pupil could have enrolled before 1912 |
+| Image | PDF page 34, folio 16 verso, row 8, “Guardian” column | Read the entire row and any continuation. Compare address, age and guardian with an independent source |
 
-Для реальної знахідки збережи сталі адреси опису й кадру, фактично переглянуту копію та дату. Запиши цитату й учасників за [методикою](METHOD.md). Якщо бачиш лише переглядач, не конструюй URL файла. Номер кадру у переглядачі, сторінка PDF і номер аркуша можуть відрізнятися.
+For actual findings, save stable catalog and image links, the copy you consulted and the date. Record the quotation and participants using the [research method](METHOD.md). If only a viewer is available, never invent a file URL. The viewer’s image number, PDF page and folio can differ.
 
-## 5. Обери дію за результатом
+## 5. Decide what to do with the result
 
-| Що встановлено | Що написати й зробити |
+| Observation | Record and act |
 |---|---|
-| Немає збігів у пошуку | «Не знайдено за цими запитами». Перейди до опису установи вручну |
-| Є опис, кадрів не видно | «Справа описана, цифровий доступ не встановлено». Шукай альтернативну копію |
-| Потрібен вхід, є відмова або мережевий збій | «Доступ обмежено» або «тимчасово недоступно». Збережи умову повтору, не обходь обмежень |
-| Між аркушами 16 і 19 розрив | «Аркуші 17–18 у переглянутій копії не видно». Звір інший примірник і нумерацію оригіналу |
-| Увесь потрібний розділ прочитано | «Запису не виявлено в цьому розділі». Назви діапазон, варіанти імен і винятки |
-| Архів прямо повідомив про втрату | Процитуй відповідь із датою, шифром і межами втрати. Інші примірники перевір окремо |
+| Search found no matches | “No results for these queries.” Browse the institution’s inventory manually |
+| Catalog entry but no visible images | “File described, digital access unknown.” Seek another copy |
+| Sign-in required, permission denied or network failure | “Restricted access” or “temporarily unavailable.” Record when to retry and respect access controls |
+| A jump from folio 16 to 19 | “Folios 17–18 are not visible in this copy.” Compare another copy and the original numbering |
+| Entire relevant section read | “No entry identified in this section.” Specify the range, name variants and exceptions |
+| Archive explicitly confirms a loss | Quote the response with its date, reference and exact scope. Check other copies separately |
 
-Після двох різних маршрутів без нової зачіпки зміни тип документа або перевір припущення про місце. За годину активного пошуку переоціни витрати й користь. Зупини конкретний шлях, якщо його спростовує юрисдикція, вичерпано погоджені межі або потрібен окремий дозвіл. Не припиняй доступних незалежних перевірок.
+After two distinct routes yield no new leads, change record type or reconsider the location. Reassess effort and benefit after an hour of active searching. Stop a particular route when the jurisdiction rules it out, the agreed scope is exhausted or separate approval is needed. Continue other permitted independent checks.
 
-**Приклад невдалого проходу.** Навчальна дата 2031-02-08, агент family, гілка reed, P73, PH7. Перевірено два варіанти назви й покажчик опису 4, с. 10–14. У ШК/4/27 прочитано рядки 1–8 на PDF 34. Ім’я учениці не збіглося в жодному. PDF 35 не відкрився, кінець розділу невідомий. Повного читання немає. Відновити з PDF 35 після відновлення доступу. Тим часом перевірити алфавітну книгу за 1909–1912 роки.
+**Example of an unsuccessful pass.** Fictional date 2031-02-08, family agent, branch reed, P73, PH7. Checked two place variants and the index to inventory 4, pages 10–14. Read rows 1–8 on PDF page 34 in ШК/4/27. None matched the pupil’s name. PDF page 35 failed to open and the section end is unknown. Coverage incomplete. Resume at PDF page 35 when access returns. Meanwhile, check the alphabetical roll for 1909–1912.
 
-## 6. Передай одну конкретну потребу
+## 6. Hand off a specific request
 
-Для окремої алфавітної книги, якої ще немає в реєстрах, дослідник готує рядок `requests.csv` у своїй гілці. Для прикладу P73 уже має запис у `people.csv`. Координатор перевіряє повтори та створює відповідний рядок `queue.csv`. Заголовки подано для орієнтування. Не додавай їх удруге.
+For a separate alphabetical roll missing from the registers, the researcher prepares a `requests.csv` row in the branch folder. In this example, P73 already has a `people.csv` entry. The coordinator checks for duplicates and adds the corresponding `queue.csv` row. Headers are shown for orientation. Do not add them twice.
 
 ~~~csv
 id;branch;key;person;place;period;event;reason;target
-reed-R7;reed;REED7;P73;Сапфірові Луки;1909–1912;вступ до школи;PH7 і прогалина ШК/4/27;алфавіт учнів та адреса опікуна
+reed-R7;reed;REED7;P73;Sapfirovi Luky;1909–1912;school admission;PH7 and gap in ШК/4/27;alphabetical pupil roll and guardian address
 ~~~
 
 ~~~csv
 key;archive_ref;page;url;status;sha256
-REED7;Уточнити шифр;;;clarify;
+REED7;Reference pending;;;clarify;
 ~~~
 
-За наявного ключа додай тільки нове питання. Для нової книги після визначення шифру внеси перевірені реквізити. Лише координатор погоджує перехід до `approved` для відкритого PDF за [правилами черги](WORKFLOW.md). Запит на перегляд наступного кадру вже наявної книги залиш у журналі й призначеннях.
+For an existing key, add only the new question. For a new register, enter verified details when you identify the reference. Only the coordinator authorizes the move to `approved` for a public PDF under the [queue rules](WORKFLOW.md). Keep a request to read the next image of an existing volume in the journal and assignments.
 
-**Чернетка листа до архіву.** Передай власнику без відправлення.
+**Draft letter to a Ukrainian archive.** Give this draft to the owner without sending it. It asks for the roll’s location, digital access and possible copying fees without commissioning paid work.
 
 > Добрий день! Підкажіть, будь ласка, чи збереглася алфавітна книга учнів школи села Сапфірові Луки за 1909–1912 роки у фонді шкільної управи або окремої школи? У справі ШК/4/27 виявлено розділ про прийом учнів, але потрібна перевірка адреси опікуна. Буду вдячний за шифр, відомості про доступ до цифрової копії та можливу вартість копіювання. Платних робіт поки не замовляю.
 
-Заверши повідомленням про перевірені ресурси, обсяг читання, конкретну перешкоду, ключ заявки й наступну дію відповідального. Якщо не відкрив жодного документа, вкажи «0 прочитаних записів».
+Finish by reporting which resources you checked, how much you read, the precise obstacle, the request key and the responsible person’s next step. If you opened no document, state “0 entries read”.

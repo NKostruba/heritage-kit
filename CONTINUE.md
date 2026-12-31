@@ -1,59 +1,59 @@
-# Наступна сесія, нові докази й виправлення
+# Resume a case, process new evidence and correct a decision
 
-Ця інструкція для того, хто відкрив чужу або власну папку після перерви. Друга частина продовжує [вправу з листом](FIRST-CASE.md). Усі нові знахідки в ній вигадані. Не додавайте їх до справжніх реєстрів.
+Use this when returning to your own folder or taking over from someone else. The second section continues [the letter exercise](FIRST-CASE.md). All new findings here are hypothetical. Keep them out of real family records.
 
-## 1. Відновіть стан за файлами
+## 1. Recover the current state from files
 
-> Продовж гілку loom. Перш ніж щось змінювати, покажи, який проєкт відкрито, де останнє прийняте рішення, що ще чекає приймання і який документ може змінити висновок. Не починай дослідження заново.
+> Resume the loom branch. Before changing anything, identify the workspace, last accepted decision, pending handoffs and the document that could change the conclusion. Do not start over.
 
-1. Перевірте корінь, файл .heritage та мову таблиць. Значення demo означає навчальну копію. Значення private є також у вручну створеній FirstLab. Саме по собі воно не підтверджує походження матеріалів. Не шукайте автоматично по сусідніх приватних папках.
-2. Звірте 06_Research/assignments.csv і 03_Families/loom/.busy/owner.txt, якщо є. Якщо вашу ділянку зайнято, залишайтеся в режимі читання. Перевірте, чи всі працюють на одному ресурсі, а не в різних синхронізованих копіях.
-3. Прочитайте кінець journal.md у гілці й відповідні записи 06_Research/search-log/intake.md. Визначте останній прийнятий пакет за ключем і SHA-256. Випадкові назви каталогів handoffs не задають порядок. Час utc в packet.json означає створення знімка, не рішення координатора.
-4. Звірте неприйняті пакети з READY через verify за [порядком передачі](TEAM.md). За відсутності READY не імпортуйте навіть частину. Якщо пакет уже прийнято, не переносіть ті самі рядки ще раз. Якщо є новіша пропозиція, зіставте три версії — попередню прийняту, поточну спільну та запропоновану.
-5. Простежте відкриту тезу до файла. Для L-C2 знайдіть в evidence обидва рядки, в mentions відкрийте L-M2 і L-M1, у L01.txt звірте рядки 2 і 1. Далі перевірте L-H1, L-R1 і L-K1. Переконайтеся, що наявна саме прочитана копія. Хеші порівнюйте з журналом, не з датою зміни файла.
-6. Виконайте `python kit.py --root FirstLab audit` з папки комплекту, якщо дозволено читання всіх таблиць. З обмеженим доступом запитайте у координатора результат для своєї гілки. До запису сформулюйте один наступний крок і умову зупинки.
+1. Check the root, .heritage marker and language of the tables. The demo marker identifies training data. A manually created FirstLab also has a private marker, so the marker alone cannot establish provenance. Do not search neighboring private folders automatically.
+2. Check 06_Research/assignments.csv and 03_Families/loom/.busy/owner.txt if present. Stay read-only if someone else has the assignment. Check that everyone is on the same live share and not separate synchronized copies.
+3. Read the end of the branch journal.md and relevant entries in 06_Research/search-log/intake.md. Identify the last accepted packet by key and SHA-256. Random directory names under handoffs are not chronological. The utc field in packet.json dates the snapshot, not the coordinator’s decision.
+4. Check pending packets with READY using verify as described in [team handoffs](TEAM.md). Never import an incomplete packet without READY. Skip accepted rows. For an updated proposal compare the previous accepted row, current central row and proposed change.
+5. Trace the open claim to its file. For L-C2 find both evidence rows, look up L-M2 and L-M1 in mentions, and compare lines 2 and 1 of L01.txt. Then check L-H1, L-R1 and L-K1. Compare file hashes against the journal rather than relying on modification dates.
+6. Run `python kit.py --root FirstLab audit` from the kit folder if authorized to read all tables. With restricted access, ask the coordinator for the result covering your branch. Identify your next action and stopping condition before writing.
 
-**Очікуваний звіт.** «Прийнято L01, рядки 1–2. У L-C2 посада лишається версією. Чекаємо на фото дати для L-H1 або назву роботодавця для L-K1. Поки цього немає, новий перегляд копії не відновить цифру».
+**Expected report.** “L01 lines 1–2 accepted. L-C2 remains a hypothesis. We need an image of the date for L-H1 or an employer name for L-K1. Reading the same text copy again cannot recover the digit.”
 
-## 2. Прийміть додатковий матеріал, зберігши попереднє читання
+## 2. Accept new material while preserving the previous reading
 
-Уявімо, що власник надав дозволене збільшення того самого листа і відповів «Читаю 1934. Видно кут і поперечну риску четвірки». Це слова умовного перевіряльника. У комплекті немає такого зображення, тому ця частина є розбором рішень. **Не закривайте L-H1 у FirstLab за цим текстом.**
+Suppose the owner supplies a permitted enlargement of the same letter and says “I read 1934. I can see the corner and crossbar of the four.” This is a fictional reviewer. No such image is supplied. This is a decision exercise. **Do not close L-H1 in FirstLab based on this paragraph.**
 
-| Крок | Що зафіксувати у справжній роботі | Що залишити без змін |
+| Step | What to record in a real investigation | What to retain |
 |---|---|---|
-| Прийом | Новий файл, хеш, хто надав, коли, звідки зроблено збільшення, умови використання | Текстову копію L01 та її хеш |
-| Незалежна перевірка | Попросіть прочитати цифру до ознайомлення з попереднім варіантом. Запишіть автора, дату, координати ділянки, деталі письма та альтернативи | Оригінальну цитату «193[?]» у L-M2 |
-| Нове читання | Новий ID згадки з точним шляхом і локатором. Якщо це те саме місце того самого листа, лишіть origin=L01. Збережіть подію L-E2 | Кількість незалежних джерел |
-| Рішення людини | За наявності реальної відповіді допишіть історію в журнал. У review вкажіть reviewer, date, decision. Переведіть у closed лише питання, яке людина справді вирішила | Статус посади та тотожність із родичкою |
-| Зміна пошуку | Якщо встановлено, що 1934 є датою написання, «торік» вказує на 1933. Внесіть пропозицію змінити період L-R1 під тим самим ключем книги, збережіть попередній інтервал у журналі | Не пишіть «призначена 1933 року» |
+| Intake | New file, hash, contributor, date received, source of enlargement, terms of use | Original L01 text copy and its hash |
+| Independent review | Ask for a reading before revealing previous suggestions. Record reader, date, location in image, handwriting features and alternatives | The “193[?]” quotation in L-M2 |
+| Revised reading | A new mention ID, exact path and locator. For the same passage in the same letter keep origin=L01 and event L-E2 | Count of independent sources |
+| Human decision | With a real human response, record history in the journal and enter reviewer, date and decision in review. Close only the specific question the human resolved | Status of the job title and identification with a relative |
+| Revised search | If 1934 is established as the writing date, “last year” points to 1933. Propose a narrower period for L-R1 under the existing book key. Keep the prior interval in the journal | Do not say “appointed in 1933” |
 
-**Контрприклад.** Рік 1934 виявився датою пізнішої приписки на конверті. Закрийте питання про читання цифри тільки за рішенням людини, відкрийте інше про зв’язок приписки з листом. Поверніть широкий умовний інтервал і збережіть причину перегляду.
+**Counterexample.** The date 1934 belongs to a later annotation on the envelope. Close the digit question only following human review. Open a separate question about its relationship to the letter. Restore the broader conditional window and record why.
 
-## 3. Якщо новий документ суперечить попередньому
+## 3. Handle contradictory evidence
 
-Припустімо, що в наказі підприємства вказана інша посада. Спочатку звірте підприємство, період, особу й те, чи могли посади співіснувати. Наказ за інший рік або виписка без повного імені можуть дати лише контекст.
+Suppose a staff order lists a different job. First compare the employer, period and person. Could the two roles coexist? An order from a different year or an excerpt without the full name may provide only context.
 
-- **Інша теза.** «Людину так називали» і «її офіційно призначили» мають різні ключі. Збережіть слова авторки. Додайте нову тезу про формальне призначення за наявності підстав.
-- **Пряме заперечення.** До тієї самої тези додайте згадку з позицією «проти» та обґрунтуванням у журналі. Зніміть показ до розгляду. Для підтвердженої тези з прямим запереченням audit зупиниться. Збережіть заперечення, перевірте рішення й статус «спірно». Не видаляйте доказ заради проходження тесту.
-- **Тезка.** Дайте окремий локальний ID, занотуйте критерій розрізнення й розділіть згадки за фактичними ролями. Якщо раніше об’єднали помилково, запишіть старий і новий ID у журналі. Звірте обидві родини.
-- **Похідні тексти.** Знайдіть згадку в evidence, усі залежні claims, рядки з person або parent, review, requests, картки людей, нотатки, вікі, старі підписи й видимі поля альбому. Результати пошуку рядка перевірте за повним ID. Наприклад, L-C1 також може знайти L-C10.
+- **Separate claims.** “People called her that” and “she was formally appointed” need distinct keys. Preserve the writer’s words. Add a claim about a formal appointment only if supported.
+- **Direct contradiction.** Link a new mention to the same claim using oppose and explain why in the journal. Suspend display during review. A confirmed claim with direct opposition stops audit. Preserve the evidence, reassess the decision and consider disputed status. Never delete an objection to pass a test.
+- **Namesake.** Assign a separate local ID, note the distinguishing detail and separate mentions by actual role. For a mistaken merge, record both old and new IDs in the journal and review both families.
+- **Dependent texts.** Follow the mention through evidence to all dependent claims, rows with person or parent, review, requests, profiles, notes, wiki, captions and album fields. Confirm exact keys in text search results. For example L-C1 also matches L-C10.
 
-## 4. Діагностика, якщо щось пішло не так
+## 4. Troubleshoot by symptom
 
-| Симптом | Перша перевірка | Безпечна дія |
+| Symptom | First check | Safe response |
 |---|---|---|
-| «Папка вже існує» під час init | Чи це робочий проєкт із .heritage? | Перейдіть до правильного кореня або створіть нову порожню папку з іншою назвою |
-| Зміни видно тільки досліднику | Чи є запис про приймання? Чи дивитесь на центральний CSV? | Передайте пакет і дочекайтесь рішення, не дублюйте рядки |
-| Змінилася контрольна сума | Чи збігаються фактична копія і та, на яку вказує локатор? | Призупиніть приймання, збережіть обидві версії. За потреби попросіть новий пакет |
-| Помилка кількості полів | Роздільник, лапки, порожні останні поля, переноси в цитаті | Зчитуйте через csv із delimiter=';'. Не виправляйте джерело заради імпорту |
-| Немає файла джерела | Чи відносний шлях починається від кореня? Чи диск підключено? | Відновіть доступ до перевіреної копії. Не створюйте порожній файл |
-| Дубль ключа або цикл батьківства | Хто кому приписаний як parent, які дві згадки використано? | Перевірте напрямок дитина → один із батьків, перенесення покоління й тезок |
-| Після збою частина таблиць оновлена | Порівняйте початкові хеші, резервну копію, знімок та журнал | Координатор відновлює узгоджений стан в окремій копії й перевіряє audit перед перенесенням. Паралельні зміни не затирайте |
+| Folder exists during init | Is there a project marker? | Use the correct existing root or choose a fresh name |
+| Only the researcher sees the work | Was intake recorded? Is this the central CSV? | Hand off the packet and wait for acceptance. Do not duplicate rows |
+| Checksum changes | Is this the copy named in the locator? | Pause intake, retain both versions and request a new packet if needed |
+| Wrong column count | Delimiter, quotes, trailing empty fields and line breaks inside quotations | Use a CSV reader with delimiter=';'. Preserve source wording |
+| Missing source | Is the path relative to the project root? Is the drive mounted? | Restore access to the verified copy. Never create an empty stand-in |
+| Duplicate key or parent cycle | Which person points to which parent? What are the two underlying mentions? | Check child → one parent direction, generation shifts and namesakes |
+| Partial update after interruption | Compare starting hashes, backup, snapshot and journal | Coordinator reconciles in a separate copy and runs audit before applying changes. Preserve concurrent edits |
 
-## 5. Перед показом і завершенням
+## 5. Display and closeout
 
-Відкрийте тільки погоджені рядки. Якщо дозволено показувати L-C1, але заборонено інші подробиці, перегляньте ім’я та bio L-P1, text, date і caption L-C1. Лише після згоди на всі поля позначте обидва рядки yes. L-C2 залишається no. У вправі дозволу немає, тому нічого не відкриваємо.
+Only expose approved records. If L-C1 is authorized but other details are restricted, review L-P1 name and bio plus L-C1 text, date and caption. Set both rows to yes only with approval for all visible fields. Keep L-C2 at no. No consent is given in this exercise, so leave all records hidden.
 
-Після змін запустіть audit і show, перевірте новий файл 11_Publications/album.html без мережі. Пошукайте в тексті HTML заборонене ім’я або унікальний уривок. Перевірте підписи, батьківські зв’язки і пошук. Якщо show завершився помилкою, попередній файл може залишатися доступним. Не видавайте його за оновлений. Раніше передані копії треба відкликати окремо.
+After changes run audit and show. Inspect the new 11_Publications/album.html offline. Search the HTML text for an excluded name or distinctive private phrase. Check captions, parent links and search. A failed show may leave an older file available. Do not present it as updated. Copies already shared must be addressed separately.
 
-**Запис перед паузою.** Час і виконавець, ключ пакета, що прийнято й відхилено, останній прочитаний локатор, конкретний пропуск, зміна статусу зі старим значенням, чи потрібне рішення людини, хто бере наступну дію, з якої графи почати і що дозволить змінити висновок. Звірте звільнення гілки й повідомте сім’ї один результат зрозумілою мовою.
+**Pause note.** Time and actor, packet key, accepted and rejected rows, last locator read, exact gap, old and new status, pending human decisions, next owner, first column to inspect and what would change the conclusion. Confirm the branch is released and report one clear finding to the family.

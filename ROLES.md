@@ -1,74 +1,74 @@
-# Як вести дослідження між сесіями
+# Running research across sessions
 
-Відкрийте цей посібник перед призначенням роботи або після паузи. Основна сесія відповідає за розподіл. На прохання користувача запустіть окремі профілі для незалежних завдань. Якщо середовище цього не вміє, дайте готові картки для окремих чатів. У сольній роботі називайте роль, у якій виконуєте кожен крок. Перечитування власної відповіді не дає незалежного висновку.
+Use this guide when assigning work or returning after a pause. The main session coordinates assignments. When the user requests it, launch separate profiles for independent tasks. If subagents are unavailable, prepare assignments for separate chats. When working solo, say which role you are filling at each step. Rereading your own work does not count as an independent assessment.
 
-## Перша хвилина кожної сесії
+## The first minute of each session
 
-1. Звірте погоджений корінь, мову комплекту, маркер `.heritage` і режим demo/private. За недоступного спільного диска не запускайте `init`. Уточніть дозволи на читання, обробку агентом, запис, мережу та показ окремо.
-2. Знайдіть свій рядок у `06_Research/assignments.csv` або отримайте дозволений витяг. Зіставте його з останнім журналом гілки, станом блокування та рішенням про приймання. Якщо іншій людині призначено той самий запис або файл, зупиніть запис і поверніть суперечність координатору.
-3. Перевірте, чи це та сама копія джерела. Звірте ключ, розмір, SHA-256 і нумерацію сторінок за наявності. Якщо копія змінилась, зіставте повторно останній прочитаний акт перед продовженням.
+1. Check the agreed project root, kit language, `.heritage` marker and demo/private mode. If a shared drive is unavailable, skip `init`. Check permission to read, use AI, write, access the network and show material separately.
+2. Find your row in `06_Research/assignments.csv` or obtain an approved extract. Compare it with the latest branch journal entry, current lock and intake decision. If someone else has the same record or file, stop writing and report the overlap to the coordinator.
+3. Check that you are using the same source copy. Compare the key, size, SHA-256 and page numbering where available. If the copy changed, locate and check the last completed entry again before continuing.
 
-**Розподіл обов’язків.** Команди нижче наведено скорочено. З кореня проєкту використовуйте `python kit.py КОМАНДА`, з довіреного комплекту — `python kit.py --root "ШЛЯХ_ПРОЄКТУ" КОМАНДА`. Координацію, звірку сторінок, вибір доказів, зміни CSV та розбір конфліктів виконує призначена людина або агент у межах доступу. CLI не запускає агентів, не надсилає повідомлень і не зводить пакети автоматично. Згоду й закриття 👁 залишайте людині.
+**Division of labour.** Commands below use short forms. From the project root, run `python kit.py COMMAND`. From a trusted kit folder, run `python kit.py --root "PROJECT_PATH" COMMAND`. The assigned person or agent handles coordination, page inspection, evidence assessment, CSV edits and conflict resolution within the agreed permissions. The CLI does not launch agents, send messages or automatically merge packets. Consent and closing 👁 reviews remain human decisions.
 
-## Завдання за ролями
+## Role assignments
 
-### coordinator · один відповідальний за спільні записи
+### coordinator · one writer for shared records
 
-**Отримує** питання, дозволи, перелік джерел і попередні рішення. Перевіряє дублікати й незавершені завдання. Створює відсутню гілку через `branch KEY`, вручну записує призначення, визначає, хто веде акт на межі сторінок. Якщо це дочірній агент, повертає план основній сесії. Не починайте друге паралельне зведення.
+**Input.** Research question, permissions, source inventory and previous decisions. Check duplicates and unfinished assignments. Create a missing branch with `branch KEY`, record the assignment manually and choose who owns an entry spanning two page ranges. If acting as a subagent, send your plan to the main session. Avoid a second concurrent merge.
 
-**Повертає** картки роботи й рішення за кожним ID. Для приймання виконайте `verify "ШЛЯХ_ПАКЕТА"`, окремо звірте відправника і отриману суму з READY. Читайте зафіксований packet.json. Відрізніть повтори від виправлень. Зробіть резервну копію. Перед заміною кожної таблиці перевірте її проти початкової версії. За розбіжності перенесіть лише свої правки на актуальну копію. Узгодьте паузу читання під час заміни кількох таблиць. Після змін виконайте `audit`, запишіть рішення з причинами до `06_Research/search-log/intake.md`, оновіть `resume`. Якщо аудит не пройдено, повідомте, які файли вже змінено. Поновіть роботу з першого неузгодженого ID.
+**Output.** Assignment cards and decisions for each ID. Run `verify "PACKET_PATH"`, then separately authenticate the sender and compare the checksum you received with READY. Read the captured packet.json. Distinguish repeated rows from corrections. Make a backup. Before replacing each table, compare it with its initial version. If it changed, reapply only your edits to the latest copy. Ask readers to pause during multi-table updates. Run `audit`, log decisions and reasons in `06_Research/search-log/intake.md`, and update `resume`. If the audit fails, report which files already changed. Resume at the first unresolved ID.
 
-### family · один автор на гілку
+### family · one writer per branch
 
-**Отримує** гілку, ім’я виконавця, ID, питання, джерело, діапазон і межу зупинки. Після `take BRANCH OWNER` пишіть лише в `03_Families/BRANCH`. Використовуйте [методику](METHOD.md). У journal.md зв’яжіть цитати, сторінки, людей, ролі та альтернативи. Зміни чинного ID пропонуйте в журналі з попереднім читанням. Нові рядки готуйте у власних CSV. Якщо потрібна чужа сторінка, передайте питання через координатора. Продовжуйте незалежні рядки.
+**Input.** Branch, owner, IDs, question, source, range and stopping point. After `take BRANCH OWNER`, write only in `03_Families/BRANCH`. Follow the [research method](METHOD.md). Connect quotations, pages, people, roles and alternatives in journal.md. Propose changes to existing IDs in the journal alongside the earlier reading. Prepare new rows in your own CSV files. If you need someone else’s page, route a question through the coordinator. Continue with unrelated rows.
 
-**Повертає** охоплення, пропуски, нові заявки й пакет. Закрийте редактори, виконайте `submit BRANCH OWNER`, звірте через `verify "ШЛЯХ_ПАКЕТА"`. Передайте координатору шлях і SHA-256 приватно в погодженому каналі. Після успішної передачі виконайте `release BRANCH OWNER`. Для паузи без пакета запишіть позицію, виконайте release й зазначте, що приймання ще не було. Після звільнення знову виконайте take перед записом.
+**Output.** Coverage, gaps, new requests and a packet. Close editors, run `submit BRANCH OWNER` and check with `verify "PACKET_PATH"`. Give the coordinator the path and SHA-256 privately through an agreed channel. After a successful handoff, run `release BRANCH OWNER`. To pause without submitting, record your position, run release and note that intake is pending. After release, run take again before writing.
 
-### downloader · одна погоджена книга
+### downloader · one approved volume
 
-**Отримує** один ключ і окремо погоджений публічний домен. Звірте місцеві копії, журнал, чергу, шифр, умови доступу і прямий URL. Лише за `approved` виконайте `fetch KEY HOST`. Для цієї команди потрібен доступ до даних аудиту. За відсутності прав поверніть завдання координатору.
+**Input.** One key and a separately approved public domain. Check local copies, log, queue, archival reference, access conditions and direct URL. Run `fetch KEY HOST` only for `approved`. The command needs read access to audit inputs. If you lack permission, refer the task to the coordinator.
 
-**Повертає** шлях, розмір і SHA-256 або причину паузи. За HTTP 429 передайте `retry_at` із fetch.jsonl. За обриву не видаляйте часткові файли чи блокування. Перед новою спробою звірте активний процес, останній запис журналу й наявну копію. Координатор перевіряє титул і крайні сторінки та змінює статус на `received`. Читання призначається окремо.
+**Output.** Path, size and SHA-256 or reason for pausing. For HTTP 429 report `retry_at` from fetch.jsonl. Leave partial files and locks untouched after an interruption. Before trying again, check active processes, the latest log entry and any existing copy. The coordinator checks the title and boundary pages and updates the status to `received`. Reading requires a separate assignment.
 
-### reviewer · незалежний читач
+### reviewer · independent reader
 
-**Отримує** доступний оригінал і точне місце без готової версії. Спершу поверніть дослівне читання із сумнівними літерами. Потім отримайте попередній текст і ключі тез. Якщо вже бачили висновок, повідомте про це. Якщо кадр недоступний, зупиніть перевірку й назвіть потрібний фрагмент.
+**Input.** An accessible original and precise location without the proposed interpretation. First return a verbatim transcription with uncertain letters marked. Then obtain the earlier text and claim IDs. Disclose any prior exposure to the conclusion. If you cannot access the image, pause the check and identify the missing portion.
 
-**Повертає** по кожній тезі локатор, вердикт і виправлення. Окремо оцініть читання, тотожність, спорідненість та залежність джерел. Залиште 👁 відкритим. Не редагуйте файли. Після паузи вкажіть, який із двох проходів завершили.
+**Output.** A location, verdict and correction per claim. Assess the reading, identity, kinship and source dependence separately. Leave 👁 items open. Keep files unchanged. After a pause, say which of the two passes you completed.
 
-### presenter · локальний показ
+### presenter · local viewing
 
-**Отримує** погоджені ID людей і тез та дозволені поля. Звірте їх з усіма `show=yes`, текстами, підписами й іменами третіх осіб. За непевної згоди або зайвого рядка поверніть його ID координатору до генерації.
+**Input.** Approved people and claim IDs and permitted fields. Compare with all `show=yes` rows, prose, captions and third-party names. If consent is unclear or an extra row appears, return its ID to the coordinator before generating the album.
 
-**Повертає** локальний шлях і перелік перевірок після `show`. Перегляньте `11_Publications/album.html` офлайн. Перевірте пошук, зв’язки, джерела, статуси та вбудовані дані. Не надсилайте файл і не запускайте сервер. Якщо генерація перервалася, попередній альбом може залишитися на диску. Перед повтором перевірте дозволи й актуальну версію таблиць.
+**Output.** Local path and checks completed after `show`. Open `11_Publications/album.html` offline. Check search, relationships, sources, statuses and embedded data. Do not send the file or start a server. An earlier album may remain on disk if generation fails. Recheck permissions and current tables before retrying.
 
-## Що залишити наступній сесії
+## What to leave for the next session
 
-Наприкінці кожного блоку і перед паузою збережіть позицію в дозволеному журналі. При тривалій роботі щогодини оцінюйте, що змінило висновок і чи варто змінити метод. Ролі без права запису передають відповідь координатору для фіксації. Копіюйте потрібний рядок у внутрішню розмову. Це формати повідомлень, не додаткові колонки CSV.
-
-~~~text
-ЗАВДАННЯ | ключ | роль і виконавець | корінь | гілка | питання й ID | джерело та сторінки | дозволений запис | заборони | коли зупинитись
-ЗАЧІПКА | звідки → куди | ключ питання | джерело, локатор | що звірити | що змінить відповідь
-ПАУЗА | дата, час і зона | виконавець | ключ | завершено до | пропуски | зміни й пакет | блокування | перешкода | наступний рядок та умова
-ПЕРЕДАЧА | ключ | перевірений обсяг | пропуски й 👁 | ID і файли | шлях пакета та SHA-256 | що потрібно від адресата
-РІШЕННЯ | пакет | ID | прийнято, відкладено чи повернуто | підстава | результат аудиту | наступний виконавець і крок
-~~~
-
-Якщо після обриву невідомо, чи відбувся submit, до повтору перевірте handoffs, READY та журнал приймання. Не перебирайте чуже блокування за давністю. Для копій, що синхронізуються через хмару, призначайте одного автора на папку наперед за [правилами команди](TEAM.md).
-
-## Приклад обміну між двома гілками
-
-Усі ключі й події вигадані. Перша гілка перевіряє заняття людини, друга — склад її двору. Обидві мають доступ до однієї книги. Дозволено лише локальне читання й запис у своїй гілці.
+At the end of each work block and before a pause, save your position in the authorised journal. During long sessions, reassess hourly what changed the conclusion and whether the method needs adjustment. Roles without write permission return a report to the coordinator for logging. Copy a suitable line into the internal conversation. These are message templates, not extra CSV columns.
 
 ~~~text
-ЗАВДАННЯ | Z1 | family dawn | Lab | mill | заняття M7 | B9 PDF 2–5 | mill | без мережі | кінець PDF 5
-ЗАВДАННЯ | Z2 | family dusk | Lab | grove | двір G2 | B9 PDF 6–9 | grove | без мережі | кінець PDF 9
-ЗАЧІПКА | mill → grove | Q7 | B9 PDF 5 рядок 8 | чи є у дворі 32 палітурник | розрізнити тезок
-ЗАЧІПКА | grove → mill | Q8 | B9 PDF 7 рядок 2 | звірити назву майстерні на PDF 4 | перевірити належність учня
+ASSIGN | key | role and owner | root | branch | question and IDs | source and pages | permitted writes | restrictions | stop when
+LEAD | from → to | question key | source and location | what to check | what the answer would change
+PAUSE | date, time and zone | owner | key | completed through | gaps | edits and packet | lock | obstacle | next row and condition
+HANDOFF | key | verified scope | gaps and 👁 | IDs and files | packet path and SHA-256 | what the recipient should do
+DECISION | packet | ID | accepted, deferred or returned | reason | audit result | next owner and step
 ~~~
 
-Координатор передає питання власникам діапазонів. У дворі 32 на PDF 7 написано «учень». На PDF 4 назву майстерні обрізано. Дослідники повертають відповіді під Q7 і Q8. Обидві гілки просять той самий список учнів. Координатор зберігає дві заявки під одним ключем книги. За відсутності шифру залишає `clarify` без завантаження.
+If a connection failure leaves the outcome of submit uncertain, check handoffs, READY and the intake log before repeating it. A lock’s age alone never authorises taking it over. For cloud-synced copies, assign one writer per folder in advance under the [team rules](TEAM.md).
 
-Незалежний читач спершу отримує лише PDF 7 і рядок 2. Після власної розшифровки перевіряє тезу про заняття. Два пакети проходять приймання по черзі. Координатор залишає M7 і G2 окремо, записує розбіжність і призначає пошук повнішої копії PDF 4. Автор показу не додає непогоджений зв’язок. Наступна сесія починає з Q8 й перевірки копії, зберігаючи вже пройдені межі.
+## Example of two branches exchanging leads
 
-[Поля таблиць](WORKFLOW.md) · [Вправа з передачею пакетів](OPERATIONS.md)
+All keys and events are fictional. One branch is checking a person’s occupation and the other is checking household membership. Both can read the same volume. Only local reading and writing within each assigned branch are permitted.
+
+~~~text
+ASSIGN | Z1 | family dawn | Lab | mill | occupation of M7 | B9 PDF 2–5 | mill | offline | end of PDF 5
+ASSIGN | Z2 | family dusk | Lab | grove | household of G2 | B9 PDF 6–9 | grove | offline | end of PDF 9
+LEAD | mill → grove | Q7 | B9 PDF 5 row 8 | is there a bookbinder in household 32 | distinguish namesakes
+LEAD | grove → mill | Q8 | B9 PDF 7 row 2 | check workshop name on PDF 4 | identify the apprentice’s workshop
+~~~
+
+The coordinator routes each question to the owner of the range. Household 32 on PDF 7 says “apprentice”. The workshop name on PDF 4 is cropped. The researchers return answers under Q7 and Q8. Both branches request the same apprentice register. The coordinator keeps two requests under one volume key. Without a reference, the queue entry stays at `clarify` and no download starts.
+
+The independent reader initially receives only PDF 7 and row 2. After returning a transcription, they evaluate the occupation claim. The coordinator processes the two packets in sequence, keeps M7 and G2 separate, records the discrepancy and assigns a search for a complete copy of PDF 4. The presenter omits the unapproved link. The next session resumes at Q8 with the copy check and preserves the earlier coverage.
+
+[Table fields](WORKFLOW.md) · [Packet handoff exercise](OPERATIONS.md)

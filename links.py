@@ -1,4 +1,4 @@
-"""Приватний огляд шляхів і повторних згадок. Тільки читання."""
+"""Private, read-only reports on parent links and recurring mentions."""
 import argparse
 import csv
 import sys
@@ -8,7 +8,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 import kit
 
-OK, MAYBE, CONFLICT, NO = 'підтверджено', 'версія', 'спірно', 'відхилено'
+OK, MAYBE, CONFLICT, NO = 'confirmed', 'hypothesis', 'disputed', 'rejected'
 
 
 def reach(graph, start, skip=None):
@@ -32,7 +32,7 @@ def impact(people, claims, start):
         if not parent or status == NO:
             continue
         if status not in (OK, MAYBE, CONFLICT) or child not in people or parent not in people:
-            raise ValueError('Перевірте рядок ' + row['id'])
+            raise ValueError('Check row ' + row['id'])
         links[child].add(parent)
         if status == OK:
             confirmed[child].add(parent)
@@ -41,7 +41,7 @@ def impact(people, claims, start):
 
     certain = reach(confirmed, start)
     all_ids = reach(links, start)
-    # Почніть з усіх підтверджених шляхів, потім розширюйте межу на один крок.
+    # Start from all confirmed routes, then expand the frontier one step at a time.
     assigned = {}
     groups = defaultdict(set)
     pending = deque(sorted(certain))
@@ -69,7 +69,7 @@ def events(people, mentions, start):
     for row in mentions:
         pid, event = row['person'], row['event']
         if not event or pid not in people:
-            raise ValueError('Перевірте рядок ' + row['id'])
+            raise ValueError('Check row ' + row['id'])
         if pid == start:
             selected[event].append(row)
         else:
@@ -82,28 +82,29 @@ def ids(group):
 
 
 def report(root, action, person):
+    kit.check_language(root)
     people = [r['id'] for r in kit.read(root, 'people')]
     if len(set(people)) != len(people) or '' in people:
-        raise ValueError('Порожній або повторний ID людини')
+        raise ValueError('Missing or duplicate person ID')
     people = set(people)
     if person not in people:
-        raise ValueError('Невідомий ID людини ' + person)
+        raise ValueError('Unknown person ID ' + person)
     if action == 'impact':
         certain, total, rows = impact(people, kit.read(root, 'claims'), person)
-        print('Є підтверджений шлях ·', len(certain), ids(certain))
-        print('Усі досяжні ID без кореня ·', len(total), ids(total))
-        print('Підрахунок за статусами. Тип батьківства й силу доказів перевіряйте окремо.')
+        print('Confirmed route available ·', len(certain), ids(certain))
+        print('All reachable IDs excluding the root ·', len(total), ids(total))
+        print('Counts use recorded statuses. Check parentage type and evidence strength separately.')
         for (src, dst), group, lost, items in rows:
             print(src, '→', dst, '·', ', '.join(f'{k} ({s})' for k, s in items))
-            print('  Перша відкрита ланка для ·', len(group), ids(group))
-            print('  Без цієї пари недоступні ·', len(lost), ids(lost))
+            print('  First open link for ·', len(group), ids(group))
+            print('  Unreachable without this pair ·', len(lost), ids(lost))
         if not rows:
-            print('Відкритих переходів у цій гілці немає.')
+            print('No open parent links in this branch.')
     else:
         rows = events(people, kit.read(root, 'mentions'), person)
-        print('Окремих подій ·', len(rows))
+        print('Distinct events ·', len(rows))
         for event, mentions, other in rows:
-            print(event, '· інші ID у записі ·', ids(other))
+            print(event, '· other IDs in this event ·', ids(other))
             for m in mentions:
                 print(' ', m['id'], m['role'], '·', m['source'], m['locator'],
                       '· origin', m['origin'] or '?')
@@ -132,7 +133,7 @@ def self_test():
     rows = events(people, data, 'A')
     if len(rows) != 2 or len(rows[0][1]) != 2 or rows[0][2] != ['B']:
         raise AssertionError('events')
-    print('Чотири перевірки пройдено.')
+    print('Four checks passed.')
 
 
 def main():
@@ -153,4 +154,7 @@ def main():
 
 
 if __name__ == '__main__':
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure') and not stream.isatty():
+            stream.reconfigure(encoding='utf-8')
     main()

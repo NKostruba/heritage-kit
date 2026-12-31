@@ -1,4 +1,4 @@
-"""Локальні перевірки без зміни даних."""
+"""Local read-only checks."""
 import argparse
 import contextlib
 import csv
@@ -12,7 +12,7 @@ import kit
 def trace(data, mid):
     mentions = {m['id']: m for m in data['mentions']}
     if mid not in mentions:
-        raise ValueError('Немає згадки ' + mid)
+        raise ValueError('Unknown mention ' + mid)
     m = mentions[mid]
     direct = {e['claim'] for e in data['evidence'] if e['mention'] == mid}
     related = {x['id'] for x in mentions.values() if x['id'] != mid and
@@ -23,21 +23,21 @@ def trace(data, mid):
         if c['id'] in direct:
             people.update(filter(None, (c['person'], c['parent'])))
     return {
-        'Прямі тези': direct,
-        'Показані прямі тези': {c['id'] for c in data['claims']
+        'Direct claims': direct,
+        'Direct claims marked for display': {c['id'] for c in data['claims']
             if c['id'] in direct and c['show'] == 'yes'},
-        'Інші згадки тієї самої події або походження': related,
-        'Тези для додаткової звірки': possible,
-        'Люди': people,
-        'Ручні питання до згадки': {r['id'] for r in data['review'] if r['mention'] == mid},
-        'Заявки цих осіб для перегляду':
+        'Other mentions sharing event or origin': related,
+        'Claims to cross-check': possible,
+        'People': people,
+        'Review items for this mention': {r['id'] for r in data['review'] if r['mention'] == mid},
+        'Requests involving these people that need review':
             {r['id'] for r in data['requests'] if r['person'] in people},
     }
 
 
 def sample(data, limit):
     if limit < 1:
-        raise ValueError('Кількість має бути додатною.')
+        raise ValueError('Use a positive sample size.')
     origins = {m['id']: m['origin'] for m in data['mentions']}
     groups = defaultdict(list)
     for row in data['evidence']:
@@ -98,14 +98,14 @@ def main():
     args = parser.parse_args()
     root = args.root.resolve()
     if not (root/'.heritage').is_file():
-        parser.error('Вкажіть проєкт через --root.')
+        parser.error('Specify a workspace with --root.')
     try:
         if args.action == 'album':
             with contextlib.redirect_stdout(io.StringIO()):
                 current = album_current(root)
             if not current:
-                raise ValueError('Альбом відрізняється. Призупиніть показ.')
-            print('Альбом збігається з поточним показом. Перевірте дозволи окремо.')
+                raise ValueError('Album differs. Pause display.')
+            print('Album matches current output. Check permissions separately.')
             return 0
         with contextlib.redirect_stdout(io.StringIO()):
             data = kit.audit(root)
@@ -122,8 +122,12 @@ def main():
             return int(not results or any(code != 'MATCH' for _, code in results))
         return 0
     except (ValueError, OSError, csv.Error, RuntimeError) as exc:
-        parser.error(('Показ не перевірено. ' if args.action == 'album' else '') + str(exc))
+        parser.error(('Display not verified. ' if args.action == 'album' else '') + str(exc))
 
 
 if __name__ == '__main__':
+    import sys
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, 'reconfigure') and not stream.isatty():
+            stream.reconfigure(encoding='utf-8')
     raise SystemExit(main())

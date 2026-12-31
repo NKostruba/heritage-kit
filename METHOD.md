@@ -1,89 +1,89 @@
-# Як перевірити сімейну історію
+# How to check a family story
 
-Візьміть одне питання, на яке можна відповісти за конкретним документом. Наприклад, «Чи та сама людина згадана в шкільному списку й у листі?» До пошуку запишіть, що розрізнить тезок. Якщо збігаються прізвище й село, перевірте двір, вік, родичів та підпис. Для першого сеансу достатньо одного розвороту.
+Choose a question a specific document could answer. For example, “Do the school register and the letter refer to the same person?” Before searching, write down what would distinguish people with the same name. If the surname and village match, compare households, ages, relatives and signatures. A single two-page spread is enough for a first session.
 
-## Робочий зошит гілки
+## Branch journal
 
-Дослідник веде журнал у своїй папці під `03_Families/`. Координатор розподіляє ключі, файли й діапазони, узгоджує спільні записи в `06_Research/`. Збережіть ці блоки у журналі. Для кожної спроби допишіть новий запис. Підставте свої значення замість кутових дужок. У вільному тексті «?» означає невідоме, «—» означає, що поле не стосується джерела. У CSV дотримуйтеся його заголовків і правил заповнення. Розширені подробиці залишайте в журналі під тим самим ключем.
+Researchers keep a journal in their own folder under `03_Families/`. The coordinator assigns keys, files and page ranges and reconciles shared entries in `06_Research/`. Copy these blocks into your journal. Append a fresh entry for each attempt. Replace the angle brackets and their contents. In free text, “?” means unknown and “—” means the field does not apply. In CSV files, follow the existing headers and field rules. Use the same keys to record additional details in the journal.
 
-```md
-### <гілка>-Q01 · <дата і час із зоною> · <людина або ШІ, роль>
-- Хто й де · <ID людини, родини, роки, тодішня назва місця>
-- Питання · <остання доведена ланка, прогалина, кандидати>
-- Критерій · <яка деталь підтримає або спростує кожну версію>
-- Межі · <доступ, вартість, час, файл, сторінки, відповідальний>
-- H7 · <застосовані перевірки, пропуски й причини>
+~~~md
+### <branch>-Q01 · <date and time with zone> · <human or AI, role>
+- Who and where · <person and family IDs, years, place name at the time>
+- Question · <last proven link, gap, candidates>
+- Test · <which detail would support or contradict each explanation>
+- Scope · <access, cost, time, file, pages, person responsible>
+- H7 · <checks applied, omissions and reasons>
 
-### <гілка>-S01 · <ключ джерела й події> · <хто, коли бачив>
-- Походження · <автор, тип, дата, установа, назва, фактично прочитана копія>
-- Локатор · <відносне посилання, точна позиція, URL кадру за наявності>
-- Пошук · <запити, варіанти, фільтри, контроль, метод і охоплення>
-- Межі результату · <прогалини, якість скану, що знайдено або пропущено>
+### <branch>-S01 · <source and event keys> · <who saw it and when>
+- Provenance · <author, type, date, institution, title, copy actually read>
+- Location · <relative link, exact position, image URL if available>
+- Search · <queries, variants, filters, controls, method and coverage>
+- Limits · <gaps, scan quality, findings and omissions>
 
-### <ключ згадки> → <ключ джерела>
-- Уривок «…» · <рядок, графа, особа, роль>
-- Робоче читання · <варіанти й порівняння літер>
-- Нормалізація · <ім’я, місце, дати події й оформлення, календар>
+### <mention key> → <source key>
+- Excerpt “…” · <line, column, person, role>
+- Tentative reading · <alternatives and handwriting comparisons>
+- Normalization · <name, place, event and registration dates, calendar>
 
-### <ключ тези> · <одне перевірюване твердження>
-- За / проти / контекст · <ключі згадок, походження, залежність, причини>
-- Читання · <оцінка й підстава>
-- Тотожність · <оцінка, кандидати, збіги й розбіжності>
-- Спорідненість · <оцінка, тип зв’язку, альтернативи>
-- Рішення · <статус, хто, коли, чому, що може його змінити>
-- Зміна · <попередня версія → нова, зачеплені люди, записи й показ>
-```
+### <claim key> · <one testable statement>
+- Support / opposition / context · <mention keys, origins, dependencies, reasons>
+- Reading · <confidence and basis>
+- Identity · <confidence, candidates, matches and discrepancies>
+- Kinship · <confidence, relationship type, alternatives>
+- Decision · <status, who, when, why, what could change it>
+- Change · <previous version → new version, affected people, records and album entries>
+~~~
 
-## Чотири проходи по документу
+## Four passes through a document
 
-1. **Орієнтація.** Збережіть оригінал. Для книги звірте обкладинку, парафію, роки, розділ і заголовки граф. Запишіть архів, фонд, опис, справу, аркуш із зазначенням звороту, номер акта, сторінку PDF від одиниці, рядок і графу. Якщо номер повторюється, розрізніть записи за аркушем і позицією. Для листа вкажіть файл, автора, адресата, дату й сторінку, для розмови — оповідача, номер повідомлення або час, для фото — бік і ділянку.
-2. **Текст.** Прочитайте рядок, продовження на сусідній сторінці й примітки. Дослівно збережіть написання. Пропуски позначте […], сумнівні літери [?]. Зіставте почерк з іншими словами на сторінці. Для збільшення запишіть, з якого кадру й ділянки воно зроблене. Результат розпізнавання тексту (OCR) перевірте очима на скані.
-3. **Зміст.** Окремо розкрийте скорочення й нормалізуйте назви. Відділяйте народження від хрещення, смерть від поховання, місця бою, зникнення й перепоховання. Збережіть вихідну дату. Для перерахунку поясніть календар і підставу. Рік, оцінений за віком, лишайте приблизним.
-4. **Люди й докази.** У `people.csv` дайте кожному сталий ключ. Невідомому надайте локальне позначення за джерелом. У `mentions.csv` розділіть усі ролі, включно зі свідками, заявниками, хрещеними, причтом і підписантами. Один акт та його покажчик мають спільний ключ події й окремі посилання. У `claims.csv` розбийте висновок на тези. Через `evidence.csv` зв’яжіть кожну з відповідними згадками. Зафіксуйте й заперечення. Не зливайте людей за самим збігом імен.
+1. **Get your bearings.** Preserve the original. For a register, check its cover, parish, years, section and column headings. Record the archive, fonds, inventory, file, folio and side (recto or verso), entry number, PDF page counted from one, line and column. Distinguish repeated entry numbers by folio and position. For a letter, give the filename, sender, recipient, date and page. For a conversation, identify the speaker and message number or timestamp. For a photo, specify the side and area.
+2. **Read the text.** Check the whole line, any continuation on the next page and marginal notes. Preserve the exact spelling. Mark omissions with […] and uncertain letters with [?]. Compare the handwriting with other words on the page. For an enlargement, identify the original image and area. Check optical character recognition (OCR) against the scan by eye.
+3. **Interpret the entry.** Expand abbreviations and normalize names separately from the transcription. Distinguish birth from baptism and death from burial. Keep the locations of battle, disappearance and reburial separate. Preserve the original date. Explain the calendar and grounds for any conversion. A year inferred from age remains approximate.
+4. **Identify people and evidence.** Give each person a stable key in `people.csv`. Use a source-specific local label for anyone unidentified. Enter each role separately in `mentions.csv`, including witnesses, informants, godparents, clergy and signatories. An entry and its index reference share an event key and have separate source links. Split conclusions into individual statements in `claims.csv`. Link them to the relevant mentions through `evidence.csv`. Include contrary evidence. A name match alone cannot establish identity.
 
-## Сім перевірок Heritage (H7)
+## The seven Heritage checks (H7)
 
-Застосовуйте за типом питання. Це дії дослідника. Автоматична перевірка таблиць не встановлює спорідненості.
+Choose the checks that fit your question. These calls require human judgment. Validating a spreadsheet cannot establish kinship.
 
-| № | Що зробити | Що записати |
+| # | What to do | What to record |
 |---|---|---|
-| 1 | Подумки приберіть спірний перехід від дитини до одного з батьків. Від кореня пройдіть інші шляхи. | Які унікальні особи втратять зв’язок із коренем. Це допоможе обрати, що перевірити першим. Велика кількість не свідчить про помилку. |
-| 2 | З’ясуйте, звідки кожен автор знав про подію. | Одна група походження для акта, скану, покажчика, цитати в дереві й переказу з того самого акта. Два документи зі слів одного інформатора теж можуть залежати один від одного. Невідоме походження не додає незалежного свідчення. |
-| 3 | Для біографії пошукайте місцеву й галузеву пресу за відмінками, ініціалами, старописом, селом, школою, підприємством. Перевірте OCR відомим словом і змініть рік для контролю фільтра. | Назва видання, дата номера, доступні випуски, прогалини, шпальта, підпис, продовження, виправлення. Перевірте дату самої події. |
-| 4 | Погодьте запис і коло слухачів. Почніть із «Як минав звичайний день?» Далі «Що ви бачили самі?», «Хто це розповів?», «Що збереглося вдома?» | Хто бачив, хто переказав, хто уточнив і коли. Збережіть характерні слова, побут, працю, стосунки. Не підказуйте бажаної відповіді. |
-| 5 | До вибору фонду перевірте юрисдикцію на рік події. Зіставте однойменні села, сусідів, парафію, конфесію або орган реєстрації. | Старі назви, роки застосовності, довідник і сторінка, архів, прогалини покриття. Поточна область може ввести в оману. |
-| 6 | Інший читач спершу сам читає джерело, потім звіряє кожну тезу біографії з точним місцем. | Фрагмент, ключ тези, документ, читач, дата, рішення й причина. Варіанти рішення — відповідає, звузити, суперечить, бракує доказу, вилучено. До повторної звірки зміненого тексту лишіть помітку «очікує незалежної редактури». |
-| 7 | Для українських джерел перевірте архівні описи, покажчики й тексти «Містка», якщо вони охоплюють потрібні роки. Від посилання перейдіть до кадру. | Запит, видання або редакція, дата доступу, знайдений шифр, які частини доступні. Якщо є лише опис, подія залишається неперевіреною. |
+| 1 | Imagine removing the disputed link between a child and a parent. Trace the other paths from the starting person. | Which individuals would lose their connection to that person? Use the answer to prioritize research. A large number alone says nothing about the likelihood of an error. |
+| 2 | Determine how each author learned about the event. | Give an entry, its scan, its index listing, a quotation in the tree and a retelling based on it one origin key. Two documents based on the same informant may also be dependent. Unknown origins add no independent evidence. |
+| 3 | For biographies, search local and trade newspapers using grammatical variants, initials, historical spellings, village names, schools and employers. Test OCR with a known word and change the year to check the filter. | Newspaper, issue date, issues available, gaps, column, byline, continuations and corrections. Check the date of the event itself. |
+| 4 | Agree on recording and who may listen. Begin with “What was an ordinary day like?” Follow up with “What did you see yourself?”, “Who told you that?” and “What did you keep at home?” | Who witnessed, retold or corrected the account and when. Preserve distinctive expressions, daily routines, work and relationships. Avoid leading questions. |
+| 5 | Verify the jurisdiction in the event year before choosing a fonds. Check villages with the same name, neighboring settlements, parish, denomination or civil registry office. | Former names, dates of use, reference book and page, archive and coverage gaps. Present-day boundaries may mislead you. |
+| 6 | Ask another reader to read the source independently before comparing each biographical claim with a precise location in it. | Excerpt, claim key, document, reviewer, date, verdict and rationale. Possible verdicts include supported, narrow the claim, contradicted, insufficient evidence and removed. Mark revisions “awaiting independent review” until checked again. |
+| 7 | For Ukrainian research, consult archival inventories and Mistok indexes and texts covering the years in question. Follow references to the original image. | Query, edition or revision, access date, archival reference and accessible sections. A catalog description alone leaves the event unverified. |
 
-## Приклад рішення з вигаданого документа
+## Worked example using a fictional record
 
-Умовна книга S01, PDF 12, арк. 6 зв., акт 8, графа хрещених, рядок 2. Уривок «восприемникъ Павелъ […]». На згині після імені видно початок слова. Нормалізація — Павло, хрещений батько. Згадка M01. У покажчику M02 той самий акт. Обидві згадки належать до однієї групи G01.
+Register S01, PDF page 12, folio 6 verso, entry 8, godparents column, line 2. The excerpt reads “восприемникъ Павелъ […]”. The fold obscures all but the start of the word after the name. The normalized name is Pavlo and the role is godfather. This is mention M01. Index entry M02 refers to the same event. Both belong to origin group G01.
 
-| Теза | Висновок |
+| Claim | Finding |
 |---|---|
-| C01. У графі названо Павла. | Читання певне за M01. M02 допомагає знайти рядок. |
-| C02. Це Павло з сусіднього двору. | Версія. У графі не видно прізвища й номера двору. Зіставити з підписом на продовженні. |
-| C03. Хрещений був братом матері. | Роль хрещеного цього не встановлює. Після ідентифікації порівняти записи про батьків обох осіб. |
+| C01. The column names Pavlo. | M01 supports a confident reading. M02 helps locate the line. |
+| C02. This is Pavlo from the neighboring household. | A hypothesis. Neither surname nor household number is visible. Compare the signature on the continuation page. |
+| C03. The godfather was the mother’s brother. | Serving as godfather does not establish that relationship. Once identified, compare records naming both people’s parents. |
 
-**👁 Перевірити вручну · HR-01.** У `review.csv` зареєструйте сумнів. У журналі дайте посилання на цілий кадр і збільшення. Питання — після «Павелъ» прізвище чи назва стану? Відповідь може змінити C02. Лише після відповіді людини допишіть дату, ім’я перевіряльника, читання, обґрунтування та внесені зміни. Повторне читання ШІ залиште як окрему спробу.
+**👁 Human review · HR-01.** Log the uncertainty in `review.csv`. Link the full image and the enlargement in the journal. Does the word after “Павелъ” give a surname or describe social status? The answer could change C02. After a human responds, append the date, reviewer’s name, reading, reasoning and changes made. Keep an AI rereading as a separate attempt.
 
-## Передача координатору й пауза
+## Handing off work and pausing
 
-Спершу звірте обидві назви місця, шифр, рік, ключ, URL, наявні файли, каталог, чергу й попередні огляди. Для наявного документа передайте точну прогалину в читанні. Якщо справи бракує, додайте до журналу заявку за зразком нижче. Кілька питань про одну книгу об’єднайте. Точну адресу не вгадуйте.
+First check both place names, the archival reference, year, key, URL, available files, catalog, queue and previous reviews. If the document is available, specify the exact gap in coverage. If it is missing, add a request to the journal using the template below. Group questions about the same register. Never guess an exact URL.
 
-```md
-Потреба <ключ> · <гілка, ID, питання, теза>
-Шукаємо <місце, роки, подія, акт, графа, очікувана ознака>
-Підстава <посилання на попередню знахідку й локатор>
-Архів <шифр або «Уточнити шифр»> · <сторінка опису> · <пряме посилання, якщо перевірене>
-Звірено <файли, реєстри, дублікати, доступ> · <що ще невідомо>
-Отримувач <координатор> · після отримання <хто читає, діапазон>
-```
+~~~md
+Request <key> · <branch, ID, question, claim>
+Seeking <place, years, event, entry, column, expected identifying detail>
+Basis <link to previous finding and exact location>
+Archive <reference or “Reference pending”> · <catalog page> · <verified direct URL if available>
+Checked <files, registers, duplicates, access> · <remaining unknowns>
+Recipient <coordinator> · once received <assigned reader and range>
+~~~
 
-Розрізняйте інвентаризацію, вибірку, перегляд граф і порядкове читання. Пишіть «У графі хрещених на PDF 12–14 прізвища не знайшли, PDF 13 частково обрізана». За таким оглядом доля людини залишається відкритою.
+Distinguish an inventory, a sample, a column scan and a line-by-line reading. Write “I found no instance of the surname in the godparents column on PDF pages 12–14. Page 13 was partly cropped.” The person’s fate remains an open question.
 
-Щогодини переглядайте, чи допомагає метод. Перед паузою перевірте нові зачіпки в суміжних гілках і запишіть останню прочитану позицію, наступну сторінку, відкладені питання й умову повернення. Збережіть відхилені версії та причини. Дозвіл на зміну дерева, показ приватних даних, оплату або листування узгоджуйте окремо.
+Reassess your method every hour. Before pausing, check new leads in related branches. Record the last position read, next page, deferred questions and conditions for resuming. Keep rejected hypotheses and the reasons for rejection. Obtain separate permission for tree changes, showing private data, payments or correspondence.
 
-### Звідки походить підхід
+### Acknowledgments
 
-Для цієї практики Heritage використано ідеї [genealogy-kit Андрія Поповича](https://github.com/AndriiPopovych/genealogy-kit), [аналізу зв’язків та інтерв’ю](https://github.com/mattprusak/autoresearch-genealogy), [обліку залежності джерел](https://github.com/DenisSergeevitch/ex-ussr-kinship-research) і [роботи з пресою та редактури «Містка»](https://github.com/mistok-wiki/chytalnia). Посилання для подальшого читання. Усі кроки вище можна виконати вручну.
+Heritage draws on [Andrii Popovych’s genealogy-kit](https://github.com/AndriiPopovych/genealogy-kit), [relationship analysis and interview preparation](https://github.com/mattprusak/autoresearch-genealogy), [tracking dependencies between sources](https://github.com/DenisSergeevitch/ex-ussr-kinship-research) and [Mistok’s newspaper research and editorial checks](https://github.com/mistok-wiki/chytalnia). These links offer further reading. You can perform every step above manually.

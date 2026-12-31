@@ -1,108 +1,108 @@
-# Чия донька Ярина? Реконструкція трьох поколінь
+# Whose daughter was Yaryna? Reconstructing three generations
 
-Ви починаєте з народження дитини в Зеленій Коралі й шукаєте батьків її матері. Підготуйте олівець або відкрийте чернетку журналу. Після кожного блоку запишіть рішення, перш ніж розгорнути розбір.
+Start with a child born in Zelena Koral and identify her maternal grandparents. Take a pencil or open a draft journal. Write down your decision after each exercise before expanding the worked answer.
 
-**Навчальна вигадка.** Усі люди, місця, дати, парафії, уривки та шифри створені для вправи. Тексти написано сучасною українською. Умовний архів Семи Ліхтарів позначено АСЛ. Наприклад, АСЛ ФР/7/К1 означає фонд ФР, опис 7, справу К1. Усі дати в одному григоріанському календарі, вік у повних роках. PDF рахуємо від першої сторінки. Не ставте ці справи в робочу чергу.
+**Fictional practice material.** All people, places, dates, parishes, excerpts and references were invented for this exercise. These are English renderings of fictional Ukrainian texts. ASL stands for the imaginary Archive of Seven Lanterns. For example, ASL FR/7/K1 means fonds FR, inventory 7, file K1. All dates use the Gregorian calendar. Ages are in completed years. PDF page numbers start at one. Keep these records out of your live queue.
 
-## 1. Від дитини до двох кандидаток
+## 1. From a child to two candidates
 
-**К1 · АСЛ ФР/7/К1 · парафія Срібної Брами · народження 1871 · PDF 24, арк. 17 зв., № 41.**
+**K1 · ASL FR/7/K1 · Silver Gate parish · births, 1871 · PDF page 24, folio 17 verso, entry 41.**
 
-> 3 травня народилася, 5 травня охрещена Лілея. Батьки з Зеленої Коралі, двір 32, бондар Мирон Веретіль та його дружина Ярина Северинівна. Хрещена Соломія Круговій.
+> Lileia, born 3 May, baptized 5 May. Parents of Zelena Koral, household 32, Myron Veretil, cooper, and his wife Yaryna Severynivna. Godmother Solomiia Kruhovii.
 
-**К2 · АСЛ ФР/7/К2 · та сама парафія · шлюби 1864 · PDF 9, арк. 4, № 6 і № 9.**
+**K2 · ASL FR/7/K2 · same parish · marriages, 1864 · PDF page 9, folio 4, entries 6 and 9.**
 
-> № 6 · 10 вересня. Мирон Веретіль, бондар із Зеленої Коралі, двір 32, та Ярина Северинівна Круговій, дівиця, 20 років, із Мідних Плес. Обшук 16.
+> No. 6 · 10 September. Myron Veretil, cooper of Zelena Koral, household 32, and Yaryna Severynivna Kruhovii, unmarried, aged 20, of Midni Plesa. Marriage inquiry 16.
 
-> № 9 · 22 жовтня. Остап Хмарокрил та Ярина Северинівна Круговій, дівиця, 19 років, із Мідних Плес. Обшук 19.
+> No. 9 · 22 October. Ostap Khmarokryl and Yaryna Severynivna Kruhovii, unmarried, aged 19, of Midni Plesa. Marriage inquiry 19.
 
-**Завдання.** Чиє дошлюбне прізвище можна відновити? Що, крім імені, відрізняє двох наречених? Чи вже можна записати Соломію сестрою матері?
+**Your task.** Whose maiden name can you recover? Which clues distinguish the two brides who share a name? Can you already identify Solomiia as the mother’s sister?
 
 <details>
-<summary>Розбір першого кроку</summary>
+<summary>First decision</summary>
 
-Позначте Лілею як ВТ-01, Мирона як ВТ-02, матір як ВТ-03. Яринам з К2 спершу дайте окремі позначення К2-6Я і К2-9Я. Для ВТ-03 сильніший збіг із К2-6Я за чоловіком, ремеслом, двором і селом. Круговій — дошлюбне прізвище обох наречених за К2. У К1 його біля матері немає. Зв’язок К1 з № 6 дуже ймовірний, але згодом перевірте безперервність шлюбу до 1871 року. К2-9Я залиште в окремій парі з Остапом. Для Соломії доведена лише роль хрещеної. Її прізвище дає зачіпку.
+Label Lileia VT-01, Myron VT-02 and the mother VT-03. Initially give the two brides separate labels K2-6Y and K2-9Y. The stronger match for VT-03 is K2-6Y because her husband, his occupation, household and village agree. K2 gives Kruhovii as the maiden name of both brides. K1 omits the mother’s surname. The link between K1 and entry 6 is highly likely. Check later whether the marriage continued through 1871. Keep K2-9Y paired separately with Ostap. Solomiia’s only established role here is godmother. Her surname offers a lead.
 
 </details>
 
-## 2. Два списки з несумісним віком
+## 2. Two lists with incompatible ages
 
-**С1 · АСЛ ДВ/3/С1 · Мідні Плеса · 4 квітня 1853 · PDF 13, арк. 8, двір 17.**
+**S1 · ASL DV/3/S1 · Midni Plesa · 4 April 1853 · PDF page 13, folio 8, household 17.**
 
-> Северин Круговій, мірошник. Дружина Горпина. Дочки Ярина 9, Соломія 4.
+> Severyn Kruhovii, miller. Wife Horpyna. Daughters Yaryna 9, Solomiia 4.
 
-**С2 · АСЛ ДВ/3/С2 · Мідні Плеса · 19 жовтня 1859 · PDF 28, арк. 21 зв., двір 44.**
+**S2 · ASL DV/3/S2 · Midni Plesa · 19 October 1859 · PDF page 28, folio 21 verso, household 44.**
 
-> Северин Круговій, мірошник. Дружина Горпина. Дочки Ярина 14, Соломія 10. Попередній № двору 17.
+> Severyn Kruhovii, miller. Wife Horpyna. Daughters Yaryna 14, Solomiia 10. Previous household number 17.
 
-**Завдання.** Обчисліть допустимі дати народження за обома списками й обома шлюбами. Яку Ярину можна було б помилково вибрати, якби зберігся лише С2?
+**Your task.** Calculate the possible birth dates from both lists and both marriages. Which Yaryna might you mistakenly select if only S2 survived?
 
 <details>
-<summary>Розрахунок до дня</summary>
+<summary>Calculate to the day</summary>
 
-Від дати запису відніміть повний вік. Це найпізніша дата народження. Для найранішої відніміть іще рік і додайте один день. Людині, народженій 4 квітня 1843, на дату С1 вже було б 10 років.
+Subtract the age in completed years from the record date. That gives the latest possible birth date. To get the earliest, subtract one more year and add one day. Someone born on 4 April 1843 would already be 10 on the date of S1.
 
-| Запис | Вік на дату | Можливе народження включно |
+| Record | Age on the specified date | Inclusive birth interval |
 |---|---|---|
-| С1 | 9 на 04.04.1853 | 05.04.1843–04.04.1844 |
-| С2 | 14 на 19.10.1859 | 20.10.1844–19.10.1845 |
-| К2 № 6 | 20 на 10.09.1864 | 11.09.1843–10.09.1844 |
-| К2 № 9 | 19 на 22.10.1864 | 23.10.1844–22.10.1845 |
+| S1 | 9 on 4 Apr 1853 | 5 Apr 1843 – 4 Apr 1844 |
+| S2 | 14 on 19 Oct 1859 | 20 Oct 1844 – 19 Oct 1845 |
+| K2 no. 6 | 20 on 10 Sep 1864 | 11 Sep 1843 – 10 Sep 1844 |
+| K2 no. 9 | 19 on 22 Oct 1864 | 23 Oct 1844 – 22 Oct 1845 |
 
-С1 разом із № 6 звужують інтервал до **11.09.1843–04.04.1844**. С2 разом із № 9 дають **23.10.1844–19.10.1845**. С1 і С2 не перетинаються. Не виводьте середнього року. Старий номер двору, ремесло, дружина й молодша дочка вказують на ту саму сім’ю. Можливі помилка у віці, помилкове читання цифри або заміна однієї дитини іншою. За одним С2 легко приписати цій родині наречену Остапа.
+S1 and entry 6 narrow the interval to **11 Sep 1843 – 4 Apr 1844**. S2 and entry 9 yield **23 Oct 1844 – 19 Oct 1845**. S1 and S2 have no overlap. Do not average the years. The previous household number, occupation, wife and younger daughter point to the same family. Possibilities include a mistaken age, a misread digit or a different child appearing under the same name. S2 alone could easily lead you to assign Ostap’s bride to this family.
 
 </details>
 
-## 3. Куди зникла метрика?
+## 3. Where did the birth record go?
 
-**П1 · АСЛ ПФ/2/П1 · розпорядження, PDF 3, арк. 2, п. 4.**
+**P1 · ASL PF/2/P1 · order, PDF page 3, folio 2, clause 4.**
 
-> Від 1 січня 1856 село Мідні Плеса передано з парафії Бурштинової Вежі до парафії Срібної Брами. Садиби лишаються на місці.
+> Effective 1 January 1856, the village of Midni Plesa passes from Amber Tower parish to Silver Gate parish. The homesteads remain in place.
 
-**О1 · АСЛ ФР/7/О1 · книга шлюбних обшуків Срібної Брами за 1864 рік, PDF 37 і 43, арк. 29 і 35.** Шлюбний обшук тут є перевіркою відомостей перед вінчанням.
+**O1 · ASL FR/7/O1 · Silver Gate marriage inquiry register for 1864, PDF pages 37 and 43, folios 29 and 35.** A marriage inquiry here refers to the parish’s verification of information before the wedding.
 
-> № 16 · 7 вересня. Батьки нареченої Ярини Круговій — мірошник Северин і Горпина, двір 44. Витяг про народження, Бурштинова Вежа, 1844, № 3.
+> No. 16 · 7 September. Parents of the bride Yaryna Kruhovii — Severyn, miller, and Horpyna, household 44. Birth extract, Amber Tower, 1844, no. 3.
 
-> № 19 · 18 жовтня. Батьки нареченої Ярини Круговій — пасічник Северин і Домна, двір 52. Витяг, Бурштинова Вежа, 1845, № 12.
+> No. 19 · 18 October. Parents of the bride Yaryna Kruhovii — Severyn, beekeeper, and Domna, household 52. Extract, Amber Tower, 1845, no. 12.
 
-**Завдання.** Виберіть парафію для пошуку обох народжень. Які дати є датами обшуку, які вінчання? Чи доведений переїзд?
+**Your task.** Choose the parish for both birth searches. Which dates refer to the inquiries and which to the weddings? Do we have evidence of a move?
 
 <details>
-<summary>Два маршрути від обшуку до книги</summary>
+<summary>Two paths from an inquiry to the register</summary>
 
-К2 № 6 → О1 № 16 → Бурштинова Вежа, 1844 № 3. К2 № 9 → О1 № 19 → Бурштинова Вежа, 1845 № 12. Зіставляйте посилання на обшук, матір, заняття батька та двір. Обшуки відбулися 7 вересня й 18 жовтня, шлюби 10 вересня й 22 жовтня. У С2 двір перенумеровано. П1 пояснює зміну парафії. Зміна місця проживання Ярини між шлюбом і народженням Лілеї можлива, але дати переселення немає.
+K2 no. 6 → O1 no. 16 → Amber Tower, 1844 no. 3. K2 no. 9 → O1 no. 19 → Amber Tower, 1845 no. 12. Compare the inquiry references, mothers, fathers’ occupations and households. The inquiries took place on 7 September and 18 October, the weddings on 10 September and 22 October. S2 records a household renumbering. P1 explains the parish change. Yaryna may have moved between her marriage and Lileia’s birth, but the records give no date for a move.
 
 </details>
 
-## 4. Перевірте, чи витримує висновок новий документ
+## 4. Test the conclusion against a new document
 
-**Н1 · АСЛ БВ/1/Н1 · Бурштинова Вежа, народження 1844–1845, PDF 6, арк. 3 і PDF 53, арк. 47 зв.**
+**N1 · ASL BV/1/N1 · Amber Tower, births 1844–1845, PDF page 6, folio 3 and PDF page 53, folio 47 verso.**
 
-> 1844 № 3 · Мідні Плеса. Народилася 18 січня, охрещена 20 січня Ярина. Батьки Северин Круговій, мірошник, і Горпина.
+> 1844 no. 3 · Midni Plesa. Yaryna, born 18 January, baptized 20 January. Parents Severyn Kruhovii, miller, and Horpyna.
 
-> 1845 № 12 · Мідні Плеса. Народилася 2 березня, охрещена 4 березня Ярина. Батьки Северин Круговій, пасічник, і Домна.
+> 1845 no. 12 · Midni Plesa. Yaryna, born 2 March, baptized 4 March. Parents Severyn Kruhovii, beekeeper, and Domna.
 
-**Завдання.** На скільки років помиляється С2 за основною версією? Які дві згадки про народження мають спільне походження? Доповніть реконструкцію власним рішенням.
+**Your task.** Under the leading hypothesis, how far off is the age in S2? Which two mentions of a birth share an origin? Complete your reconstruction with a decision.
 
 <details>
-<summary>Заповнена реконструкція й наступні запити</summary>
+<summary>Completed reconstruction and next searches</summary>
 
-| Група | Реконструкція | Підстава і межа висновку |
+| Group | Reconstruction | Evidence and limits |
 |---|---|---|
-| ВТ-А · перше покоління | ВТ-04 Северин Круговій, мірошник, і ВТ-05 Горпина | Н1 № 3 та О1 № 16 прямо називають батьків нареченої. Дошлюбне прізвище Горпини невідоме |
-| ВТ-А · друге покоління | ВТ-03 Ярина, народжена 18.01.1844, вінчана з ВТ-02 Мироном 10.09.1864 | Н1 № 3 → О1 № 16 → К2 № 6. Зіставлення з матір’ю у К1 дуже ймовірне |
-| ВТ-А · бічна гілка | ВТ-06 Соломія зі списків, можлива сестра Ярини та кандидатка на роль хрещеної у К1 | С1 і С2 називають двох дочок. Хрещена К1 має окреме позначення К1-Х до звірки |
-| ВТ-Б · інша родина | Пасічник Северин і Домна, їхня дочка Ярина, народжена 02.03.1845, дружина Остапа | Н1 № 12 → О1 № 19 → К2 № 9. Відхилено як наречену Мирона |
-| ВТ-А · третє покоління | ВТ-01 Лілея, народжена 03.05.1871, охрещена 05.05 | К1 № 41 прямо називає батьків. Прив’язка до діда й бабусі залежить від ланки К1 → К2 |
+| VT-A · first generation | VT-04 Severyn Kruhovii, miller, and VT-05 Horpyna | N1 no. 3 and O1 no. 16 name the parents. Horpyna’s maiden name is unknown |
+| VT-A · second generation | VT-03 Yaryna, born 18 Jan 1844, married VT-02 Myron on 10 Sep 1864 | N1 no. 3 → O1 no. 16 → K2 no. 6. A highly likely match to the mother in K1 |
+| VT-A · collateral branch | VT-06 Solomiia of the lists, possible sister of Yaryna and candidate godmother in K1 | S1 and S2 name two daughters. Keep the godmother in K1 under a separate label K1-G until checked |
+| VT-B · separate family | Severyn the beekeeper and Domna, their daughter Yaryna, born 2 Mar 1845, wife of Ostap | N1 no. 12 → O1 no. 19 → K2 no. 9. Ruled out as Myron’s bride |
+| VT-A · third generation | VT-01 Lileia, born 3 May 1871, baptized 5 May | K1 no. 41 names her parents. The link to her grandparents depends on K1 → K2 |
 
-На 19.10.1859 старшій Ярині було 15 років, у С2 зазначено 14. Залиште «14» в уривку. **👁 ВТ-П1** — звірити цифру в С2, двір 44, з іншими четвірками й п’ятірками писаря. За відсутності зображення перевірка відкрита. Рік народження з витягу в О1 та відповідний запис Н1 мають одне походження. Обшук окремо свідчить, який документ використали для конкретної нареченої.
+The older Yaryna was 15 on 19 October 1859. S2 gives 14. Preserve “14” in the quotation. **👁 VT-R1** — compare the digit in S2, household 44, with other fours and fives by the same hand. The review remains open without an image. The birth year cited in O1 and the corresponding entry in N1 share an origin. The inquiry separately establishes which document the parish used for that particular bride.
 
-| Черга | Пошуковий запит за умовним каталогом | Що вирішує |
+| Priority | Query in the fictional catalog | What it tests |
 |---|---|---|
-| 1 | `"Срібна Брама" "Зелена Кораль" шлюби смерті 1864–1871` | Перевірити від 11.09.1864 до 03.05.1871 смерть першої дружини або повторний шлюб Мирона. Прогалини записати по роках |
-| 2 | `"Бурштинова Вежа" "Мідні Плеса" народження 1848 1849 Круговій Соломія` | С1 дає 05.04.1848–04.04.1849, С2 дає 20.10.1848–19.10.1849. Почати з перетину 20.10.1848–04.04.1849. Потім звірити хрещену за підписом або додатковим записом |
-| 3 | `"Бурштинова Вежа" Круговій Горпина шлюби обшуки 1839–1844` | Шукати дошлюбне прізвище Горпини. Почати перед 18.01.1844, далі рухатися назад. 1839 — межа першої спроби, старші діти можливі |
+| 1 | `"Silver Gate" "Zelena Koral" marriages deaths 1864–1871` | Check 11 Sep 1864 through 3 May 1871 for the death of Myron’s first wife or a remarriage. Log gaps by year |
+| 2 | `"Amber Tower" "Midni Plesa" births 1848 1849 Kruhovii Solomiia` | S1 gives 5 Apr 1848 – 4 Apr 1849. S2 gives 20 Oct 1848 – 19 Oct 1849. Begin with the overlap, 20 Oct 1848 – 4 Apr 1849. Then check the godmother against a signature or another record |
+| 3 | `"Amber Tower" Kruhovii Horpyna marriages inquiries 1839–1844` | Seek Horpyna’s maiden name. Start just before 18 Jan 1844 and work backward. The year 1839 sets the first search boundary. Older children may exist |
 
-Для всіх трьох потреб шифр ще належить уточнити. Найдорожча помилка тут — зробити одного діда з двох Северинів. Тоді обидва набори дат залишаться правдоподібними, а спорідненість стане хибною.
+All three searches have the status “Reference pending” for their archival references. The costliest mistake here would be merging the two men named Severyn into a single grandfather. Both sets of dates would still look plausible, but the resulting family link would be wrong.
 
 </details>

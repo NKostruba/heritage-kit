@@ -167,13 +167,113 @@ footer{padding:16px 0}
 #number{white-space:pre-line}
 #profile{max-width:100%}
 #tree .node img{width:66px;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:62% 35%;filter:grayscale(1)}
+.archiveOnly,.brand .star{display:none}
+.themes{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid #fff8;border-radius:32px;font-size:13px;font-weight:650}
+.themes button{padding:9px 16px;border-radius:24px}
+.themes button[aria-pressed=true]{background:var(--pink);color:var(--ink)}
+.themes button:hover{text-decoration:underline;text-underline-offset:3px}
+#switch{position:relative;z-index:5}
+#switch.pinned .themes{position:fixed;bottom:15px;right:var(--pad);background:var(--ink);color:var(--white);box-shadow:0 4px 24px #10081830}
+#switch.pinned{min-height:44px}
+#timeline{padding-bottom:100px}
+#switch.pinned .themes{z-index:20}
+@media(max-width:850px){#people{padding-bottom:94px}#timeline{padding-bottom:110px}}
+@media(max-width:720px){
+header{flex-wrap:wrap}
+#switch{order:3;display:flex;justify-content:center;flex-basis:100%}
+.themes button{padding:7px 14px}
+.themes{font-size:12px;background:#390f2366}
+}
+@media(max-width:420px){a.topcta{font-size:12px;gap:6px;padding:9px}.brand{font-size:22px}}
+@media screen{
+[data-theme=archive] body{--paper:#f5f4ed;--ink:#1d211f;--red:#c53919;--line:#c3c4ba;--wine:#af3014;--blush:var(--paper);--pad:5.2vw;--pink:var(--red);max-width:1840px;margin:auto;background:var(--paper);color:var(--ink);font-weight:500}
+[data-theme=archive] :is(button,a,summary):focus-visible{outline:3px solid #3475cd}
+[data-theme=archive] main{padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);grid-template-areas:"head head" "intro image" "intro byline" "shelf shelf" "foot foot";gap:0 2.7vw;min-height:auto;overflow:visible}
+[data-theme=archive] header{grid-area:head;margin:0;padding:21px 0;border-bottom:1px solid var(--ink);margin-bottom:clamp(34px,4.2vw,80px)}
+[data-theme=archive] .brand{font:800 23px Type,sans-serif;letter-spacing:-.055em;gap:10px}
+[data-theme=archive] .brand svg{display:none}
+[data-theme=archive] .brand .star{display:block;color:var(--red);width:35px;height:35px}
+[data-theme=archive] .themes{background:var(--paper);border-color:var(--line);border-radius:5px}
+[data-theme=archive] .themes button{border-radius:3px}
+[data-theme=archive] .themes button[aria-pressed=true]{color:white;background:var(--ink)}
+[data-theme=archive] #switch.pinned .themes{background:var(--paper);color:var(--ink)}
+[data-theme=archive] .topcta,[data-theme=archive] .cta{font-size:14px;font-weight:700;border-radius:4px;color:#fff;border:0;background:var(--ink)}
+[data-theme=archive] .cta{padding:15px 20px;font-size:16px;background:var(--red);margin:0;gap:12px}
+[data-theme=archive] .cta:hover,[data-theme=archive] .topcta:hover{background:#713520}
+[data-theme=archive] #cover{grid-area:intro;margin:0;padding:0;min-height:0;justify-content:center}
+[data-theme=archive] .hero{margin:0;max-width:none}
+[data-theme=archive] .context{color:var(--red);font:700 13px/1.45 Consolas,monospace;text-transform:uppercase;letter-spacing:.08em}
+[data-theme=archive] .context:before{width:26px;border-width:2px}
+[data-theme=archive] .hero #name{font:700 clamp(54px,8.35vw,158px)/1.045 Type,sans-serif;letter-spacing:-.085em;margin:2.1vw 0 2.35vw -.045em;overflow-wrap:anywhere}
+[data-theme=archive] .hero #name.long{font-size:clamp(45px,5vw,97px)}
+[data-theme=archive] .hero #name:after{content:'.';color:var(--red)}
+[data-theme=archive] #lead{font:500 clamp(17px,1.35vw,23px)/1.58 Type,sans-serif;letter-spacing:normal;color:#494a44;max-width:39ch;margin:0 0 2.35vw}
+[data-theme=archive] .archiveOnly{display:inline-flex}
+[data-theme=archive] .toTree{font-size:15px;font-weight:700;border-bottom:1px solid;padding:4px 0}
+[data-theme=archive] .actions{display:flex;align-items:center;flex-wrap:wrap;gap:1.75vw}
+[data-theme=archive] footer{display:contents}
+[data-theme=archive] #coverArt{position:relative;inset:auto;grid-area:image;z-index:auto;background:#e6e3d8;align-self:stretch;min-height:clamp(350px,35.6vw,674px)}
+[data-theme=archive] #coverArt:after{display:none}
+[data-theme=archive] #coverArt img{width:100%;height:100%;object-position:55% 33%;filter:none;animation:none;transition:transform .6s}
+[data-theme=archive] #coverArt:hover img{transform:scale(1.035)}
+[data-theme=archive] #seal{width:100%;height:100%;right:0;color:var(--red);background:repeating-linear-gradient(45deg,transparent 0 12px,#1d211f09 12px 13px)}
+[data-theme=archive] #seal svg{height:88%;width:88%;opacity:.12}
+[data-theme=archive] #monogram{font:650 clamp(60px,10vw,190px) Type,sans-serif;letter-spacing:-.08em;color:var(--ink);text-shadow:none}
+[data-theme=archive] .imageCaption{grid-area:byline;align-items:center;min-height:54px;padding-top:12px;gap:8px;font-size:14px;font-weight:700;padding-right:98px}
+[data-theme=archive] #turns{grid-area:byline;align-self:center;justify-self:end;padding-top:12px;gap:6px}
+[data-theme=archive] .round{border-color:var(--line);height:38px;width:38px}
+[data-theme=archive] .round:hover{border-color:var(--red);color:var(--red)}
+[data-theme=archive] .round svg{width:19px}
+[data-theme=archive] #chapters{grid-area:shelf;margin-top:3vw;padding:25px 0;border-block:1px solid;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}
+[data-theme=archive] #chapters a{color:var(--ink);opacity:1;align-items:center;font-size:clamp(16px,1.5vw,26px);font-weight:700;letter-spacing:-.04em;gap:1.5vw}
+[data-theme=archive] #chapters a+a{padding-left:2vw;border-left:1px solid var(--line)}
+[data-theme=archive] #chapters a:before,[data-theme=archive] #chapters .book{display:none}
+[data-theme=archive] #chapters a:after{content:'↗';margin-left:auto;font-size:22px;font-weight:500}
+[data-theme=archive] #chapters svg{width:clamp(30px,3vw,54px);color:var(--red)}
+[data-theme=archive] #chapters a:hover,[data-theme=archive] .toTree:hover,[data-theme=archive] .end a:hover{color:var(--red)}
+[data-theme=archive] .meta{grid-area:foot;font:500 12px/1.4 Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;padding:22px 0 28px;color:#53544e}
+[data-theme=archive] #number{font:inherit;color:inherit}
+[data-theme=archive] .light{background:#e8e7df}
+[data-theme=archive] #timeline{background:var(--paper)}
+[data-theme=archive] :is(h2,.initials,.node,.focus,.date,.entry>p){font-family:Type,sans-serif;letter-spacing:-.045em;font-weight:700}
+[data-theme=archive] h2{font-size:clamp(39px,4.8vw,95px);line-height:1.08}
+[data-theme=archive] .node,[data-theme=archive] .focus{font-size:clamp(19px,1.6vw,30px)}
+[data-theme=archive] .entry>p{font-size:clamp(21px,1.8vw,33px);line-height:1.26}
+[data-theme=archive] .focus{border-radius:3px}
+[data-theme=archive] .stem{background:var(--red)}
+@media(max-width:980px){
+[data-theme=archive] .cta{font-size:14px;padding:12px}
+[data-theme=archive] .hero #name{font-size:7.8vw}
+}
+@media(max-width:720px){
+[data-theme=archive] main{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "intro" "image" "byline" "shelf" "foot"}
+[data-theme=archive] header{margin-bottom:25px;padding:16px 0;gap:12px}
+[data-theme=archive] .brand{font-size:20px;gap:6px}
+[data-theme=archive] .brand .star{width:27px;height:27px}
+[data-theme=archive] .topcta{font-size:12px}
+[data-theme=archive] .hero #name{font-size:clamp(52px,13vw,80px);margin:16px 0 16px -.04em}
+[data-theme=archive] .hero #name span{display:inline}
+[data-theme=archive] .hero #name.long{font-size:42px}
+[data-theme=archive] #lead{margin-bottom:20px}
+[data-theme=archive] .actions{gap:16px;margin-bottom:24px}
+[data-theme=archive] .toTree{font-size:14px}
+[data-theme=archive] #coverArt{min-height:0;aspect-ratio:1.38;width:100%}
+[data-theme=archive] #monogram{font-size:20vw}
+[data-theme=archive] #turns{display:flex}
+[data-theme=archive] #chapters{margin-top:22px;gap:0;padding:0;grid-template-columns:1fr}
+[data-theme=archive] #chapters a{padding:12px 0;gap:14px}
+[data-theme=archive] #chapters a+a{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+[data-theme=archive] .meta{font-size:10px}
+}}
+@media print{#switch,.archiveOnly{display:none!important}}
 </style>
 <body>
 <main id="portrait">
 <div id="coverArt" class="cover" aria-hidden="true">
 <div id="seal"><svg viewBox="0 0 42 42" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M21 1 32 12 12 32 1 21 21 1ZM21 41 10 30 30 10 41 21 21 41ZM21 7 35 21 21 35 7 21Z"/><path d="m3 3 36 36m0-36L3 39"/><path fill="currentColor" d="m21 16 5 5-5 5-5-5Z"/></svg><span id="monogram" class="book"></span></div>
 </div>
-<header><a class="brand book" href="#portrait"><svg viewBox="0 0 42 42" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M21 1 32 12 12 32 1 21 21 1ZM21 41 10 30 30 10 41 21 21 41ZM21 7 35 21 21 35 7 21Z"/><path d="m3 3 36 36m0-36L3 39"/><path fill="currentColor" d="m21 16 5 5-5 5-5-5Z"/></svg>Heritage Kit</a>
+<header><a class="brand book" href="#portrait"><svg viewBox="0 0 42 42" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M21 1 32 12 12 32 1 21 21 1ZM21 41 10 30 30 10 41 21 21 41ZM21 7 35 21 21 35 7 21Z"/><path d="m3 3 36 36m0-36L3 39"/><path fill="currentColor" d="m21 16 5 5-5 5-5-5Z"/></svg><svg class="star" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true"><path d="M20 2v36" transform="rotate(0 20 20)"/><path d="M20 2v36" transform="rotate(30 20 20)"/><path d="M20 2v36" transform="rotate(60 20 20)"/><path d="M20 2v36" transform="rotate(90 20 20)"/><path d="M20 2v36" transform="rotate(120 20 20)"/><path d="M20 2v36" transform="rotate(150 20 20)"/></svg>Heritage Kit</a>
+<div id="switch"><div class="themes" role="group" aria-label="Оформлення альбому"><button data-choose-theme="archive">Архів</button><button data-choose-theme="generations">Покоління</button></div></div>
 <a class="topcta" id="find" href="#people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>Знайти людину</a></header>
 <section id="cover">
 <div class="hero">
@@ -181,22 +281,23 @@ footer{padding:16px 0}
 <div id="profile">
 <h1 id="name" aria-live="polite" tabindex="-1"></h1>
 <blockquote id="lead"></blockquote>
-<a id="read" class="cta" href="#timeline"><svg width="21" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M12 4Q6 1 1 3v14q5-2 11 1 6-3 11-1V3Q18 1 12 4v14Z"/></svg>До хронології</a>
+<div class="actions"><a id="read" class="cta" href="#timeline"><svg width="21" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M12 4Q6 1 1 3v14q5-2 11 1 6-3 11-1V3Q18 1 12 4v14Z"/></svg>До хронології</a><a href="#people" class="archiveOnly toTree">Родинне дерево</a></div>
 </div>
 <h2 id="blank" hidden>До альбому ще не додано людей.</h2>
 </div>
 </section>
 <footer>
 <nav id="chapters" aria-label="Розділи">
-<a class="active" href="#portrait"><span class="book">01</span>Портрет</a>
-<a href="#people"><span class="book">02</span>Родина</a>
-<a href="#timeline"><span class="book">03</span>Хронологія</a>
+<a class="active" href="#portrait"><span class="book">01</span><svg class="archiveOnly" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="32" height="34"/><circle cx="20" cy="15" r="6"/><path d="M10 32a10 10 0 0 1 20 0"/></svg>Портрет</a>
+<a href="#people"><span class="book">02</span><svg class="archiveOnly" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="20" cy="7" r="5"/><path d="M20 12v16M7 28V19H33V28"/><circle cx="7" cy="33" r="5"/><circle cx="20" cy="33" r="5"/><circle cx="33" cy="33" r="5"/></svg>Родина</a>
+<a href="#timeline"><span class="book">03</span><svg class="archiveOnly" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3v34m9-30h20M16 20h15M16 33h20"/><circle cx="7" cy="7" r="3" fill="currentColor"/><circle cx="7" cy="20" r="3" fill="currentColor"/><circle cx="7" cy="33" r="3" fill="currentColor"/></svg>Хронологія</a>
 </nav>
+<div class="imageCaption archiveOnly" id="imageCaption"></div>
 <div class="turns" id="turns">
 <button class="round back" id="prev" aria-label="Попередня особа"><svg width="25" height="14" viewBox="0 0 25 14" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M0 7h23m-6-6 6 6-6 6"/></svg></button>
 <button class="round" id="next" aria-label="Наступна особа"><svg width="25" height="14" viewBox="0 0 25 14" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M0 7h23m-6-6 6 6-6 6"/></svg></button>
 </div>
-<div class="meta"><span id="number"></span><span id="demo">Покоління · Вигаданий приклад</span><span id="private">Покоління · Приватний альбом</span></div>
+<div class="meta"><span id="number"></span><span id="demo">Вигаданий приклад</span><span id="private">Приватний альбом</span></div>
 </footer>
 </main>
 <div id="card">
@@ -239,6 +340,27 @@ footer{padding:16px 0}
 <script>
 "use strict";
 const data = __DATA__;
+const themeControls=document.querySelectorAll("[data-choose-theme]");
+function setTheme(theme,restore=false){
+  const sections=["timeline","people","portrait"].map(id=>document.getElementById(id));
+  const section=restore && sections.find(s=>!s.closest("[hidden]") && s.getBoundingClientRect().top<=innerHeight*.35);
+  const oldTop=section && section.getBoundingClientRect().top;
+  document.documentElement.dataset.theme=theme;
+  for(const button of themeControls)button.setAttribute("aria-pressed",String(button.dataset.chooseTheme===theme));
+  if(section && section.id!=="portrait"){
+    window.scrollBy({top:section.getBoundingClientRect().top-oldTop,behavior:"instant"});
+  }
+}
+const preview=new URLSearchParams(location.search).get("theme");
+setTheme(["archive","generations"].includes(preview)?preview:(data.theme==="generations"?"generations":"archive"));
+for(const button of themeControls)button.addEventListener("click",()=>setTheme(button.dataset.chooseTheme,true));
+const picker=document.getElementById("switch");
+function pin(){
+  picker.classList.toggle("pinned",document.querySelector("header").getBoundingClientRect().bottom<0);
+}
+addEventListener("scroll",pin,{passive:true});
+addEventListener("resize",pin);
+pin();
 const $=id=>document.getElementById(id);
 function el(tag,text="",cls=""){
   const n=document.createElement(tag); n.textContent=text; n.className=cls; return n;
@@ -295,6 +417,7 @@ function portrait(){
   }
   $("monogram").textContent=initials(current);
   $("subject").textContent=current.name;
+  $("imageCaption").textContent=photo ? (current.id==="P1" ? current.name : $("title").textContent)+" · Ілюстрація ШІ" : current.name;
   $("name").classList.toggle("long",Array.from(current.name).length>19 || current.name.trim().split(/\s+/).some(part=>Array.from(part).length>8));
   const lead=(events.get(current.id)||[]).find(e=>e.status==="підтверджено" && e.date && !e.kind && e.text.length<=115);
   $("lead").textContent=lead?.text || (current.bio && current.bio.length<=115 ? current.bio : "");

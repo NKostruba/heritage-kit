@@ -72,3 +72,5 @@ Finish with a brief, plain-language answer about the original story. Link to the
 Consult CHECKS.md, LINKS.md and COVERAGE.md as needed. Trace mentions with checks.py trace before corrections. Compare alternate paths using links.py impact before prioritizing branches. Check repeat readings with coverage_log.py. Before display review visible fields, compare the HTML with checks.py album and check permissions separately. Never let a diagnostic change evidence status automatically.
 
 Before upgrading read UPGRADE.md. Consult RELATIONSHIPS.md for typed roles and working claims, PROVENANCE.md for source and publication checks, and EXCERPTS.md before showing any image.
+
+Offer to preview Archive and Generations using the theme switch in demo.html. Ask which theme should open first when presenting an album. Use Archive by default. For Generations run python -B -X utf8 kit.py show --theme generations instead of the default show command. Verify the final album in both themes.

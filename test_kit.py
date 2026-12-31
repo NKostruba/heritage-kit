@@ -272,6 +272,29 @@ class Tests(unittest.TestCase):
         result=dict(checks.quotes(root,d))
         self.assertEqual([result[k] for k in ('M1','M2','M3')],['CHECK','RANGE','SKIP'])
 
+    def test_album_themes(self):
+        import checks, provenance, json
+        root=self.root
+        for theme in kit.THEMES:
+            kit.show(root,theme)
+            page=(root/provenance.ALBUM).read_text(encoding='utf8')
+            self.assertIn('"theme": "'+theme+'"',page)
+            self.assertNotIn('data:image/jpeg;base64,',page)
+            self.assertTrue(checks.album_current(root))
+            path=provenance.private(root,'album')
+            meta=json.loads(path.read_text(encoding='utf8'))
+            self.assertEqual(meta['theme'],theme)
+            meta['theme']='generations' if theme=='archive' else 'archive'
+            path.write_text(json.dumps(meta),encoding='utf8')
+            self.assertFalse(checks.album_current(root))
+        kit.show(root)
+        self.assertEqual(kit.album_html(root),kit.album_html(root,'archive'))
+        before=(root/provenance.ALBUM).read_bytes()
+        with self.assertRaises(ValueError):
+            kit.show(root,'invalid')
+        self.assertEqual(before,(root/provenance.ALBUM).read_bytes())
+        self.assertTrue(checks.album_current(root))
+
     def test_album_check(self):
         import checks
         root=self.root.parent/'Demo'

@@ -31,7 +31,7 @@ TABLES = {
     'assignments': 'branch owner key scope status resume',
 }
 ASSETS = ['orysia.jpg', 'family.jpg', 'letter.jpg', 'sans.woff2', 'sans-uk.woff2', 'serif.woff2', 'serif-uk.woff2', 'manrope-LICENSE.txt', 'cormorant-garamond-LICENSE.txt']
-FILES = ["assets/"+n for n in ASSETS] + ['provenance.py', 'PROVENANCE.md', 'test_provenance.py', 'upgrade.py', 'UPGRADE.md', 'test_upgrade.py', 'excerpts.py', 'EXCERPTS.md', 'test_excerpts.py', 'RELATIONSHIPS.md'] + ['checks.py', 'links.py', 'coverage_log.py', 'CHECKS.md', 'LINKS.md', 'COVERAGE.md'] + ['FIRST-CASE.md', 'SEARCH.md', 'ROLES.md', 'READING.md', 'CONTINUE.md'] + ['PRACTICE.md', 'FIELDWORK.md', 'STORIES.md', 'OPERATIONS.md', 'practice.py'] + ['LICENSE','kit.py','fetch.py','view.html','README.md','METHOD.md','AGENTS.md','CLAUDE.md','WORKFLOW.md','test_kit.py','team.py','TEAM.md','demo.html','START.html',
+FILES = ["KIT-VERSION.txt"] + ["assets/"+n for n in ASSETS] + ['provenance.py', 'PROVENANCE.md', 'test_provenance.py', 'upgrade.py', 'UPGRADE.md', 'test_upgrade.py', 'excerpts.py', 'EXCERPTS.md', 'test_excerpts.py', 'RELATIONSHIPS.md'] + ['checks.py', 'links.py', 'coverage_log.py', 'CHECKS.md', 'LINKS.md', 'COVERAGE.md'] + ['FIRST-CASE.md', 'SEARCH.md', 'ROLES.md', 'READING.md', 'CONTINUE.md'] + ['PRACTICE.md', 'FIELDWORK.md', 'STORIES.md', 'OPERATIONS.md', 'practice.py'] + ['LICENSE','kit.py','fetch.py','view.html','README.md','METHOD.md','AGENTS.md','CLAUDE.md','WORKFLOW.md','test_kit.py','team.py','TEAM.md','demo.html','START.html',
          '.agents/skills/heritage-start/SKILL.md','.agents/skills/heritage-start/agents/openai.yaml',
          '.claude/skills/heritage-start/SKILL.md']
 ROLES = ['coordinator','downloader','family','reviewer','presenter']
@@ -256,7 +256,12 @@ def album_assets(demo):
     return result
 
 
-def album_html(root):
+THEMES = ('archive', 'generations')
+
+
+def album_html(root, theme='archive'):
+    if theme not in THEMES:
+        raise ValueError('Unknown album theme')
     d=audit(root)
     people={r['id']:dict(id=r['id'],name=r['name'],bio=r['bio'],parents=[])
             for r in d['people'] if r['show']=='yes'}
@@ -279,20 +284,21 @@ def album_html(root):
         events.append(event)
     obj=dict(title='Family Memories',demo=(root/'.heritage').read_text(encoding='utf8')=='demo',
              people=list(people.values()),events=events)
+    obj['theme']=theme
     obj['assets']=album_assets(obj['demo'])
     html=(ROOT/'view.html').read_text(encoding='utf8').replace('__DATA__',json.dumps(obj,ensure_ascii=False).replace('<',r'\u003c'))
     return html
 
-def show(root):
+def show(root, theme='archive'):
     import provenance
     check_language(root)
     provenance.assert_trusted_if_known(root)
-    html=album_html(root)
+    html=album_html(root, theme)
     dest=root/'11_Publications/album.html'
     with NamedTemporaryFile(dir=dest.parent,delete=False,mode='w',encoding='utf8',newline='\n') as f:
         f.write(html)
     Path(f.name).replace(dest)
-    provenance.record_album(root)
+    provenance.record_album(root, theme)
     print(dest)
 
 def main():
@@ -304,7 +310,8 @@ def main():
     new.add_argument('--demo',action='store_true')
     commands.add_parser('branch').add_argument('key')
     commands.add_parser('audit')
-    commands.add_parser('show')
+    commands.add_parser('show').add_argument('--theme', choices=THEMES, default='archive',
+                                       help='Opening theme (default: archive)')
     get=commands.add_parser('fetch')
     get.add_argument('key')
     get.add_argument('host')
@@ -327,7 +334,7 @@ def main():
     if args.cmd=='branch':
         branch(root,args.key)
     elif args.cmd=='show':
-        show(root)
+        show(root, args.theme)
     elif args.cmd=='audit':
         audit(root)
     else:

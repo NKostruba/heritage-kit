@@ -26,6 +26,12 @@ class UpgradeTests(unittest.TestCase):
         (self.src/'kit.py').write_bytes(b'local edits')
         (self.src/'12_Tools/local.py').write_bytes(b'custom')
 
+    def test_new_release_not_treated_as_17(self):
+        kit.init(self.dst,False)
+        self.assertEqual((self.dst/'KIT-VERSION.txt').read_text().strip(),'1.8.0')
+        with self.assertRaisesRegex(ValueError,'KIT-VERSION'):
+            upgrade.migrate(self.dst,self.dst.with_name('Twice'))
+
     def test_roundtrip(self):
         before = upgrade.inventory(self.src)
         upgrade.migrate(self.src, self.dst)
@@ -109,6 +115,65 @@ class UpgradeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             upgrade.migrate(src, self.dst, True)
         self.assertFalse(self.dst.exists())
+
+    def make17(self, prior=False):
+        root = self.src.with_name('Family17')
+        previous = self.make16(prior=True) if prior else None
+        with patch.object(kit, 'FILES', sorted(upgrade.V17)):
+            if prior:
+                upgrade.migrate(previous, root, True)
+            else:
+                kit.init(root, False)
+        return root
+
+    def test_17_workspace_preserves_assets_and_local_edits(self):
+        src = self.make17()
+        (src/'view.html').write_bytes(b'local 1.7 template')
+        (src/'assets/private.jpg').write_bytes(b'private')
+        (src/'04_Photos/originals/family.jpg').write_bytes(b'family')
+        before = upgrade.inventory(src)
+        upgrade.migrate(src, self.dst)
+        self.assertFalse(self.dst.exists())
+        sha = upgrade.migrate(src, self.dst, True)
+        self.assertEqual(sha, upgrade.verify(self.dst))
+        self.assertEqual(before, upgrade.inventory(src))
+        self.assertTrue((self.dst/upgrade.MANIFEST17).is_file())
+        for name in upgrade.ASSETS17 | {'view.html'}:
+            self.assertEqual((self.dst/upgrade.ARCHIVE17/(name+'.bak')).read_bytes(),
+                             (src/name).read_bytes())
+        for name in ('assets/private.jpg', '04_Photos/originals/family.jpg'):
+            self.assertEqual((self.dst/name).read_bytes(), (src/name).read_bytes())
+        for name in kit.FILES:
+            self.assertEqual((self.dst/name).read_bytes(), (kit.ROOT/name).read_bytes())
+
+    def test_17_rejects_replaced_images_and_partial_assets(self):
+        src = self.make17()
+        for name in upgrade.DEMO17:
+            photo = src/name
+            original = photo.read_bytes()
+            photo.write_bytes(b'private photo')
+            for apply in (False, True):
+                with self.assertRaisesRegex(ValueError, name):
+                    upgrade.migrate(src, self.dst, apply)
+            self.assertEqual(photo.read_bytes(), b'private photo')
+            photo.write_bytes(original)
+        (src/'assets/sans.woff2').unlink()
+        with self.assertRaises(ValueError):
+            upgrade.migrate(src, self.dst, True)
+        self.assertFalse(self.dst.exists())
+
+    def test_17_preserves_chain_and_rejects_corruption(self):
+        src = self.make17(prior=True)
+        journal = '03_Families/lantern/journal.md'
+        (src/journal).write_bytes(b'work after multiple upgrades')
+        upgrade.migrate(src, self.dst, True)
+        self.assertTrue(upgrade.verify(self.dst))
+        for name in (journal, upgrade.MANIFEST, upgrade.MANIFEST16,
+                     upgrade.ARCHIVE+'/kit.py.bak', upgrade.ARCHIVE16+'/upgrade.py.bak'):
+            self.assertEqual((src/name).read_bytes(), (self.dst/name).read_bytes())
+        (src/upgrade.ARCHIVE16/'upgrade.py.bak').write_bytes(b'corrupted')
+        with self.assertRaises(ValueError):
+            upgrade.migrate(src, self.dst.with_name('Another'), True)
 
     def test_conflicts(self):
         other = self.dst.with_name('Existing')

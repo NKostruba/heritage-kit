@@ -3,69 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#390f23">
-<title>Generations • Heritage Kit</title>
-<style>
-@font-face{font-family:Type;src:url('assets/sans.woff2');font-weight:200 800;font-display:swap}
-@font-face{font-family:Type;src:url('assets/sans-uk.woff2');font-weight:200 800;font-display:swap;unicode-range:U+0400-052F,U+2116}
-@font-face{font-family:Book;src:url('assets/serif.woff2');font-weight:300 700;font-display:swap}
-@font-face{font-family:Book;src:url('assets/serif-uk.woff2');font-weight:300 700;font-display:swap;unicode-range:U+0400-052F,U+2116}
-:root{--ink:#390f23;--wine:#601b35;--pink:#ffd6da;--blush:#f5e1e2;--white:#fff9f7;--pad:clamp(24px,5vw,120px)}
-*{box-sizing:border-box}
-body{margin:0;color:var(--white);background:var(--ink);font:500 16px/1.58 Type,sans-serif}
-main{position:relative;isolation:isolate;min-height:100svh;display:flex;flex-direction:column;overflow:clip}
-button,a{font:inherit;color:inherit;text-decoration:none;padding:0;border:0;background:none;cursor:pointer}
-button{line-height:1.35}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:5px}
-svg{display:block;flex-shrink:0}
-h1,h2,p,blockquote{margin:0}
-h1,h2,blockquote,.book{font:500 1em/1 Book,Georgia,serif;letter-spacing:-.043em}
-.cover{position:absolute;inset:0;z-index:-1;background:var(--ink);overflow:hidden}
-.cover img{position:absolute;right:0;width:84%;height:100%;object-fit:cover;object-position:54% 8%;filter:grayscale(100%) sepia(.1) contrast(1.05);animation:develop 1.65s ease-out both}
-.cover:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#350e21 0%,#350e21 16%,#390f23dd 29%,#42122c73 48%,#38102111 67%,#26091629 100%),linear-gradient(0deg,#210915eb 0%,#21091529 25%,transparent 55%,#14060c8f 100%)}
-@keyframes develop{from{transform:scale(1.055);opacity:.25}to{transform:none;opacity:1}}
-@keyframes turn{from{opacity:0;transform:translateX(1.2rem)}to{opacity:1;transform:none}}
-header,footer,.row,.brand,.languages,.progress,.turns,.profilelink{display:flex;align-items:center}
-header,footer{margin:0 var(--pad);justify-content:space-between;gap:14px}
-header{padding:clamp(19px,3.8vh,44px) 0}
-.brand{font-size:clamp(28px,2.4vw,47px);gap:12px;white-space:nowrap;line-height:1.2;font-weight:600}
-.brand svg{height:1.12em;width:1.12em;color:var(--pink)}
-.row{gap:clamp(18px,3vw,54px)}
-.languages{gap:10px;font-size:13px;font-weight:700}
-.languages button{padding:7px 0;opacity:.72}
-.languages button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px}
-.languages i{height:12px;border-left:1px solid;opacity:.5}
-.topcta{border:1px solid #fff9;padding:12px 23px;border-radius:99px;font-size:14px;font-weight:650;transition:background .25s,color .25s}
-.topcta:hover,.round:hover,.round:focus-visible{background:var(--white);color:var(--ink)}
-.stage{flex:1;display:grid;align-items:center;padding:clamp(25px,5vh,85px) var(--pad);animation:turn .6s both}
-.hero{margin-left:3.3vw;width:fit-content}
-.context{font-size:clamp(14px,1.14vw,20px);color:var(--pink);display:flex;align-items:center;gap:14px}
-.context:before{content:'';width:38px;border-top:1px solid}
-.hero h1{font-size:clamp(104px,min(11.9vw,19svh),236px);line-height:.948;letter-spacing:-.055em;margin:.12em 0 .17em -.035em;font-weight:500}
-.hero blockquote{font-size:clamp(25px,2.55vw,52px);font-weight:500;line-height:1.2;letter-spacing:-.025em}
-.cta{margin-top:clamp(24px,4.6vh,60px);padding:17px 27px;background:var(--pink);color:var(--ink);font-size:15px;display:inline-flex;gap:18px;align-items:center;border-radius:99px;font-weight:750;transition:background .25s,transform .25s}
-.cta:hover{background:white;transform:translateY(-2px)}
-.profilelink{position:absolute;bottom:clamp(152px,18vh,210px);right:var(--pad);gap:12px;font-size:14px;text-shadow:0 1px 5px #180611}
-.profilelink span{background:#30091eb3;border:1px solid #fff9;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:21px;transition:transform .35s}
-.profilelink:hover span{transform:rotate(90deg)}
-footer{border-top:1px solid #ffefee5e;flex-wrap:wrap;padding:21px 0 22px}
-nav{display:flex;gap:clamp(18px,3.3vw,75px)}
-nav button{display:flex;align-items:baseline;gap:10px;font-size:clamp(14px,1.05vw,19px);font-weight:600;opacity:.75;transition:opacity .2s}
-nav button.active,nav button:hover{opacity:1;color:var(--pink)}
-nav button.active:before{content:'';width:8px;height:8px;align-self:center;background:currentColor;transform:rotate(45deg)}
-nav .book{font-size:1.42em;font-variant-numeric:lining-nums}
-.turns{gap:10px}
-.round{width:46px;height:46px;display:grid;place-items:center;border:1px solid #fffb;border-radius:50%;transition:background .25s,color .25s}
-.back svg{transform:rotate(180deg)}
-.meta{font-size:12px;display:flex;align-items:center;justify-content:space-between;flex-basis:100%;opacity:.84}
-.meta a:hover,.link:hover{text-decoration:underline;text-underline-offset:4px}
-.light{background:var(--blush);color:var(--ink)}
-.light .topcta,.light .round,.light footer{border-color:#390f2355}
-.light .brand svg,.light nav button.active,.light nav button:hover,.light .context{color:var(--wine)}
-.light .topcta:hover,.light .round:hover{color:var(--white);background:var(--ink)}
-.page h1{font-size:clamp(58px,6.6vw,144px);line-height:1}
-.page>p{margin-top:16px}
-.tree{text-align:center}
+<meta name="theme-color" content="#f5f4ed">
+<title>Living Archive · Heritage Kit</title>
+<style>.tree{text-align:center}
 .nodes{display:grid;grid-template-columns:1fr 1fr;width:min(760px,100%);margin:0 auto}
 .node{display:grid;justify-items:center;gap:4px;position:relative}
 .node .book{font-size:clamp(25px,2.6vw,46px);margin-top:5px;font-weight:600}
@@ -95,11 +35,6 @@ summary .book{font-size:32px;font-weight:600}
 .entry blockquote{font-size:clamp(28px,2.5vw,52px);line-height:1.12}
 .entry p{font-size:15px}
 .link{display:inline-flex;align-items:center;gap:12px;font-weight:700;margin-top:22px}
-.get{background:radial-gradient(ellipse at 70% 80%,#601b35,var(--ink))}
-.guide{border-left:1px solid #ffffff50;padding-left:4vw}
-.guide li{margin:20px 0}
-.guide ol{padding-left:22px}
-code{font-size:14px;background:#ffffff16;padding:2px 6px;overflow-wrap:anywhere}
 dialog{background:var(--blush);border:0;color:var(--ink);margin:0 0 0 auto;padding:0;width:min(540px,100%);max-width:none;min-height:100dvh;max-height:100dvh}
 dialog[open]{animation:turn .4s both}
 dialog::backdrop{background:#210717a8}
@@ -111,86 +46,74 @@ dialog .close{position:absolute;right:20px;top:20px;border-radius:50%;height:44p
 .kin{width:100%;display:flex;justify-content:space-between;gap:12px;border-top:1px solid #390f2344;padding:16px 0;text-align:left}
 .kin:hover{text-decoration:underline}
 .mini{width:100%;display:block;object-fit:cover;aspect-ratio:1.95;object-position:center 35%;filter:grayscale(1)}
-@media(max-width:850px){
-.hero{margin-left:0}.hero h1{font-size:clamp(93px,14vw,134px)}.profilelink{bottom:165px}.spread{grid-template-columns:1fr;gap:32px}.guide{border:0;padding:0}.stage{padding-block:26px}nav{gap:22px}nav .book{display:none}
-}
-@media(max-width:640px){
-:root{--pad:20px}
-header{padding:18px 0;gap:8px}.brand{font-size:24px;gap:7px}.topcta{display:none}.languages{gap:8px}
-.cover img{width:100%;height:76%;object-position:59% 34%}
-.cover:after{background:linear-gradient(0deg,var(--ink) 0%,var(--ink) 24%,#390f23cd 39%,#390f2340 62%,#390f230e 79%,#17071090)}
-.stage{display:block;padding:18px var(--pad) 28px}
-.home .stage{display:flex;align-items:flex-end;min-height:560px;padding-top:max(205px,27svh)}
-.hero h1{font-size:clamp(78px,21vw,110px);margin:.15em 0 .16em}
-.hero blockquote{font-size:clamp(22px,6.15vw,32px)}
-.context{font-size:13px;gap:10px}.context:before{width:24px}
-.cta{padding:13px 20px;font-size:14px;gap:12px;margin-top:22px}
-.profilelink{position:static;display:inline-flex;margin:0 0 0 12px;font-size:13px;gap:6px}
-.profilelink span{display:none}
-footer{padding:14px 0 16px;gap:14px}
-nav{width:100%;display:grid;grid-template-columns:repeat(4,auto);gap:8px}
-nav button{font-size:clamp(11px,3.35vw,13px);justify-content:center;min-height:36px}
-nav button.active:before{display:none}nav button.active{text-decoration:underline;text-underline-offset:6px}
-.turns{display:none}
-.meta{font-size:11px;gap:10px}
-.page h1{font-size:47px}
-.node .book{font-size:24px;max-width:8ch}.node small{font-size:11px}.fork:after{height:calc(2.5vh + 87px + clamp(35px,4.5vh,59px))}
-summary .book{font-size:26px}summary{gap:10px}
-.spread p{font-size:15px}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.hero h1{font-size:clamp(72px,min(8.65vw,15svh),190px);line-height:.96;letter-spacing:-.061em;margin:.22em 0 .23em}
-.hero h1 em{font-weight:500;font-style:normal;color:var(--pink)}
-.hero .about{font-size:clamp(16px,1.22vw,22px);max-width:39ch;color:#fff4f3;line-height:1.55;text-wrap:pretty}
-.home .cover:after{background:linear-gradient(90deg,#350e21 0%,#350e21 16%,#390f23ed 29%,#42122c83 47%,#38102111 67%,#26091629 100%),linear-gradient(0deg,#210915eb 0%,#21091529 25%,transparent 55%,#14060c9c 100%)}
-.actions{display:flex;align-items:baseline;gap:26px;flex-wrap:wrap}
-.actions .link{margin:0;color:inherit;font-weight:700;font-size:15px}
-.meta{gap:14px}.meta>span{display:flex;align-items:center;gap:16px}
-.link{text-align:left}.link svg{display:inline-block}
-.stamp{display:block;width:min(345px,85%);margin-top:24px;transform:rotate(-3deg);box-shadow:0 12px 30px #340b202b}
-.guide{min-width:0}.guide code{font-size:14px;overflow-wrap:anywhere}
-.page a.link{display:inline-flex}.get .page .link{color:var(--pink)}
-.get a.link:hover,.get button.link:hover{text-decoration:underline}
+
+@font-face{font-family:M;src:url(assets/sans.woff2);font-weight:200 800;font-display:swap}@font-face{font-family:M;src:url(assets/sans-uk.woff2);font-weight:200 800;unicode-range:U+0400-052F;font-display:swap}@font-face{font-family:C;src:url(assets/serif.woff2);font-weight:300 700;font-display:swap}@font-face{font-family:C;src:url(assets/serif-uk.woff2);font-weight:300 700;unicode-range:U+0400-052F;font-display:swap}
+*{box-sizing:border-box}body{--paper:#f5f4ed;--ink:#1d211f;--red:#c53919;--line:#c3c4ba;margin:0 auto;background:var(--paper);color:var(--ink);font:500 16px/1.5 M,sans-serif;max-width:1840px;padding:0 5.2vw}button,a{color:inherit;cursor:pointer;font:inherit;text-decoration:none;background:none;border:0;padding:0}button:hover,a:hover,.current{color:var(--red)}button:focus-visible,a:focus-visible{outline:3px solid #3475cd;outline-offset:4px}header,.row,nav,footer,.mark,.controls{display:flex;align-items:center;justify-content:space-between;gap:1.55vw}header{height:92px;border-bottom:1px solid var(--ink);font-weight:700;font-size:14px}nav{gap:2.6vw}nav button{padding:9px 0}.current{border-bottom:2px solid}.mark{font-size:23px;letter-spacing:-1.35px;font-weight:800;gap:10px}.mark svg{color:var(--red);width:35px}.pill,.cta{background:var(--ink);color:white;display:inline-flex;align-items:center;gap:21px;padding:12px 21px;font-weight:700;font-size:14px;border-radius:4px}.cta{background:var(--red);font-size:16px;padding:15px 23px}.pill:hover,.cta:hover{background:#713520;color:white}.arr{width:20px;vertical-align:middle;flex-shrink:0}.tag,small,footer,.num{font:500 12px/1.4 Consolas,'Courier New',monospace;text-transform:uppercase;letter-spacing:.08em}.tag{display:flex;align-items:center;gap:12px;color:var(--red);font-weight:bold}.tag:before{content:'';width:26px;height:2px;background:currentColor}main{min-height:100svh;display:flex;flex-direction:column}.stage{flex:1;display:grid;align-content:center}.hero{display:grid;grid-template-columns:45fr 55fr;gap:2.7vw;padding:clamp(34px,4.4vw,85px) 0 3vw;align-items:center}.hero h1{font-size:clamp(68px,8.52vw,162px);letter-spacing:-.088em;line-height:.94;margin:2.3vw 0;font-weight:700;margin-left:-.055em}h1 i{color:var(--red);font-style:normal}.intro p,.copy p{font-size:clamp(17px,1.35vw,23px);line-height:1.58;max-width:39ch;color:#494a44;margin:0 0 2.45vw}.actions{display:flex;align-items:center;gap:2.4vw;flex-wrap:wrap}.textlink{border-bottom:1px solid;padding:4px 0;font-weight:700;font-size:15px}.herofigure{position:relative;margin:0}.picture{width:100%;display:block;position:relative;overflow:hidden;background:#d9d6cb}.picture img{width:100%;height:clamp(385px,35.6vw,674px);object-fit:cover;display:block;object-position:55% 40%;transition:transform .55s}.picture:hover img{transform:scale(1.035)}.expand{position:absolute;bottom:15px;right:15px;color:white;background:#171914d9;width:42px;height:42px;display:grid;place-items:center}.expand svg{width:19px}.counter{background:var(--paper);position:absolute;left:0;top:0;padding:6px 12px 9px 0;font-family:monospace;font-size:13px;font-weight:bold}.caption{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-size:14px;font-weight:700}.controls{gap:6px}.controls button{display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;width:38px;height:38px}.controls button:hover{border-color:var(--red)}.back{transform:rotate(180deg)}.caption span{color:#5d5e59;font-weight:500}.shelf{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid;padding:25px 0;gap:2vw}.item{display:flex;gap:1.5vw;align-items:center;justify-content:space-between;text-align:left;font-weight:700;font-size:clamp(16px,1.55vw,26px);letter-spacing:-.04em}.item+.item{padding-left:2vw;border-left:1px solid var(--line)}.item>div{flex:1}.item small{color:#64655f;font-size:11px;display:block;letter-spacing:.04em;margin-bottom:4px}.item>svg:first-child{width:50px;color:var(--red)}.angled{transform:rotate(-45deg)}footer{font-size:11px;color:#53544e;padding:24px 0 32px}@media(max-width:980px){header{flex-wrap:wrap;height:auto;padding-top:16px;gap:12px}nav{order:3;flex:0 0 100%;justify-content:start;gap:5vw}.hero{grid-template-columns:1fr 1fr}.hero h1{font-size:8.7vw}.actions{gap:12px}.item>svg:first-child{width:34px}.item small{font-size:10px}.hero .cta{font-size:14px;padding:13px}.item+.item{padding-left:12px}.caption span{display:none}}
+@media(max-width:720px){body{padding:0 5vw}.mark{font-size:19px;gap:6px}.mark svg{width:27px}.pill{padding:9px 11px;font-size:12px;gap:6px}header{font-size:13px}.row{gap:10px}nav{justify-content:space-between;gap:0;overflow:auto;font-size:12px}.hero,.detail{display:flex;flex-direction:column;gap:28px;align-items:stretch}.hero{padding:32px 0}.hero h1{font-size:18.3vw;margin:22px 0}.intro p{margin-bottom:24px}.hero .actions{gap:19px}.picture img{height:70vw}.shelf{grid-template-columns:1fr;gap:0;padding:0}.item,.item+.item{padding:18px 0;border-left:0;gap:16px;font-size:19px}.item+.item{border-top:1px solid var(--line)}.tag{font-size:11px}.tree{gap:40px 5%}.person{flex-direction:column;text-align:center;padding:13px 3px}.person small{font-size:10px;letter-spacing:0}.entry{grid-template-columns:1fr 2fr auto;gap:6px}.entry span{grid-row:2;grid-column:2/4;font-size:14px}.sub{padding:32px 0}.textlink{font-size:14px}footer{align-items:start;font-size:10px;gap:15px}footer a{flex-shrink:0}.caption{font-size:12px}.copy h1{margin-top:12px}dialog{padding:18px}}
+@media(max-width:400px){.pill .arr{display:none}.mark{font-size:17px}.pill{padding:9px}.hero h1{font-size:19vw}nav{font-size:11px}.hero .actions{gap:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+:root{--pad:clamp(24px,5vw,120px);--wine:#b93619;--blush:#f5f4ed}
+h1,h2,p,blockquote{margin:0}
+svg{display:block}
+header button{white-space:nowrap}
+.languages{display:flex;align-items:center;gap:8px}
+.languages button{color:#62625c;padding:9px 0}
+.languages i{height:12px;border-left:1px solid #999}
+.languages [aria-pressed=true]{color:var(--ink);border-bottom:2px solid var(--red)}
+nav button{border-bottom:2px solid transparent}
+nav .current{border-color:var(--red)}
+footer span{display:flex;align-items:center;gap:16px}
+.page{padding:clamp(30px,5vw,80px) 0}
+.page h1{font-size:clamp(44px,5.2vw,90px);line-height:1.04;font-weight:700;letter-spacing:-.07em;margin-bottom:26px}
+.page p{line-height:1.65}
+.link{display:inline-flex;align-items:center;gap:10px;font-weight:700;margin-top:22px;border-bottom:1px solid;padding-bottom:4px;text-align:left}
+.link:hover,.kin:hover{color:var(--red)}
+.link svg{width:20px}
+.stamp{display:block;width:min(345px,85%);margin-top:24px;box-shadow:0 10px 24px #421a0a18}
 .links{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
-.light .page .cta{color:white;background:var(--ink);margin-top:22px}
-.light .page .cta:hover{background:var(--wine)}
+.guide{min-width:0}.guide p{margin:8px 0}
+.guide h2,.bio h2{font-size:clamp(27px,3vw,54px);line-height:1.1;letter-spacing:-.05em}
+.guide small{font:500 14px/1.5 M,sans-serif;text-transform:none;letter-spacing:0}
+#prompt{color:var(--ink);background:#fff;border:1px solid var(--line);width:100%;padding:14px;resize:vertical;font:inherit;border-radius:4px;margin-top:15px}
+.modepick{display:flex;gap:24px;margin:18px 0}
+.modepick button{padding:8px 0;border-bottom:2px solid transparent;font-weight:700}
+.modepick [aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.page .cta{margin-top:22px}
+.page summary .book{font-size:clamp(22px,1.9vw,34px);line-height:1.2;letter-spacing:-.045em;font-weight:700}
+.entry blockquote{font:600 clamp(28px,2.4vw,47px)/1.16 C,Georgia,serif}
+.node .book{font-size:clamp(20px,2vw,34px);font-weight:700;letter-spacing:-.04em}
+.bio .close{color:white;background:var(--ink)}
+.bio p{margin:14px 0}
+dialog{background:var(--paper)}dialog .close{color:white}
 .avatar{background-image:url(assets/family.jpg);background-size:380%;background-position:var(--x) 30%}
-.page h1{font-size:clamp(50px,5.75vw,115px)}
-.modepick{display:flex;gap:18px;margin:18px 0}
-.modepick button{padding:9px 0;border-bottom:2px solid transparent}
-.modepick [aria-pressed=true]{border-color:var(--pink);color:var(--pink)}
-#prompt{color:var(--white);background:#270b19;padding:15px;width:100%;border:1px solid #fff4;resize:vertical;font:inherit;border-radius:8px;margin:16px 0 0}
-#prompt:focus{outline:2px solid var(--pink)}.guide p{margin:6px 0}
-.cover img{object-position:55% 22%}
-.skip{position:absolute;left:-1000px}.skip:focus{left:10px;top:10px;z-index:10;background:#350e21;color:white;padding:10px}
-@media(max-width:1100px){nav{gap:20px}nav button{gap:5px}.hero{margin:0}.hero .about{max-width:34ch}.hero h1{font-size:8.8vw}.actions{gap:18px}}
-@media(max-width:900px){.turns{display:none}.stage{padding-block:26px}nav{width:100%;justify-content:space-between;gap:8px}.hero .about{max-width:31ch}.profilelink{position:static;display:inline-flex;margin-top:22px}.page h1{font-size:50px}}
-@media(max-width:700px){.home .cover:after{background:linear-gradient(0deg,var(--ink) 0%,var(--ink) 31%,#390f23bd 52%,#390f2310 78%,#17071090)}
-.cover img{height:67%;object-position:58% 18%}.home .stage{padding-top:max(208px,28svh);min-height:0}
-.hero h1{font-size:clamp(45px,12.7vw,85px);letter-spacing:-.055em}.hero .about{font-size:15px;max-width:38ch}
-.hero .profilelink{display:none}.actions .link{font-size:14px}.actions{row-gap:12px}
-header .topcta{display:block;padding:9px 14px;font-size:13px}.brand{font-size:23px}
-header .row{gap:14px}.hero .cta{gap:10px}.brand svg{width:26px}
-nav{grid-template-columns:repeat(5,auto)}nav button{font-size:12px;gap:3px}nav button .book{display:none}
-.meta{font-size:10px;flex-wrap:wrap;gap:6px}.meta>span{gap:10px}
-.stamp{margin-bottom:20px;width:min(230px,75%)}.guide{padding:0}.page h1{font-size:46px}.links{gap:10px}
-}
-@media(max-width:430px){nav button{font-size:11px}.actions{gap:14px}.hero .cta{font-size:13px;padding:13px 15px}.hero .cta svg{width:17px}.hero .actions .link{font-size:13px}.brand{font-size:21px}}
-@media(max-width:380px){:root{--pad:14px}header .topcta{padding:8px 10px}.languages{gap:6px}header .row{gap:10px}nav{gap:4px}nav button{font-size:10px}.hero .actions{gap:10px}.hero .cta{padding-inline:13px}.actions .link svg{display:none}.brand svg{width:20px}}</style>
+.page .context{color:var(--red);text-transform:uppercase;letter-spacing:.07em;font:600 13px/1.55 Consolas,monospace}
+.theme-links{display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:15px}
+.theme-links a{border-bottom:1px solid;font-weight:650}
+.theme-links .cta{margin:0;border-bottom:none}
+.photo-modal{border:0;max-height:92dvh;min-height:auto;max-width:96vw;width:950px;padding:20px;margin:auto}
+.photo-modal img{display:block;width:100%;max-height:67dvh;object-fit:contain;margin:12px 0}
+.photo-modal button{font-size:26px}
+.photo-modal small{font-size:11px}
+@media(max-width:980px){.spread{grid-template-columns:1fr;gap:28px}.hero .cta{font-size:14px}.hero .actions{gap:15px}.hero .textlink{font-size:14px}.guide{padding:0}.hero .tag{font-size:10px}}
+@media(max-width:720px){.node .book{max-width:9ch}.node small{font-size:10px}.page h1{font-size:40px}.page .tag{font-size:10px}.fork:after{height:calc(2.5vh + 70px + clamp(35px,4.5vh,59px))}.hero .cta{font-size:14px;gap:10px}.pill,.topcta{display:inline-flex}.hero .actions{gap:16px}.languages{gap:4px}.languages button{font-size:11px}.pill{padding:9px 12px}.mark{font-size:18px}.mark svg{width:23px}.hero .tag{font-size:11px}footer{flex-wrap:wrap;gap:7px}.caption{font-size:13px}.herofigure .controls button{width:40px;height:40px}.hero .intro p{font-size:16px}}
+@media(max-width:390px){.mark{font-size:16px}.hero .actions{gap:12px}.hero .textlink{font-size:13px}.languages{gap:5px}.pill{font-size:11px;padding:8px 9px}.hero .cta{font-size:13px;padding:13px 10px}.caption{font-size:12px}}
+</style>
 <meta name="description" content="Research your family history with Codex or Claude Code. Check sources together and create an offline family album. Free bilingual Heritage Kit.">
 <meta property="og:image" content="https://nkostruba.github.io/heritage-kit/assets/orysia.jpg">
 <meta property="og:title" content="Heritage Kit · Family history with AI">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23390f23'/%3E%3Cpath d='M7 16L16 7L25 16L16 25Z' fill='none' stroke='%23ffd6da' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c53919'/%3E%3Cpath d='M7 16L16 7L25 16L16 25Z' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3C/svg%3E">
 </head>
 <body><noscript>Heritage Kit · <a href="https://github.com/NKostruba/heritage-kit">Download and read the guide / Завантажити й прочитати інструкцію</a></noscript>
 <main id="app"></main><dialog id="person" aria-labelledby="personname"></dialog>
+<dialog id="photoDialog" class="photo-modal"></dialog>
 <script>
 const app=document.getElementById("app"),modal=document.getElementById("person");
 let uk=new URLSearchParams(location.search).has('uk'),chapter=0;
 const t=(a,b)=>uk?b:a;
 const photo='assets/orysia.jpg';
 const arrow='<svg width="25" height="14" viewBox="0 0 25 14" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M0 7h23m-6-6 6 6-6 6"/></svg>';
-const mark='<svg viewBox="0 0 42 42" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M21 1 32 12 12 32 1 21 21 1ZM21 41 10 30 30 10 41 21 21 41ZM21 7 35 21 21 35 7 21Z"/><path d="m3 3 36 36m0-36L3 39"/><path fill="currentColor" d="m21 16 5 5-5 5-5-5Z"/></svg>';
+const mark='<svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="5">'+Array.from({length:6},(_,i)=>'<path d="M20 2v36" transform="rotate('+30*i+' 20 20)"/>').join('')+'</svg>'
 const book='<svg width="21" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M12 4Q6 1 1 3v14q5-2 11 1 6-3 11-1V3Q18 1 12 4v14Z"/></svg>';
 const data=()=>[
  [t('Marko Likhtar','Марко Ліхтар'),1862,t('Father','Батько'),t('Marko appears twice in the family letter. Orysia names him as her father in the first line and as Levko’s father in the second.','Марка згадано в листі двічі. У першому рядку Орися називає його своїм батьком, у другому — батьком Левка.')],
@@ -210,12 +133,20 @@ const download=name=>repo+'/releases/latest/download/'+name+(uk?'-uk':'')+'.zip'
 const guide=()=>repo+(uk?'/tree/main/uk':'')
 const demo=()=>uk?'demo-uk.html':'demo.html'
 let client=0
-function hero(){return `<div class="hero">
-<p class="context">${t('Family history with AI','Родинна історія з ШІ')}</p>
-<h1>${t('Your family,<br><em>in their words.</em>','Ваш рід,<br><em>їхніми словами.</em>')}</h1>
-<p class="about">${t('Start with a letter, a photo or a memory. Heritage Kit helps you check the evidence and turn it into a family album with Codex or Claude Code.','Почніть із листа, світлини чи спогаду. Heritage Kit допоможе перевірити джерела й створити сімейний альбом у Codex або Claude Code.')}</p>
-<div class="actions"><a class="cta" href="${demo()}">${book}${t('Explore the album','Гортати альбом')}</a><button class="link" onclick="go(3)">${t('How it works','Як це працює')} ${arrow}</button></div>
-<button class="profilelink" onclick="openPerson(2)"><span>+</span>${t('Meet Orysia','Про Орисю')}</button></div>`}
+let slide=0
+const icons=['<path d="M24 28V15H9V7m15 8h15V7M9 42V28h30v14"/><circle cx="9" cy="6" r="4"/><circle cx="39" cy="6" r="4"/><circle cx="9" cy="42" r="4"/><circle cx="39" cy="42" r="4"/><circle cx="24" cy="24" r="4" fill="var(--paper)"/>','<path d="M4 10h40v28H4zM4 11l20 16 20-16M4 38l15-15m25 15L29 23"/>','<path d="M6 38h36V11H24l-4-5H6zm2-22h32M14 24h18m-18 6h11"/>']
+const drawArrow=(cls='')=>'<svg aria-hidden="true" class="arr '+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12h17M13 5l7 7-7 7"/></svg>'
+function photos(){return [['orysia',t('Orysia at the loom','Орися за верстатом'),t('Reshetylivka, 1912','Решетилівка, 1912'),'0'],['family',t('The Likhtar family','Родина Ліхтарів'),t('Poltava, c. 1912','Полтава, бл. 1912'),'1'],['letter',t('A letter from Orysia','Лист Орисі'),t('Poltava, undated','Полтава, без дати'),'2']]}
+function figure(){let [img,title,place,to]=photos()[slide];return '<button class="picture" onclick="zoom('+slide+')" aria-label="'+t('Enlarge','Збільшити')+'"><img src="assets/'+img+'.jpg" alt="'+title+'"><small class="counter">FIG. 0'+(slide+1)+' / 03</small><span class="expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></span></button><div class="caption"><button class="captionlink" onclick="captionClick('+to+')">'+title+' <span> · '+place+'</span></button><div class="controls">'+[-1,1].map(n=>'<button aria-label="'+(n<0?t('Previous','Назад'):t('Next','Далі'))+'" onclick="shiftPhoto('+n+')">'+drawArrow(n<0?'back':'')+'</button>').join('')+'</div></div>'}
+function shiftPhoto(n){slide=(slide+n+3)%3;document.querySelector('.herofigure').innerHTML=figure();document.querySelectorAll('.controls button')[n<0?0:1].focus({preventScroll:true})}
+function hero(){return '<div class="hero"><section class="intro"><div class="tag">'+t('Family history with AI','Родинна історія з ШІ')+'</div><h1>'+t('Living<br>Archive','Живий<br>архів')+'<i>.</i></h1><p>'+t('Start with a letter, a photo or a memory. Use Codex or Claude Code to check the evidence and build a family album.','Почніть із листа, світлини чи спогаду. З допомогою Codex або Claude Code перевірте джерела й створіть родинний альбом.')+'</p><div class="actions"><a class="cta" href="'+demo()+'" >'+t('Explore album','До альбому')+drawArrow()+'</a><button onclick="go(3)" class="textlink">'+t('How it works','Як це працює')+'</button></div></section><figure class="herofigure" aria-live="polite">'+figure()+'</figure></div><div class="shelf">'+icons.map((icon,i)=>'<button class="item" onclick="go('+[1,2,4][i]+')"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7">'+icon+'</svg><div><small>'+[t('04 people','04 особи'),t('04 lines','04 рядки'),t('Free · MIT','Безкоштовно · MIT')][i]+'</small>'+[t('Family tree','Родовід'),t('The letter','Лист Орисі'),t('Get started','Почати')][i]+'</div>'+drawArrow('angled')+'</button>').join('')+'</div>'}
+
+function captionClick(i){if(i)go(i);else openPerson(2)}
+function zoom(i){
+ const [img,title]=photos()[i],d=document.querySelector('#photoDialog')
+ d.innerHTML='<div class="row"><b>'+title+'</b><button aria-label="'+t('Close','Закрити')+'" onclick="this.closest(\'dialog\').close()">×</button></div><img src="assets/'+img+'.jpg" alt="'+title+'"><small>'+t('Fictional collection · AI illustration','Вигадана збірка · Ілюстрація ШІ')+'</small>'
+ d.showModal()
+}
 function research(){let items=[
 [t('Start with one question','Поставте одне питання'),t('Tell the coordinator what your family remembers. It sets up a private folder, inventories what you have and proposes a first source.','Розкажіть координатору родинний спогад. Він підготує приватну папку, опише наявні матеріали й запропонує перше джерело.')],
 [t('Divide the search','Розподіліть пошук'),t('Family members can work in a shared folder. Each researcher follows a separate branch. One downloader checks the queue and saves approved sources once. The coordinator reviews each handoff.','В одній спільній папці кожен дослідник веде окрему гілку. Один агент завантажує погоджені документи без повторів. Координатор перевіряє передані результати.')],
@@ -234,7 +165,7 @@ async function copyPrompt(el){let input=document.querySelector('#prompt');try{aw
 
 function tree(){
  let n=data().map(([nm,year,role],j)=>'<button class="node" onclick="openPerson('+j+')">'+(j===0?'<span class="union"></span>':'')+'<span class="avatar" style="--x:'+([5,36,67,97][j])+'%">'+(j===2?'<img src="'+photo+'" alt="">':'')+'</span><span class="book">'+nm+'</span><small>'+role+' · '+year+'</small></button>');
- return '<div class="tree page"><h1>'+t('The Likhtar family','Родина Ліхтарів')+'</h1><div class="nodes">'+n.slice(0,2).join('')+'<div class="fork"></div>'+n.slice(2).join('')+'</div><p>'+t('Select a name to explore a life.','Виберіть ім’я, щоб відкрити життєпис.')+'</p><a class="cta" href="'+demo()+'">'+book+t('Open full album','Відкрити альбом')+'</a></div>'
+ return '<div class="tree page"><h1>'+t('The Likhtar family','Родина Ліхтарів')+'</h1><div class="nodes">'+n.slice(0,2).join('')+'<div class="fork"></div>'+n.slice(2).join('')+'</div><p>'+t('Select a name to explore a life.','Виберіть ім’я, щоб відкрити життєпис.')+'</p><div class="theme-links"><small>'+t('Album theme','Тема альбому')+'</small><a class="cta" href="'+demo()+'?theme=archive">'+book+'Archive</a><a href="'+demo()+'?theme=generations">Generations ↗</a></div></div>'
 }
 function letter(id){
  const a=data();
@@ -252,12 +183,15 @@ function go(ch,id=2){
  document.documentElement.lang=uk?'uk':'en';
  document.title=chapter?nav()[chapter]+' · Heritage Kit':t('Heritage Kit · Family history with AI','Heritage Kit · Родинна історія з ШІ');
  app.className=['home','light','light','light','get'][chapter];
- app.innerHTML=(chapter===0?'<div class="cover"><img src="'+photo+'" alt="'+t('Illustration of Orysia beside a loom','Ілюстрація Орисі біля верстата')+'"></div>':'')+
- '<header><button onclick="go(0)" class="brand book">'+mark+'Heritage Kit</button><div class="row"><div class="languages"><button aria-pressed="'+(!uk)+'" onclick="uk=false;go(chapter)">EN</button><i></i><button aria-pressed="'+uk+'" onclick="uk=true;go(chapter)">UA</button></div><button class="topcta" onclick="go('+(chapter===4?0:4)+')">'+(chapter===4?t('View the story','До історії'):t('Get started','Почати'))+'</button></div></header>'+
- '<section class="stage" aria-live="polite">'+[hero,tree,letter,research,start][chapter](id)+'</section>'+
- '<footer><nav aria-label="'+t('Chapters','Розділи')+'">'+nav().map((n,i)=>'<button '+(chapter===i?'aria-current="page" class="active"':'')+' onclick="go('+i+')"><span class="book">0'+(i+1)+'</span>'+n+'</button>').join('')+'</nav><div class="turns"><button class="round back" aria-label="'+t('Previous chapter','Попередній розділ')+'" onclick="go(chapter-1)">'+arrow+'</button><button class="round" aria-label="'+t('Next chapter','Наступний розділ')+'" onclick="go(chapter+1)">'+arrow+'</button></div><div class="meta"><span><a href="'+repo+'">GitHub ↗</a><a href="'+repo+'/releases/latest">v1.7.0</a><a href="'+guide()+'">'+t('Guide','Посібник')+'</a></span><span>'+t('Fictional family · AI illustrations','Вигадана родина · Ілюстрації ШІ')+'</span></div></footer>'; window.scrollTo(0,0)
+ app.innerHTML=`<header>
+<button onclick="go(0)" class="mark">${mark}Heritage Kit</button>
+<nav aria-label="${t('Chapters','Розділи')}">${nav().slice(0,4).map((n,i)=>`<button ${chapter===i?'aria-current="page" class="current"':''} onclick="go(${i})">${n}</button>`).join('')}</nav>
+<div class="row"><div class="languages"><button aria-pressed="${!uk}" onclick="uk=false;go(chapter)">EN</button><i></i><button aria-pressed="${uk}" onclick="uk=true;go(chapter)">UA</button></div><button class="pill topcta" onclick="go(${chapter===4?0:4})">${chapter===4?t('Home','Головна'):t('Get started','Почати')}${drawArrow('angled')}</button></div></header>
+<section class="stage" aria-live="polite">${[hero,tree,letter,research,start][chapter](id)}</section>
+<footer><span><a href="${repo}">GitHub ↗</a><a href="${repo}/releases/latest">v1.8.0</a><a href="${guide()}">${t('Guide','Посібник')}</a></span><span>${t('Fictional family · AI illustrations','Вигадана родина · Ілюстрації ШІ')}</span></footer>`
+ window.scrollTo(0,0)
 }
-document.addEventListener('keydown',e=>{if(e.target.tagName==="TEXTAREA"||modal.open||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight')go(chapter+1);if(e.key==='ArrowLeft')go(chapter-1)});
+document.addEventListener('keydown',e=>{if(document.querySelector("#photoDialog").open||e.target.tagName==="TEXTAREA"||modal.open||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight')go(chapter+1);if(e.key==='ArrowLeft')go(chapter-1)});
 function route(){uk=new URLSearchParams(location.search).has('uk');go(Math.max(0,routes.indexOf(location.hash.slice(1))))}
 window.addEventListener('popstate',route)
 route()

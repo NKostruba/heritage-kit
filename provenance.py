@@ -157,12 +157,12 @@ def excerpt_hash(root, cids):
     return sorted(selected)
 
 
-def snapshot(root, target, claims=None):
+def snapshot(root, target, claims=None, theme='archive'):
     path = local(root, target)
     with contextlib.redirect_stdout(io.StringIO()):
         data = kit.audit(root)
     if claims is None:
-        if path.read_bytes() != kit.album_html(root).encode('utf-8'):
+        if path.read_bytes() != kit.album_html(root, theme).encode('utf-8'):
             raise ValueError('Album changed. Review before display.')
         cids = {r['id'] for r in data['claims'] if r['show'] == 'yes'}
         people = [r for r in data['people'] if r['show'] == 'yes']
@@ -185,26 +185,30 @@ def snapshot(root, target, claims=None):
     selected['people'] = people
     records = list(inspect_sources(root, selected['mentions']))
     require_intact(records)
-    return dict(version=1, target=target, sha256=sha(path), claims=sorted(cids),
+    result = dict(version=1, target=target, sha256=sha(path), claims=sorted(cids),
                 rows={k:sorted(map(digest, v)) for k,v in selected.items()},
                 excerpts=excerpt_hash(root, cids),
                 sources={r['source']:r['sha256'] for r in records})
+    if claims is None:
+        result['theme'] = theme
+    return result
 
 
-def record(root, name, target, claims=None):
+def record(root, name, target, claims=None, theme='archive'):
     path = private(root, name)
     old = read_json(path) if path.exists() else None
-    snap = snapshot(root, target, claims)
+    snap = snapshot(root, target, claims, theme)
     write_json(path, snap, old)
 
 
-def record_album(root):
-    record(root, 'album', ALBUM)
+def record_album(root, theme='archive'):
+    record(root, 'album', ALBUM, theme=theme)
 
 
 def album_current(root):
     try:
-        return read_json(private(root, 'album')) == snapshot(root, ALBUM)
+        saved = read_json(private(root, 'album'))
+        return saved == snapshot(root, ALBUM, theme=saved.get('theme'))
     except ERRORS:
         return False
 

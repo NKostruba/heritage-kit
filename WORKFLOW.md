@@ -72,3 +72,5 @@ Replace the example values. Give each agent the rules and project root.
 > You are the presenter. Use only approved people and claims. Check visible fields, generate a local album and test navigation from a child to the parents. Check that hypotheses are labeled and that the HTML itself contains no restricted information. Do not publish.
 
 Review [relationship types and working hypotheses](RELATIONSHIPS.md), [source hashes and dependencies](PROVENANCE.md) and [approved image excerpts](EXCERPTS.md). For an existing 1.5 workspace, use the [upgrade rehearsal and rollback guide](UPGRADE.md) before switching tools.
+
+Offer to preview Archive and Generations using the theme switch in demo.html. Ask which theme should open first when presenting an album. Use Archive by default. For Generations run python -B -X utf8 kit.py show --theme generations instead of the default show command. Verify the final album in both themes.

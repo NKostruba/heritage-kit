@@ -1,4 +1,4 @@
-# Heritage Kit 1.7.0 · Family history with AI assistants
+# Heritage Kit 1.8.0 · Family history with AI assistants
 
 **English** · [Українська](https://github.com/NKostruba/heritage-kit/blob/main/uk/README.md) · [MIT](LICENSE)
 
@@ -130,4 +130,15 @@ Share the original release ZIP. A working folder may contain private logs, addre
 
 The code, instructions and fictional example are distributed under the [MIT License](LICENSE). Personal family materials are outside the distribution.
 
-The Generations interface includes fictional AI illustrations in the demo. Personal albums embed local fonts and approved excerpts. The demo portraits never stand in for your relatives. [Manrope](assets/manrope-LICENSE.txt) and [Cormorant Garamond](assets/cormorant-garamond-LICENSE.txt) retain the SIL Open Font License. For 1.5.x or 1.6.0 follow the [upgrade guide](UPGRADE.md), review permissions and regenerate your album.
+The Living Archive demo uses fictional AI illustrations. Personal albums embed local fonts and approved excerpts. The demo portraits never stand in for your relatives. [Manrope](assets/manrope-LICENSE.txt) and [Cormorant Garamond](assets/cormorant-garamond-LICENSE.txt) retain the SIL Open Font License. For 1.5.x, 1.6.0 or 1.7.0 follow the [upgrade guide](UPGRADE.md), review permissions and regenerate your album.
+
+## Choose an album theme
+
+Preview [Archive](https://nkostruba.github.io/heritage-kit/demo.html?theme=archive), the light default, or [Generations](https://nkostruba.github.io/heritage-kit/demo.html?theme=generations), the full-page portrait design. Both are built into one offline album. The header switch changes the current view without editing records or saving a preference. To set the opening theme, run one command after checking permissions, then verify the album.
+
+~~~sh
+python kit.py show
+python kit.py show --theme generations
+~~~
+
+Run `python checks.py album` in the workspace. Each build replaces the same album.html and updates its private dependency snapshot.

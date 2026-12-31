@@ -1,4 +1,4 @@
-"""Preview, copy or verify a Heritage Kit 1.5.x or 1.6.0 workspace."""
+"""Preview, copy or verify a Heritage Kit 1.5.x, 1.6.0 or 1.7.0 workspace."""
 import argparse
 import contextlib
 import csv
@@ -36,8 +36,25 @@ ARCHIVE16 = '09_Backups/upgrade-v1.6'
 MANIFEST16 = ARCHIVE16 + '/manifest.json'
 
 
+# Published 1.7.0 files (25c6440), independent of future kit.ASSETS.
+DEMO17 = {
+    'assets/orysia.jpg': 'aa0dcc96afb058c5d59d1a9765567695c31ccd97b6a9b8b48c533ea4acccff9d',
+    'assets/family.jpg': '516b6bf64cab4a1d4a21ff55d8820c9af5a9e06d62ca740b8a0c807c9361b46f',
+    'assets/letter.jpg': 'da7a11560e131cd5cde2e8ed8fc826efac64956c8dbcd73eb83a02ab7070808c',
+}
+ASSETS17 = set(DEMO17) | {'assets/' + name for name in (
+    'sans.woff2', 'sans-uk.woff2', 'serif.woff2', 'serif-uk.woff2',
+    'manrope-LICENSE.txt', 'cormorant-garamond-LICENSE.txt'
+)}
+V17 = V16 | ASSETS17
+ARCHIVE17 = '09_Backups/upgrade-v1.7'
+MANIFEST17 = ARCHIVE17 + '/manifest.json'
+
+
 def layout(items):
     if '.heritage-schema' in items:
+        if ASSETS17.intersection(items):
+            return '1.7.0', V17, ARCHIVE17, MANIFEST17
         return '1.6.0', V16, ARCHIVE16, MANIFEST16
     return '1.5.x', LEGACY, ARCHIVE, MANIFEST
 
@@ -127,23 +144,28 @@ def audit(root):
 def previous_backups(src, before):
     # A previous migration snapshot may legitimately predate edits to live tables.
     # Check its archived originals only and keep the whole snapshot in the new copy.
-    if MANIFEST not in before:
-        return
-    old = json.loads((src/MANIFEST).read_text(encoding='utf8'))
-    require(isinstance(old, dict) and old.get('language') == kit.LANGUAGE and
-            old.get('schema') == 2 and isinstance(old.get('before'), dict) and
-            LEGACY.issubset(old['before']), 'Invalid prior migration record')
-    for name in archived_names(LEGACY).intersection(old['before']):
-        backup = ARCHIVE + '/' + name + '.bak'
-        require(before.get(backup) and before[backup] == old['before'][name],
-                f'Prior backup mismatch: {name}')
+    for manifest, archive, files in ((MANIFEST, ARCHIVE, LEGACY), (MANIFEST16, ARCHIVE16, V16)):
+        if manifest not in before:
+            continue
+        old = json.loads((src/manifest).read_text(encoding='utf8'))
+        require(isinstance(old, dict) and old.get('language') == kit.LANGUAGE and
+                old.get('schema') == 2 and isinstance(old.get('before'), dict) and
+                files.issubset(old['before']) and layout(old['before'])[3] == manifest,
+                'Invalid prior migration record')
+        for name in archived_names(files).intersection(old['before']):
+            backup = archive + '/' + name + '.bak'
+            require(before.get(backup) and before[backup] == old['before'][name],
+                    f'Prior backup mismatch: {name}')
+        if manifest == MANIFEST16 and MANIFEST in old['before']:
+            require(before.get(MANIFEST) == old['before'][MANIFEST],
+                    'Earlier manifest changed')
 
 
 def verify(root):
     root = root_path(Path(root))
     current = inventory(root)
     require((root/'.heritage-schema').read_bytes() == b'2', 'Expected schema 2')
-    manifest = MANIFEST16 if MANIFEST16 in current else MANIFEST
+    manifest = next((m for m in (MANIFEST17, MANIFEST16) if m in current), MANIFEST)
     checksum = current.pop(manifest)
     history = json.loads((root/manifest).read_text(encoding='utf8'))
     version, files, archive, expected_manifest = layout(history['before'])
@@ -185,10 +207,15 @@ def migrate(source, destination, apply=False):
             'Choose a new sibling folder')
     require(not kit.ROOT.is_relative_to(src), 'Run from a separate trusted kit')
     before = inventory(src)
+    require("KIT-VERSION.txt" not in before, "This upgrade accepts only 1.5.x–1.7.0. Check KIT-VERSION.txt.")
     version, files, archive, manifest = layout(before)
     require(before.get('.heritage') and all(before.get(x) for x in files),
-            'Expected a complete 1.5.x or 1.6.0 workspace')
-    if version == '1.6.0':
+            'Expected a complete 1.5.x, 1.6.0 or 1.7.0 workspace')
+    if version == '1.7.0':
+        for name, published in DEMO17.items():
+            require(before[name] == published,
+                    f'Modified demo image: {name}. Preserve it privately and consult UPGRADE.md.')
+    if version in ('1.6.0', '1.7.0'):
         require(before.get('.heritage-language'), 'Missing language marker')
         previous_backups(src, before)
     audit(src)
@@ -234,7 +261,7 @@ def migrate(source, destination, apply=False):
             missing[table] = name
             add(name, hashlib.sha256(raw).hexdigest())
     changed = sorted(n for n in files if before[n] != incoming.get(n))
-    print(version, '→ 1.7.0', kit.LANGUAGE, dest, manifest)
+    print(version, '→ 1.8.0', kit.LANGUAGE, dest, manifest)
     print('Old kit files differing from new kit:', ', '.join(changed) or '—')
     if not apply:
         print('Preview only. No files written.')

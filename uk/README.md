@@ -1,4 +1,4 @@
-# Heritage Kit 1.7.0 · родинне дослідження з агентами
+# Heritage Kit 1.8.0 · родинне дослідження з агентами
 
 **Українська** · [English guide](https://github.com/NKostruba/heritage-kit/blob/main/README.md) · [Download English kit](https://github.com/NKostruba/heritage-kit/releases/latest/download/Heritage-Kit.zip) · [MIT](LICENSE)
 
@@ -138,4 +138,15 @@ python kit.py audit
 
 Перегляньте [типи зв’язків і робочі версії](RELATIONSHIPS.md), [контрольні суми й залежності](PROVENANCE.md) та [дозволені фрагменти зображень](EXCERPTS.md). Для проєкту 1.5 спочатку пройдіть [репетицію оновлення та відкату](UPGRADE.md).
 
-В інтерфейсі Generations демо містить вигадані ілюстрації ШІ. Особисті альбоми включають локальні шрифти та дозволені фрагменти без демонстраційних портретів. Шрифти [Manrope](assets/manrope-LICENSE.txt) і [Cormorant Garamond](assets/cormorant-garamond-LICENSE.txt) зберігають ліцензію SIL Open Font License. Для 1.5.x чи 1.6.0 виконайте [інструкцію оновлення](UPGRADE.md), перевірте дозволи й створіть альбом заново.
+В інтерфейсі Living Archive демо містить вигадані ілюстрації ШІ. Особисті альбоми включають локальні шрифти та дозволені фрагменти без демонстраційних портретів. Шрифти [Manrope](assets/manrope-LICENSE.txt) і [Cormorant Garamond](assets/cormorant-garamond-LICENSE.txt) зберігають ліцензію SIL Open Font License. Для 1.5.x, 1.6.0 чи 1.7.0 виконайте [інструкцію оновлення](UPGRADE.md), перевірте дозволи й створіть альбом заново.
+
+## Вибір теми альбому
+
+Перегляньте світлу стандартну тему [Archive](https://nkostruba.github.io/heritage-kit/demo-uk.html?theme=archive) або портретну [Generations](https://nkostruba.github.io/heritage-kit/demo-uk.html?theme=generations). Обидві вбудовані в один автономний альбом. Перемикач угорі змінює поточний вигляд без редагування записів чи збереження вибору. Щоб задати початкову тему, після звірки дозволів виконайте одну з команд, а потім перевірте альбом.
+
+~~~sh
+python kit.py show
+python kit.py show --theme generations
+~~~
+
+Запустіть `python checks.py album` у робочій папці. Кожна збірка замінює той самий album.html і оновлює приватний знімок залежностей.

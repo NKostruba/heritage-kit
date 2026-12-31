@@ -65,6 +65,58 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             kit.audit(root)
 
+    def test_schema(self):
+        flag=self.root/'.heritage-schema'
+        self.assertEqual(flag.read_text(encoding='ascii'),'2')
+        flag.write_text('99',encoding='ascii')
+        with self.assertRaisesRegex(ValueError,'heritage-schema'):
+            kit.branch(self.root,'blocked')
+        self.assertFalse((self.root/'03_Families/blocked').exists())
+
+    def family(self):
+        import links
+        for pid in ('A','B','C'):
+            self.append('people',pid,pid,'','yes')
+        self.append('mentions','M','E','A','role','A','A','README.md','1','A','origin','?','?','?','test','2026-01-01')
+        for pid in ('B','C'):
+            self.append('claims',pid,'A','','Relative',links.OK,pid,'yes','caption')
+            self.append('evidence',pid,'M','за')
+
+    def test_kinship(self):
+        import links
+        self.family()
+        data=kit.audit(self.root)
+        self.assertFalse(list(links.route(data,'biological')))
+        self.append('relationships','B','biological','private basis B')
+        self.append('relationships','C','step','private basis C')
+        data=kit.audit(self.root)
+        people=set('ABC')
+        self.assertEqual(links.impact(people,links.route(data,'biological'),'A')[0],{'B'})
+        self.assertEqual(links.impact(people,links.route(data,'all'),'A')[0],{'B','C'})
+        html=kit.album_html(self.root)
+        self.assertIn('"parents": ["B"]',html)
+        self.assertIn('"kind": "step"',html)
+        self.assertNotIn('private basis',html)
+        self.append('relationships','C','adoptive','conflict')
+        with self.assertRaises(ValueError):
+            kit.audit(self.root)
+
+    def test_working(self):
+        import links
+        self.family()
+        self.append('claims','D','B','','Relative',kit.WORKING,'C','no','')
+        self.append('evidence','D','M','за')
+        with self.assertRaisesRegex(ValueError,'decisions'):
+            kit.audit(self.root)
+        self.append('decisions','D','basis','revisit if the address changes')
+        data=kit.audit(self.root)
+        certain,total,_=links.impact(set('ABC'),data['claims'],'B')
+        self.assertEqual((certain,total),(set(),{'C'}))
+        self.append('mentions','N','F','B','role','B','B','README.md','1','B','other','?','?','?','test','2026-01-01')
+        self.append('evidence','D','N','проти')
+        with self.assertRaises(ValueError):
+            kit.audit(self.root)
+
     def test_cycle(self):
         self.append('people','A','A','','no')
         self.append('people','B','B','','no')

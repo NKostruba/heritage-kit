@@ -70,3 +70,5 @@ In the branch journal, record the date, author, original story, question, source
 Finish with a brief, plain-language answer about the original story. Link to the source, state how confident you are, give the journal path and suggest the single most useful next step. If evidence is scarce, explain what could move the search forward. Resume from the saved position next time.
 
 Consult CHECKS.md, LINKS.md and COVERAGE.md as needed. Trace mentions with checks.py trace before corrections. Compare alternate paths using links.py impact before prioritizing branches. Check repeat readings with coverage_log.py. Before display review visible fields, compare the HTML with checks.py album and check permissions separately. Never let a diagnostic change evidence status automatically.
+
+Before upgrading read UPGRADE.md. Consult RELATIONSHIPS.md for typed roles and working claims, PROVENANCE.md for source and publication checks, and EXCERPTS.md before showing any image.

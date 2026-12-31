@@ -2,7 +2,7 @@
 <html lang="uk">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Родинний альбом</title>
 <style>
 *{box-sizing:border-box}
@@ -51,6 +51,10 @@ li{display:grid;gap:12px;grid-template-columns:minmax(84px,19%) 1fr}
 .ok{background:#dfebdf;color:#235634}
 .maybe{background:#f9e9c9;color:#764500}
 .conflict{background:#f6ddd7;color:#85372c}
+.entry{min-width:0}
+.excerpt{max-width:100%;height:auto;display:block;margin:10px 0}
+.relation{color:var(--ink);font-weight:600;margin:6px 0}
+.working{background:#dde7f6;color:#253f6b}
 details{font-size:14px;color:var(--muted)}
 summary{width:fit-content;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 footer{padding:20px 0;border-top:1px solid var(--line)}
@@ -78,6 +82,7 @@ footer{padding:20px 0;border-top:1px solid var(--line)}
 <option value="підтверджено">Підтверджено</option>
 <option value="версія">Версія</option>
 <option value="спірно">Спірно</option>
+<option value="робоча">Робоча</option>
 </select></div>
 <ol id="events"></ol>
 <p class="muted" id="empty" hidden>Записів для цього вибору немає.</p>
@@ -87,7 +92,7 @@ footer{padding:20px 0;border-top:1px solid var(--line)}
 </main>
 <script>
 "use strict";
-const data = {"title": "Родинна пам’ять", "demo": true, "people": [{"id": "P1", "name": "Орися Ліхтар", "bio": "Авторка листа", "parents": ["P2", "P3"]}, {"id": "P2", "name": "Марко Ліхтар", "bio": "", "parents": []}, {"id": "P3", "name": "Лада Росинка", "bio": "", "parents": []}, {"id": "P4", "name": "Левко Ліхтар", "bio": "", "parents": ["P2", "P3"]}], "events": [{"person": "P1", "date": "", "text": "Батько за листом — Марко Ліхтар", "status": "підтверджено", "source": "Лист Орисі, рядок 1"}, {"person": "P1", "date": "", "text": "Мати за листом — Лада Росинка", "status": "підтверджено", "source": "Лист Орисі, рядок 1"}, {"person": "P4", "date": "", "text": "Батько за листом — Марко Ліхтар", "status": "підтверджено", "source": "Лист Орисі, рядок 2"}, {"person": "P4", "date": "", "text": "Мати за листом — Лада Росинка", "status": "підтверджено", "source": "Лист Орисі, рядок 2"}, {"person": "P1", "date": "1912", "text": "Орися згадує, як навчилася ткати.", "status": "підтверджено", "source": "Лист Орисі, рядок 3"}, {"person": "P4", "date": "бл. 1912", "text": "Можливо, навчався в майстерні.", "status": "версія", "source": "Лист Орисі, рядок 4"}]};
+const data = {"title": "Родинна пам’ять", "demo": true, "people": [{"id": "P1", "name": "Орися Ліхтар", "bio": "Авторка листа", "parents": ["P2", "P3"]}, {"id": "P2", "name": "Марко Ліхтар", "bio": "", "parents": []}, {"id": "P3", "name": "Лада Росинка", "bio": "", "parents": []}, {"id": "P4", "name": "Левко Ліхтар", "bio": "", "parents": ["P2", "P3"]}], "events": [{"person": "P1", "date": "", "text": "Батько за листом — Марко Ліхтар", "status": "підтверджено", "source": "Лист Орисі, рядок 1", "kind": "unknown", "relative": "P2"}, {"person": "P1", "date": "", "text": "Мати за листом — Лада Росинка", "status": "підтверджено", "source": "Лист Орисі, рядок 1", "kind": "unknown", "relative": "P3"}, {"person": "P4", "date": "", "text": "Батько за листом — Марко Ліхтар", "status": "підтверджено", "source": "Лист Орисі, рядок 2", "kind": "unknown", "relative": "P2"}, {"person": "P4", "date": "", "text": "Мати за листом — Лада Росинка", "status": "підтверджено", "source": "Лист Орисі, рядок 2", "kind": "unknown", "relative": "P3"}, {"person": "P1", "date": "1912", "text": "Орися згадує, як навчилася ткати.", "status": "підтверджено", "source": "Лист Орисі, рядок 3"}, {"person": "P4", "date": "бл. 1912", "text": "Можливо, навчався в майстерні.", "status": "версія", "source": "Лист Орисі, рядок 4"}]};
 const $=id=>document.getElementById(id);
 function el(tag,text="",cls=""){
   const n=document.createElement(tag); n.textContent=text; n.className=cls; return n;
@@ -124,6 +129,7 @@ function list(){
   $("list").replaceChildren(...hits.map(p=>personButton(p,true)));
   if(!hits.length&&sorted.length)$("list").append(el("p","Збігів немає. Спробуйте частину імені.","muted"));
 }
+const relationshipLabels=new Map([["biological", "Біологічне батьківство"], ["adoptive", "Усиновлення"], ["step", "Вітчим або мачуха"], ["guardian", "Опіка"], ["unknown", "Тип зв’язку невідомий"], ["other", "Інший зв’язок"]]);
 function timeline(){
   const f=$("filter").value;
   const rows=(events.get(current.id)||[]).filter(e=>!f||e.status===f);
@@ -136,9 +142,23 @@ function timeline(){
   $("empty").hidden=!!rows.length;
   for(const e of rows){
     const li=el("li"),body=el("div","","entry"),ref=el("details");
-    const cls=new Map([["підтверджено","ok"],["версія","maybe"],["спірно","conflict"]]).get(e.status)||"";
+    const cls=new Map([["робоча","working"],["підтверджено","ok"],["версія","maybe"],["спірно","conflict"]]).get(e.status)||"";
     ref.append(el("summary","Джерело"),el("p",e.source||"Не вказано"));
     body.append(el("span",e.status||"Без оцінки","status "+cls),el("p",e.text),ref);
+    if(typeof e.excerpt==="string" && /^data:image\/png;base64,[a-zA-Z0-9+/]+=*$/.test(e.excerpt)){
+      const img=el("img","","excerpt");
+      img.alt="Погоджений фрагмент документа · "+e.source;
+      img.loading="lazy";
+      img.src=e.excerpt;
+      ref.append(img);
+    }
+    if(e.status==="підтверджено" && relationshipLabels.has(e.kind)){
+      const line=el("div",relationshipLabels.get(e.kind),"relation");
+      if(["step","guardian","other"].includes(e.kind) && people.has(e.relative)){
+        line.append(document.createTextNode(" "),personButton(people.get(e.relative),false));
+      }
+      body.insertBefore(line,ref);
+    }
     li.append(el("div",e.date||"Без дати","date"),body);
     $("events").append(li);
   }

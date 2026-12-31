@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Family album</title>
 <style>
 *{box-sizing:border-box}
@@ -51,6 +51,10 @@ li{display:grid;gap:12px;grid-template-columns:minmax(84px,19%) 1fr}
 .ok{background:#dfebdf;color:#235634}
 .maybe{background:#f9e9c9;color:#764500}
 .conflict{background:#f6ddd7;color:#85372c}
+.entry{min-width:0}
+.excerpt{max-width:100%;height:auto;display:block;margin:10px 0}
+.relation{color:var(--ink);font-weight:600;margin:6px 0}
+.working{background:#dde7f6;color:#253f6b}
 details{font-size:14px;color:var(--muted)}
 summary{width:fit-content;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 footer{padding:20px 0;border-top:1px solid var(--line)}
@@ -78,6 +82,7 @@ footer{padding:20px 0;border-top:1px solid var(--line)}
 <option value="confirmed">Confirmed</option>
 <option value="hypothesis">Hypothesis</option>
 <option value="disputed">Disputed</option>
+<option value="working">Working</option>
 </select></div>
 <ol id="events"></ol>
 <p class="muted" id="empty" hidden>No entries match this filter.</p>
@@ -124,6 +129,7 @@ function list(){
   $("list").replaceChildren(...hits.map(p=>personButton(p,true)));
   if(!hits.length&&sorted.length)$("list").append(el("p","No matches. Try part of a name.","muted"));
 }
+const relationshipLabels=new Map([["biological", "Biological parent"], ["adoptive", "Adoptive parent"], ["step", "Stepparent"], ["guardian", "Guardian"], ["unknown", "Relationship type unknown"], ["other", "Other relationship"]]);
 function timeline(){
   const f=$("filter").value;
   const rows=(events.get(current.id)||[]).filter(e=>!f||e.status===f);
@@ -136,9 +142,23 @@ function timeline(){
   $("empty").hidden=!!rows.length;
   for(const e of rows){
     const li=el("li"),body=el("div","","entry"),ref=el("details");
-    const cls=new Map([["confirmed","ok"],["hypothesis","maybe"],["disputed","conflict"]]).get(e.status)||"";
+    const cls=new Map([["working","working"],["confirmed","ok"],["hypothesis","maybe"],["disputed","conflict"]]).get(e.status)||"";
     ref.append(el("summary","Source"),el("p",e.source||"Not specified"));
     body.append(el("span",e.status||"Unrated","status "+cls),el("p",e.text),ref);
+    if(typeof e.excerpt==="string" && /^data:image\/png;base64,[a-zA-Z0-9+/]+=*$/.test(e.excerpt)){
+      const img=el("img","","excerpt");
+      img.alt="Approved document excerpt · "+e.source;
+      img.loading="lazy";
+      img.src=e.excerpt;
+      ref.append(img);
+    }
+    if(e.status==="confirmed" && relationshipLabels.has(e.kind)){
+      const line=el("div",relationshipLabels.get(e.kind),"relation");
+      if(["step","guardian","other"].includes(e.kind) && people.has(e.relative)){
+        line.append(document.createTextNode(" "),personButton(people.get(e.relative),false));
+      }
+      body.insertBefore(line,ref);
+    }
     li.append(el("div",e.date||"Undated","date"),body);
     $("events").append(li);
   }

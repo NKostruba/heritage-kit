@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-FILES = ['journal.md','people.csv','mentions.csv','claims.csv','evidence.csv','review.csv','requests.csv']
+FILES = ['journal.md','people.csv','mentions.csv','claims.csv','evidence.csv','review.csv','requests.csv','relationships.csv','decisions.csv']
 
 def token(value):
     if not re.fullmatch('[a-z][a-z0-9-]{0,39}',value) or re.fullmatch('con|prn|aux|nul|com[0-9]|lpt[0-9]',value):
@@ -27,7 +27,8 @@ def run(root,action,key,owner):
     if who.read_text(encoding='utf8').splitlines()[0]!=owner:
         raise ValueError('Гілка закріплена за іншим учасником')
     if action=='submit':
-        snapshot={n:(folder/n).read_text(encoding='utf-8-sig') for n in FILES}
+        files=[n for n in FILES if n not in ('relationships.csv','decisions.csv') or (folder/n).exists()]
+        snapshot={n:(folder/n).read_text(encoding='utf-8-sig') for n in files}
         if any((folder/n).read_text(encoding='utf-8-sig')!=v for n,v in snapshot.items()):
             raise RuntimeError('Паралельне редагування. Повторіть після звірки')
         path=folder/'handoffs'/uuid4().hex

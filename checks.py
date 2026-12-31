@@ -84,7 +84,8 @@ def quotes(root, data):
 
 
 def album_current(root):
-    return (root/'11_Publications/album.html').read_bytes() == kit.album_html(root).encode('utf-8')
+    import provenance
+    return provenance.album_current(root)
 
 
 def main():
@@ -104,7 +105,7 @@ def main():
             with contextlib.redirect_stdout(io.StringIO()):
                 current = album_current(root)
             if not current:
-                raise ValueError('Album differs. Pause display.')
+                raise ValueError('Album or dependencies changed, missing or unverified. Pause display.')
             print('Album matches current output. Check permissions separately.')
             return 0
         with contextlib.redirect_stdout(io.StringIO()):

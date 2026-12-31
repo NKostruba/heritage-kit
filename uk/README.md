@@ -1,4 +1,4 @@
-# Heritage Kit 1.5.1 · родинне дослідження з агентами
+# Heritage Kit 1.6.0 · родинне дослідження з агентами
 
 **Українська** · [English guide](https://github.com/NKostruba/heritage-kit/blob/main/README.md) · [Download English kit](https://github.com/NKostruba/heritage-kit/releases/latest/download/Heritage-Kit.zip) · [MIT](LICENSE)
 
@@ -131,3 +131,7 @@ python kit.py audit
 ## Ліцензія
 
 Код, інструкції та навчальний приклад поширюються за [ліцензією MIT](LICENSE). Особисті матеріали родин до комплекту не входять.
+
+## Перевірки у 1.6
+
+Перегляньте [типи зв’язків і робочі версії](RELATIONSHIPS.md), [контрольні суми й залежності](PROVENANCE.md) та [дозволені фрагменти зображень](EXCERPTS.md). Для проєкту 1.5 спочатку пройдіть [репетицію оновлення та відкату](UPGRADE.md).

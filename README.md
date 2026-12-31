@@ -1,4 +1,4 @@
-# Heritage Kit 1.5.1 · Family history with AI assistants
+# Heritage Kit 1.6.0 · Family history with AI assistants
 
 **English** · [Українська](https://github.com/NKostruba/heritage-kit/blob/main/uk/README.md) · [MIT](LICENSE)
 
@@ -117,6 +117,10 @@ Review the scripts and rules before trusting the folder. Check that both hidden 
 > Read the project rules. Identify the workspace, the five roles and what each may write. As coordinator, ask the reviewer to read line 4 in 05_Documents/letter.txt independently without giving them our interpretation. Then compare their reading with C6 and HR1. Run audit and have the presenter check the demo album. Leave HR1 open. Stay offline. If agent profiles are unavailable, give me assignments for two separate sessions.
 
 Agents run on request. For separate sessions, ask each assistant to read the relevant role file from .claude/agents or .codex/agents. See [sample prompts](WORKFLOW.md).
+
+## Research controls in 1.6
+
+Review [relationship types and working hypotheses](RELATIONSHIPS.md), [source hashes and dependencies](PROVENANCE.md) and [approved image excerpts](EXCERPTS.md). For an existing 1.5 workspace, use the [upgrade rehearsal and rollback guide](UPGRADE.md) before switching tools.
 
 ## Sharing and license
 

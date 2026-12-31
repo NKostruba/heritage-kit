@@ -13,7 +13,13 @@ ROOT = Path(__file__).resolve().parent
 LANGUAGE = 'uk'
 R = '06_Research'
 A = '07_Archives'
+SCHEMA = '2'
+WORKING = 'робоча'
+KINDS = ('biological','adoptive','step','guardian','other','unknown')
+EXTRA = ('relationships','decisions')
 TABLES = {
+    'relationships': 'claim kind basis',
+    'decisions': 'claim basis revisit',
     'people': 'id name bio show',
     'mentions': 'id event person role original normalized source locator quote origin reading identity kinship reader checked',
     'claims': 'id person date text status parent show caption',
@@ -23,7 +29,7 @@ TABLES = {
     'requests': 'id branch key person place period event reason target',
     'assignments': 'branch owner key scope status resume',
 }
-FILES = ['checks.py', 'links.py', 'coverage_log.py', 'CHECKS.md', 'LINKS.md', 'COVERAGE.md'] + ['FIRST-CASE.md', 'SEARCH.md', 'ROLES.md', 'READING.md', 'CONTINUE.md'] + ['PRACTICE.md', 'FIELDWORK.md', 'STORIES.md', 'OPERATIONS.md', 'practice.py'] + ['LICENSE','kit.py','fetch.py','view.html','README.md','METHOD.md','AGENTS.md','CLAUDE.md','WORKFLOW.md','test_kit.py','team.py','TEAM.md','demo.html','START.html',
+FILES = ['provenance.py', 'PROVENANCE.md', 'test_provenance.py', 'upgrade.py', 'UPGRADE.md', 'test_upgrade.py', 'excerpts.py', 'EXCERPTS.md', 'test_excerpts.py', 'RELATIONSHIPS.md'] + ['checks.py', 'links.py', 'coverage_log.py', 'CHECKS.md', 'LINKS.md', 'COVERAGE.md'] + ['FIRST-CASE.md', 'SEARCH.md', 'ROLES.md', 'READING.md', 'CONTINUE.md'] + ['PRACTICE.md', 'FIELDWORK.md', 'STORIES.md', 'OPERATIONS.md', 'practice.py'] + ['LICENSE','kit.py','fetch.py','view.html','README.md','METHOD.md','AGENTS.md','CLAUDE.md','WORKFLOW.md','test_kit.py','team.py','TEAM.md','demo.html','START.html',
          '.agents/skills/heritage-start/SKILL.md','.agents/skills/heritage-start/agents/openai.yaml',
          '.claude/skills/heritage-start/SKILL.md']
 ROLES = ['coordinator','downloader','family','reviewer','presenter']
@@ -42,6 +48,8 @@ def save(root,name,rows):
             w.writerow(row)
 
 def read(root,name):
+    if name in EXTRA and not table(root,name).exists() and not (root/'.heritage-schema').exists():
+        return
     with table(root,name).open(encoding='utf-8-sig',newline='') as f:
         reader=csv.DictReader(f,delimiter=';',strict=True)
         if reader.fieldnames != TABLES[name].split():
@@ -52,6 +60,9 @@ def read(root,name):
             yield {k:v.strip() for k,v in row.items()}
 
 def check_language(root):
+    schema=root/'.heritage-schema'
+    if schema.exists() and schema.read_text(encoding='ascii').strip()!=SCHEMA:
+        raise ValueError('Непідтримувана .heritage-schema. Див. UPGRADE.md.')
     marker=root/'.heritage-language'
     template=root/'view.html'
     recorded=marker.read_text(encoding='utf-8-sig').strip() if marker.is_file() else None
@@ -83,7 +94,7 @@ def branch(root,key):
 ## Передача
 Заявки, 👁, інші гілки, перелік змін, точка продовження.
 """,encoding='utf8')
-    for name in ('people','mentions','claims','evidence','review','requests'):
+    for name in ('people','mentions','claims','evidence','review','requests',*EXTRA):
         with (folder/(name+'.csv')).open('w',encoding='utf-8-sig',newline='') as f:
             csv.writer(f,delimiter=';').writerow(TABLES[name].split())
 
@@ -125,6 +136,7 @@ def init(root,demo):
                    R,'06_Research/search-log',A,'08_Interviews','09_Backups','10_Inbox','11_Publications','12_Tools','wiki'):
         (root/folder).mkdir(parents=True,exist_ok=True)
     (root/'.gitignore').write_text('*\n',encoding='utf8')
+    (root/'.heritage-schema').write_text(SCHEMA,encoding='ascii')
     (root/'.heritage-language').write_text(LANGUAGE,encoding='ascii')
     (root/'.heritage').write_text('demo' if demo else 'private',encoding='utf8')
     data=sample(root) if demo else {}
@@ -192,15 +204,26 @@ def audit(root):
             groups[c].add(mentions[m]['origin'])
         if s=='проти':
             against.add(c)
+    relations=unique('relationships','claim')
+    decisions=unique('decisions','claim')
+    for k,r in relations.items():
+        check(k in claims and claims[k]['parent'] and r['kind'] in KINDS and r['basis'],
+              k+' · relationships.csv · kind / basis')
+    for k,r in decisions.items():
+        check(k in claims and r['basis'] and r['revisit'],k+' · decisions.csv · basis / revisit')
     parents={k:set() for k in people}
     for k,c in claims.items():
         p,t,a=c['person'],c['status'],c['parent']
-        check(p in people and c['text'] and t in ('підтверджено','версія','спірно','відхилено'),k+' теза')
+        check(p in people and c['text'] and t in (WORKING,'підтверджено','версія','спірно','відхилено'),k+' теза')
         check(not a or a in people,k+' невідомий ID батька чи матері')
         check(any(x==k for x,_ in links),k+' без згадок')
+        if t==WORKING:
+            check(k in decisions and groups[k] and k not in against,k+' · decisions.csv / evidence')
+        if a:
+            check(a!=p,k+' · parent = person')
         if t=='підтверджено':
             check(groups[k] and k not in against,k+' перегляньте походження або заперечення')
-            if a:
+            if a and relations.get(k,{}).get('kind') not in ('guardian','step','other'):
                 parents[p].add(a)
         if c['show']=='yes':
             check(people[p]['show']=='yes' and c['caption'] and t!='відхилено' and
@@ -222,23 +245,38 @@ def album_html(root):
     d=audit(root)
     people={r['id']:dict(id=r['id'],name=r['name'],bio=r['bio'],parents=[])
             for r in d['people'] if r['show']=='yes'}
+    import excerpts
+    images=excerpts.approved(root,d)
+    kinds={r['claim']:r['kind'] for r in d['relationships']}
     events=[]
     for c in d['claims']:
-        if c['show']=='yes':
-            if c['parent'] and c['status']=='підтверджено':
-                people[c['person']]['parents'].append(c['parent'])
-            events.append(dict(person=c['person'],date=c['date'],text=c['text'],status=c['status'],source=c['caption']))
+        if c['show']!='yes':
+            continue
+        event=dict(person=c['person'],date=c['date'],text=c['text'],status=c['status'],source=c['caption'])
+        if c['parent'] and c['status']=='підтверджено':
+            kind=kinds.get(c['id'],'unknown')
+            event.update(kind=kind,relative=c['parent'])
+            parents=people[c['person']]['parents']
+            if kind in ('biological','adoptive','unknown') and c['parent'] not in parents:
+                parents.append(c['parent'])
+        if c['id'] in images:
+            event['excerpt']=images[c['id']]
+        events.append(event)
     obj=dict(title='Родинна пам’ять',demo=(root/'.heritage').read_text(encoding='utf8')=='demo',
              people=list(people.values()),events=events)
     html=(ROOT/'view.html').read_text(encoding='utf8').replace('__DATA__',json.dumps(obj,ensure_ascii=False).replace('<',r'\u003c'))
     return html
 
 def show(root):
+    import provenance
+    check_language(root)
+    provenance.assert_trusted_if_known(root)
     html=album_html(root)
     dest=root/'11_Publications/album.html'
     with NamedTemporaryFile(dir=dest.parent,delete=False,mode='w',encoding='utf8',newline='\n') as f:
         f.write(html)
     Path(f.name).replace(dest)
+    provenance.record_album(root)
     print(dest)
 
 def main():

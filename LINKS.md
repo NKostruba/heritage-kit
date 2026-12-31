@@ -13,7 +13,7 @@ python links.py --self-test
 
 In Demo the letter supplies confirmed links from P1 to P2 and P3. Both lists have a count of 2. There are no open links. Uncertainty about P4’s training has no bearing on parentage.
 
-`impact` follows child-to-parent links in the `parent` field of claims.csv, skipping rejected and empty links. The type of parentage is not encoded. Read the claim, evidence and objections before drawing conclusions. Recorded statuses do not measure evidence strength. Both hypothesis and disputed links remain open. Open rows appear even if another claim confirms the same pair.
+`impact` follows child-to-parent links in the `parent` field of claims.csv, skipping rejected and empty links. Use [--kind biological](RELATIONSHIPS.md) for a biological route. Missing types remain unknown. Working links remain open. Read the claim, evidence and objections before drawing conclusions. Recorded statuses do not measure evidence strength. Both hypothesis and disputed links remain open. Open rows appear even if another claim confirms the same pair.
 
 - **Where does uncertainty begin?** First identify all IDs reachable through fully confirmed routes. The report assigns each remaining ID to a single first open pair using the shortest continuation from that boundary. Ties follow traversal order by ID. This is a way to organise checks. A second open link in the same chain may show zero.
 - **What disappears from the report?** The report temporarily excludes every link for one pair and counts IDs no longer reachable through any remaining route, including hypotheses. Losses for different pairs may overlap. Do not add them up.

@@ -27,3 +27,5 @@ Start where the user is. Do not force training exercises on someone with a real 
 Before finishing, trace a new claim back to a source line, verify the last decision and identify the next action. If there is no claim yet, record reproducible search limits. Do not persist a conversation without permission.
 
 Consult CHECKS.md, LINKS.md and COVERAGE.md as needed. Trace mentions with checks.py trace before corrections. Compare alternate paths using links.py impact before prioritizing branches. Check repeat readings with coverage_log.py. Before display review visible fields, compare the HTML with checks.py album and check permissions separately. Never let a diagnostic change evidence status automatically.
+
+Review [relationship types and working hypotheses](RELATIONSHIPS.md), [source hashes and dependencies](PROVENANCE.md) and [approved image excerpts](EXCERPTS.md). For an existing 1.5 workspace, use the [upgrade rehearsal and rollback guide](UPGRADE.md) before switching tools.

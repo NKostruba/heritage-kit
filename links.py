@@ -31,7 +31,7 @@ def impact(people, claims, start):
         child, parent, status = row['person'], row['parent'], row['status']
         if not parent or status == NO:
             continue
-        if status not in (OK, MAYBE, CONFLICT) or child not in people or parent not in people:
+        if status not in (OK, MAYBE, CONFLICT, kit.WORKING) or child not in people or parent not in people:
             raise ValueError('Check row ' + row['id'])
         links[child].add(parent)
         if status == OK:
@@ -81,7 +81,15 @@ def ids(group):
     return ', '.join(sorted(group)) or '—'
 
 
-def report(root, action, person):
+def route(data,kind):
+    kinds={r['claim']:r['kind'] for r in data['relationships']}
+    for row in data['claims']:
+        actual=kinds.get(row['id'],'unknown')
+        if kind=='all' or kind==actual:
+            yield row
+
+
+def report(root, action, person, kind='all'):
     kit.check_language(root)
     people = [r['id'] for r in kit.read(root, 'people')]
     if len(set(people)) != len(people) or '' in people:
@@ -90,7 +98,11 @@ def report(root, action, person):
     if person not in people:
         raise ValueError('Unknown person ID ' + person)
     if action == 'impact':
-        certain, total, rows = impact(people, kit.read(root, 'claims'), person)
+        import contextlib, io
+        with contextlib.redirect_stdout(io.StringIO()):
+            data=kit.audit(root)
+        certain, total, rows = impact(people, route(data,kind), person)
+        print('Relationship filter ·',kind)
         print('Confirmed route available ·', len(certain), ids(certain))
         print('All reachable IDs excluding the root ·', len(total), ids(total))
         print('Counts use recorded statuses. Check parentage type and evidence strength separately.')
@@ -140,6 +152,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parent)
     parser.add_argument('--self-test', action='store_true')
+    parser.add_argument('--kind',choices=('all',*kit.KINDS),default='all')
     parser.add_argument('action', nargs='?', choices=['impact', 'events'])
     parser.add_argument('person', nargs='?')
     args = parser.parse_args()
@@ -148,7 +161,7 @@ def main():
     if args.self_test or not args.person:
         parser.error('impact ID | events ID | --self-test')
     try:
-        report(args.root, args.action, args.person)
+        report(args.root, args.action, args.person, args.kind)
     except (ValueError, OSError, csv.Error) as exc:
         parser.error(str(exc))
 
